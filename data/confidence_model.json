@@ -1,0 +1,52 @@
+[
+  {
+    "factor": "强关键词命中",
+    "adjustment": "+50~90",
+    "description": "由规则表触发分决定"
+  },
+  {
+    "factor": "必须关键词 ALL 完整命中",
+    "adjustment": "+20",
+    "description": "如 thermalmonitord + Missing sensor(s): PRS0"
+  },
+  {
+    "factor": "辅助关键词命中",
+    "adjustment": "+5~15",
+    "description": "如 watchdog timeout、180 seconds、service no checkins"
+  },
+  {
+    "factor": "多日志一致",
+    "adjustment": "+10~20",
+    "description": "最近多条 panic 同类"
+  },
+  {
+    "factor": "维修史吻合",
+    "adjustment": "+10~20",
+    "description": "换屏后DCP、换尾插后PRS0"
+  },
+  {
+    "factor": "机型专项吻合",
+    "adjustment": "+5~10",
+    "description": "机型矩阵加权"
+  },
+  {
+    "factor": "OCR低置信度",
+    "adjustment": "-10~25",
+    "description": "截图模糊、关键字段残缺"
+  },
+  {
+    "factor": "排除关键词命中",
+    "adjustment": "-15~40",
+    "description": "如只有JetsamEvent或App crash"
+  },
+  {
+    "factor": "冲突规则触发",
+    "adjustment": "按冲突表处理",
+    "description": "优先级 P0>P1>P2>P3，数据风险优先"
+  },
+  {
+    "factor": "输出置信度",
+    "adjustment": "0.00~1.00",
+    "description": "规则置信度 × 证据等级系数 + 问诊加权"
+  }
+]

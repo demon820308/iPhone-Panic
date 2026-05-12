@@ -1,0 +1,262 @@
+[
+  {
+    "keyword": "panicString",
+    "category": "输入识别",
+    "weight": 20,
+    "description": "panic日志核心字段",
+    "ocr_variants": [
+      "panicStrinq"
+    ],
+    "strength": "强"
+  },
+  {
+    "keyword": "thermalmonitord",
+    "category": "传感器/三分钟重启",
+    "weight": 85,
+    "description": "用户态温度/传感器监测超时，常与Missing sensor一起出现",
+    "ocr_variants": [
+      "therrnalmonitord"
+    ],
+    "strength": "强"
+  },
+  {
+    "keyword": "Missing sensor(s)",
+    "category": "传感器/三分钟重启",
+    "weight": 90,
+    "description": "缺失传感器字段，需结合代码",
+    "ocr_variants": [
+      "rnissing sensor"
+    ],
+    "strength": "强"
+  },
+  {
+    "keyword": "PRS0/Prs0",
+    "category": "尾插/气压传感器",
+    "weight": 88,
+    "description": "常指尾插/气压传感器相关方向",
+    "ocr_variants": [
+      "PRS O / PR50"
+    ],
+    "strength": "强"
+  },
+  {
+    "keyword": "mic1",
+    "category": "底部麦克风/尾插",
+    "weight": 84,
+    "description": "常与底部麦克风/尾插相关",
+    "ocr_variants": [
+      "micl"
+    ],
+    "strength": "强"
+  },
+  {
+    "keyword": "mic2",
+    "category": "前感/听筒/前麦",
+    "weight": 78,
+    "description": "常与前感/听筒排线相关",
+    "ocr_variants": [
+      "rnic2"
+    ],
+    "strength": "中强"
+  },
+  {
+    "keyword": "TG0B",
+    "category": "电池温度/数据",
+    "weight": 82,
+    "description": "电池或电池座子相关",
+    "ocr_variants": [
+      "T G0B"
+    ],
+    "strength": "强"
+  },
+  {
+    "keyword": "TG0V",
+    "category": "无线充/后壳温度",
+    "weight": 76,
+    "description": "后壳/无线充相关",
+    "ocr_variants": [
+      "T G0V"
+    ],
+    "strength": "中强"
+  },
+  {
+    "keyword": "SMC PANIC",
+    "category": "SMC/传感器总线",
+    "weight": 82,
+    "description": "新机型常见传感器/总线线索",
+    "ocr_variants": [
+      "SIVIC"
+    ],
+    "strength": "强"
+  },
+  {
+    "keyword": "sensor array",
+    "category": "SMC/传感器总线",
+    "weight": 76,
+    "description": "需记录数字代码并回访校准",
+    "ocr_variants": [
+      "sensor anay"
+    ],
+    "strength": "中强"
+  },
+  {
+    "keyword": "DCP PANIC",
+    "category": "显示链路",
+    "weight": 84,
+    "description": "显示协处理器/屏幕链路",
+    "ocr_variants": [
+      "DGP"
+    ],
+    "strength": "强"
+  },
+  {
+    "keyword": "MIPIDSI",
+    "category": "显示链路",
+    "weight": 88,
+    "description": "屏幕MIPI DSI提交/通信超时",
+    "ocr_variants": [
+      "MIPI DSl"
+    ],
+    "strength": "强"
+  },
+  {
+    "keyword": "iomfb",
+    "category": "显示链路",
+    "weight": 78,
+    "description": "framebuffer/显示驱动相关",
+    "ocr_variants": [
+      "iornfb"
+    ],
+    "strength": "中强"
+  },
+  {
+    "keyword": "ANS2",
+    "category": "存储/NAND",
+    "weight": 86,
+    "description": "Apple NAND Storage 相关",
+    "ocr_variants": [
+      "AN52"
+    ],
+    "strength": "强"
+  },
+  {
+    "keyword": "Unexpected link down",
+    "category": "存储/PCIe",
+    "weight": 80,
+    "description": "链路掉线，高风险",
+    "ocr_variants": [
+      "link clown"
+    ],
+    "strength": "强"
+  },
+  {
+    "keyword": "NAND_FindFlashMedia",
+    "category": "存储/NAND",
+    "weight": 90,
+    "description": "NAND识别失败",
+    "ocr_variants": [
+      "NAND Find"
+    ],
+    "strength": "强"
+  },
+  {
+    "keyword": "panic-base",
+    "category": "基带",
+    "weight": 82,
+    "description": "基带panic日志",
+    "ocr_variants": [
+      "panic base"
+    ],
+    "strength": "强"
+  },
+  {
+    "keyword": "AppleBaseband",
+    "category": "基带",
+    "weight": 78,
+    "description": "基带模块关键词",
+    "ocr_variants": [
+      "Basebanc"
+    ],
+    "strength": "强"
+  },
+  {
+    "keyword": "AppleBCMWLAN",
+    "category": "无线/Wi-Fi",
+    "weight": 75,
+    "description": "Wi-Fi/BT模块相关",
+    "ocr_variants": [
+      "BCM WLAN"
+    ],
+    "strength": "中强"
+  },
+  {
+    "keyword": "AppleT8140PCIePort",
+    "category": "PCIe/新机型无线",
+    "weight": 76,
+    "description": "iPhone16等新平台PCIe端口线索",
+    "ocr_variants": [
+      "T8I40"
+    ],
+    "strength": "中强"
+  },
+  {
+    "keyword": "i2c::_checkBusStatus",
+    "category": "I2C总线",
+    "weight": 80,
+    "description": "总线被拉低/超时",
+    "ocr_variants": [
+      "l2c"
+    ],
+    "strength": "强"
+  },
+  {
+    "keyword": "AOP PANIC",
+    "category": "AOP/传感器集线器",
+    "weight": 72,
+    "description": "AOP协处理器异常",
+    "ocr_variants": [
+      "A0P"
+    ],
+    "strength": "中强"
+  },
+  {
+    "keyword": "AppleSocHot",
+    "category": "电源/温度",
+    "weight": 82,
+    "description": "SoC过热保护",
+    "ocr_variants": [
+      "Soc Hot"
+    ],
+    "strength": "强"
+  },
+  {
+    "keyword": "PMP NMI",
+    "category": "电源/PMU",
+    "weight": 74,
+    "description": "电源管理异常",
+    "ocr_variants": [
+      "PIVIP"
+    ],
+    "strength": "中强"
+  },
+  {
+    "keyword": "JetsamEvent",
+    "category": "非panic/内存",
+    "weight": 35,
+    "description": "App/内存压力，不等同硬件panic",
+    "ocr_variants": [
+      "Jetsam"
+    ],
+    "strength": "弱"
+  },
+  {
+    "keyword": "userspace watchdog timeout",
+    "category": "watchdog/软件或传感器",
+    "weight": 58,
+    "description": "需看service与伴随关键词",
+    "ocr_variants": [
+      "watchclog"
+    ],
+    "strength": "中"
+  }
+]

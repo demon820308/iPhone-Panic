@@ -1,0 +1,6193 @@
+[
+  {
+    "rule_id": "V2-R0001",
+    "status": "Active",
+    "priority": "P0",
+    "evidence_level": "A",
+    "device_scope": "全系列",
+    "category": "全代际",
+    "log_type": "Analytics/截图/OCR",
+    "trigger_scene": "输入识别",
+    "rule_name": "非 panic 日志",
+    "keywords_all": [
+      "不含 panicString"
+    ],
+    "keywords_any": [
+      "JetsamEvent",
+      "crash",
+      "reset counter",
+      "analytics"
+    ],
+    "keywords_optional": [
+      "AppName",
+      "coalition",
+      "memory status"
+    ],
+    "keywords_exclude": [
+      "panic-full",
+      "panic-base"
+    ],
+    "user_impression": "上传的是App崩溃/Jetsam/普通分析日志",
+    "primary_suspect": "非硬件 panic",
+    "secondary_suspect": "App内存压力或系统进程被杀",
+    "third_suspect": "日志类型不匹配",
+    "exclusion_reason": "提示用户重新上传 panic-full 或 panic-base，或上传包含 panicString 的完整截图",
+    "user_advice": "不要直接判定硬件；先引导上传设置-隐私与安全性-分析与改进-分析数据内的 panic-full/panic-base",
+    "technician_advice": "按输入识别/安全策略处理；不要凭该规则直接下硬件维修结论",
+    "need_backup": false,
+    "can_flash": false,
+    "risk_level": "低",
+    "base_confidence": 0.35,
+    "base_score": 45,
+    "penalty": -20,
+    "conflict_handling": "若同时有 panic-full，以 panic-full 为准",
+    "auto_questions": [
+      "请补充 panic-full/panic-base；是否能找到 panicString？"
+    ],
+    "source_note": "公开资料",
+    "source_url": "https://www.ifixit.com/Wiki/iPhone_Kernel_Panics",
+    "verified_by_repair": false,
+    "notes": "防止把 JetsamEvent 误判为硬件。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0002",
+    "status": "Active",
+    "priority": "P0",
+    "evidence_level": "A",
+    "device_scope": "全系列",
+    "category": "全代际",
+    "log_type": "panic-full截图",
+    "trigger_scene": "输入识别",
+    "rule_name": "panicString缺失",
+    "keywords_all": [
+      "panic-full"
+    ],
+    "keywords_any": [
+      "未截到 panicString",
+      "no panic string"
+    ],
+    "keywords_optional": [
+      "Debugger message",
+      "panicString"
+    ],
+    "keywords_exclude": [
+      "无"
+    ],
+    "user_impression": "截图只有顶部时间/机型，无关键panic字段",
+    "primary_suspect": "证据不足",
+    "secondary_suspect": "截图不完整",
+    "third_suspect": "OCR遗漏",
+    "exclusion_reason": "要求补发日志开头、panicString、Missing sensor区域",
+    "user_advice": "输出“信息不足”而不是硬件结论",
+    "technician_advice": "要求用户上传完整 .ips 或连续截图；OCR低置信度时人工复核",
+    "need_backup": false,
+    "can_flash": false,
+    "risk_level": "低",
+    "base_confidence": 0.25,
+    "base_score": 35,
+    "penalty": -30,
+    "conflict_handling": "所有具体故障规则降权",
+    "auto_questions": [
+      "请上传包含 panicString 的页面和后续 Missing sensor / Call Stack 页面"
+    ],
+    "source_note": "规则库维护原则",
+    "source_url": "前序案例库：iPhone16+、iPhone11-15、XS/XR/SE、iPhone8/X、iPhone7及以下案例表",
+    "verified_by_repair": false,
+    "notes": "V2 将输入充分性列为 P0 规则。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0003",
+    "status": "Active",
+    "priority": "P0",
+    "evidence_level": "A",
+    "device_scope": "全系列",
+    "category": "全代际",
+    "log_type": "多条 panic",
+    "trigger_scene": "输入识别",
+    "rule_name": "多日志一致性",
+    "keywords_all": [
+      "同一关键词出现>=2次"
+    ],
+    "keywords_any": [
+      "近30天多条同类 panic"
+    ],
+    "keywords_optional": [
+      "相同 panicString",
+      "相同 Missing sensor",
+      "相同 service"
+    ],
+    "keywords_exclude": [
+      "仅单次偶发"
+    ],
+    "user_impression": "多次重启，日志模块一致",
+    "primary_suspect": "同一硬件链路稳定复现",
+    "secondary_suspect": "单次偶发软件异常概率降低",
+    "third_suspect": "维修方向置信度上调",
+    "exclusion_reason": "要求用户上传最近3-5条 panic；同类关键词命中时加权",
+    "user_advice": "按最高置信度故障类优先检测；若日志不一致，按严重度和出现频率排序",
+    "technician_advice": "按输入识别/安全策略处理；不要凭该规则直接下硬件维修结论",
+    "need_backup": true,
+    "can_flash": true,
+    "risk_level": "中",
+    "base_confidence": 0.8,
+    "base_score": 70,
+    "penalty": 0,
+    "conflict_handling": "若不同大类并存，触发冲突表 C001",
+    "auto_questions": [
+      "最近是否有多条 panic？关键词是否一样？"
+    ],
+    "source_note": "规则化样本",
+    "source_url": "前序案例库：iPhone16+、iPhone11-15、XS/XR/SE、iPhone8/X、iPhone7及以下案例表",
+    "verified_by_repair": false,
+    "notes": "V2 评分模型核心加权项。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0004",
+    "status": "Active",
+    "priority": "P0",
+    "evidence_level": "B",
+    "device_scope": "全系列",
+    "category": "全代际",
+    "log_type": "所有日志+问卷",
+    "trigger_scene": "输入识别",
+    "rule_name": "维修史加权",
+    "keywords_all": [
+      "用户问卷命中"
+    ],
+    "keywords_any": [
+      "换过屏",
+      "换电池",
+      "换尾插",
+      "进水",
+      "摔过",
+      "拆修"
+    ],
+    "keywords_optional": [
+      "维修后出现",
+      "更换后重启"
+    ],
+    "keywords_exclude": [
+      "无"
+    ],
+    "user_impression": "故障发生在某次维修/摔落/进水后",
+    "primary_suspect": "相关外设/座子/排线权重上调",
+    "secondary_suspect": "板端连接异常",
+    "third_suspect": "返修件质量问题",
+    "exclusion_reason": "把用户维修史映射到对应模块；换屏后DCP、换尾插后PRS0、换电池后TG0B等加权",
+    "user_advice": "优先检查最近维修的部位，不建议盲目刷机",
+    "technician_advice": "拆机复位、已知良品件替换、显微镜检查座子腐蚀/虚焊",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中",
+    "base_confidence": 0.7,
+    "base_score": 60,
+    "penalty": 0,
+    "conflict_handling": "不直接给结论，只给加权",
+    "auto_questions": [
+      "最近是否换过屏、电池、尾插、前感、后壳或主板？"
+    ],
+    "source_note": "维修经验",
+    "source_url": "公开维修问答/论坛案例 + 内部规则化样本，需持续回访校准",
+    "verified_by_repair": false,
+    "notes": "问卷特征不单独触发维修结论。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0005",
+    "status": "Active",
+    "priority": "P0",
+    "evidence_level": "A",
+    "device_scope": "全系列",
+    "category": "全代际",
+    "log_type": "panic-full/恢复错误",
+    "trigger_scene": "安全策略",
+    "rule_name": "刷机前风险",
+    "keywords_all": [
+      "ANS",
+      "NAND",
+      "4013",
+      "4014",
+      "error 9",
+      "baseband",
+      "-1"
+    ],
+    "keywords_any": [
+      "restore failed",
+      "boot loop",
+      "no backup"
+    ],
+    "keywords_optional": [
+      "反复重启",
+      "无法进系统"
+    ],
+    "keywords_exclude": [
+      "用户已无备份"
+    ],
+    "user_impression": "存储/基带/主板类高数据风险",
+    "primary_suspect": "可能数据不可逆丢失",
+    "secondary_suspect": "刷机可能使数据恢复难度上升",
+    "third_suspect": "能进系统先备份；不能进系统先咨询数据恢复；不要第一步抹机",
+    "exclusion_reason": "按安全策略先处理输入完整性、数据备份与风险提示",
+    "user_advice": "维修前确认客户数据优先级；先稳供电/读数据，再做刷机验证",
+    "technician_advice": "技术端记录原文并按风险优先级处理；不要直接给硬件结论",
+    "need_backup": true,
+    "can_flash": true,
+    "risk_level": "高",
+    "base_confidence": 0.9,
+    "base_score": 85,
+    "penalty": 0,
+    "conflict_handling": "覆盖所有高风险规则",
+    "auto_questions": [
+      "数据是否已经备份？能否进系统？"
+    ],
+    "source_note": "规则库维护原则",
+    "source_url": "https://www.ifixit.com/Wiki/iPhone_Kernel_Panics",
+    "verified_by_repair": false,
+    "notes": "V2 输出报告必须带数据风险提醒。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0006",
+    "status": "Active",
+    "priority": "P0",
+    "evidence_level": "B",
+    "device_scope": "全系列",
+    "category": "全代际",
+    "log_type": "panic-full/OCR",
+    "trigger_scene": "输入识别",
+    "rule_name": "OCR误识别纠错",
+    "keywords_all": [
+      "panicString"
+    ],
+    "keywords_any": [
+      "rnissing",
+      "rnipi",
+      "PrsO",
+      "micl",
+      "therrnal",
+      "panicStrinq"
+    ],
+    "keywords_optional": [
+      "thermalmonitord",
+      "Missing sensor",
+      "MIPIDSI",
+      "PRS0",
+      "mic1"
+    ],
+    "keywords_exclude": [
+      "无"
+    ],
+    "user_impression": "截图识别出类似但拼写错误的关键词",
+    "primary_suspect": "OCR字符混淆",
+    "secondary_suspect": "需文本规范化",
+    "third_suspect": "人工复核必要",
+    "exclusion_reason": "将常见 OCR 混淆做 normalize：O/0、l/1、rn/m、q/g",
+    "user_advice": "用户可复制原文或上传更清晰截图",
+    "technician_advice": "后台保留原图和规范化文本，命中规则时显示“疑似OCR纠错”",
+    "need_backup": false,
+    "can_flash": false,
+    "risk_level": "低",
+    "base_confidence": 0.5,
+    "base_score": 50,
+    "penalty": -10,
+    "conflict_handling": "低清晰度截图降权",
+    "auto_questions": [
+      "图片是否清晰？能否复制原始 .ips 内容？"
+    ],
+    "source_note": "规则库维护原则",
+    "source_url": "前序案例库：iPhone16+、iPhone11-15、XS/XR/SE、iPhone8/X、iPhone7及以下案例表",
+    "verified_by_repair": false,
+    "notes": "公众号截图输入必须做清洗。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0007",
+    "status": "Active",
+    "priority": "P0",
+    "evidence_level": "B",
+    "device_scope": "全系列",
+    "category": "全代际",
+    "log_type": "panic-full",
+    "trigger_scene": "输入识别",
+    "rule_name": "机型识别",
+    "keywords_all": [
+      "Product",
+      "iPhone"
+    ],
+    "keywords_any": [
+      "iPhone13,2",
+      "iPhone14,3",
+      "iPhone15,2",
+      "iPhone16,1",
+      "iPhone17,3"
+    ],
+    "keywords_optional": [
+      "socRevision",
+      "modelCode"
+    ],
+    "keywords_exclude": [
+      "无"
+    ],
+    "user_impression": "日志显示硬件标识但用户未说明机型",
+    "primary_suspect": "自动映射机型代际",
+    "secondary_suspect": "适用规则筛选",
+    "third_suspect": "旧机型规则避免误套新机型",
+    "exclusion_reason": "先用 Product 标识筛规则；识别失败时按“全系列”规则处理",
+    "user_advice": "报告显示机型识别结果和不确定性",
+    "technician_advice": "旧机型不强行使用 SMC sensor array 规则；新机型保留 sensor array 细分",
+    "need_backup": false,
+    "can_flash": false,
+    "risk_level": "低",
+    "base_confidence": 0.6,
+    "base_score": 55,
+    "penalty": 0,
+    "conflict_handling": "机型未知时规则降权",
+    "auto_questions": [
+      "请确认具体机型和是否国行/美版/维修机？"
+    ],
+    "source_note": "规则化样本",
+    "source_url": "前序案例库：iPhone16+、iPhone11-15、XS/XR/SE、iPhone8/X、iPhone7及以下案例表",
+    "verified_by_repair": false,
+    "notes": "V2 机型范围字段用于避免跨代误判。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0008",
+    "status": "Active",
+    "priority": "P0",
+    "evidence_level": "B",
+    "device_scope": "全系列",
+    "category": "全代际",
+    "log_type": "所有日志",
+    "trigger_scene": "安全策略",
+    "rule_name": "硬件结论免责声明",
+    "keywords_all": [
+      "panic-full",
+      "panic-base"
+    ],
+    "keywords_any": [
+      "kernel panic",
+      "watchdog",
+      "SMC",
+      "ANS",
+      "DCP"
+    ],
+    "keywords_optional": [
+      "无"
+    ],
+    "keywords_exclude": [
+      "无"
+    ],
+    "user_impression": "所有自动报告结尾固定提示",
+    "primary_suspect": "日志是线索不是最终结论",
+    "secondary_suspect": "需拆机/良品件/测量确认",
+    "third_suspect": "置信度需分级",
+    "exclusion_reason": "报告统一写入“初步判断，仅供维修排查参考”",
+    "user_advice": "不承诺百分百；不引导用户自行拆机",
+    "technician_advice": "维修端必须记录验证结果，反馈更新规则权重",
+    "need_backup": true,
+    "can_flash": true,
+    "risk_level": "低",
+    "base_confidence": 0.95,
+    "base_score": 90,
+    "penalty": 0,
+    "conflict_handling": "所有规则通用",
+    "auto_questions": [
+      "是否需要生成维修师傅版报告？"
+    ],
+    "source_note": "规则库维护原则",
+    "source_url": "前序案例库：iPhone16+、iPhone11-15、XS/XR/SE、iPhone8/X、iPhone7及以下案例表",
+    "verified_by_repair": false,
+    "notes": "降低商业误判风险。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0009",
+    "status": "Active",
+    "priority": "P1",
+    "evidence_level": "A",
+    "device_scope": "iPhone X 及以上",
+    "category": "iPhone X-16+",
+    "log_type": "panic-full",
+    "trigger_scene": "传感器/三分钟重启",
+    "rule_name": "尾插/气压传感器",
+    "keywords_all": [
+      "thermalmonitord",
+      "Missing sensor(s): PRS0"
+    ],
+    "keywords_any": [
+      "PRS0",
+      "watchdog timeout",
+      "180 seconds",
+      "userspace watchdog"
+    ],
+    "keywords_optional": [
+      "service returned not alive",
+      "no successful checkins",
+      "sensor missing"
+    ],
+    "keywords_exclude": [
+      "JetsamEvent",
+      "App crash only",
+      "单次偶发"
+    ],
+    "user_impression": "固定约3分钟重启；日志提示 thermalmonitord Missing sensor(s): PRS0",
+    "primary_suspect": "充电口尾插总成",
+    "secondary_suspect": "尾插座子/板端连接",
+    "third_suspect": "液损腐蚀",
+    "exclusion_reason": "1. 确认是否固定约180秒重启 2. 检查与 PRS0 对应部件 3. 已知良品件测试 4. 仍复现再查主板线路",
+    "user_advice": "检查/更换尾插总成；检查尾插座子和气压传感器相关线路",
+    "technician_advice": "优先已知良品尾插总成测试；再查座子、PP/数据线、腐蚀",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "高",
+    "base_confidence": 0.88,
+    "base_score": 80,
+    "penalty": -15,
+    "conflict_handling": "若同时命中 ANS/NAND 或 baseband，高风险规则优先提示数据备份",
+    "auto_questions": [
+      "是否固定约3分钟重启？最近是否换过尾插/电池/屏幕/前感？"
+    ],
+    "source_note": "公开资料+规则化样本",
+    "source_url": "https://www.ifixit.com/Wiki/iPhone_Restarting",
+    "verified_by_repair": false,
+    "notes": "Missing sensor PRS0 规则。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0010",
+    "status": "Active",
+    "priority": "P1",
+    "evidence_level": "B",
+    "device_scope": "iPhone 11-16 系列",
+    "category": "iPhone11-16",
+    "log_type": "panic-full",
+    "trigger_scene": "传感器/三分钟重启",
+    "rule_name": "尾插/气压传感器",
+    "keywords_all": [
+      "thermalmonitord",
+      "Missing sensor(s): Prs0"
+    ],
+    "keywords_any": [
+      "Prs0",
+      "watchdog timeout",
+      "180 seconds",
+      "userspace watchdog"
+    ],
+    "keywords_optional": [
+      "service returned not alive",
+      "no successful checkins",
+      "sensor missing"
+    ],
+    "keywords_exclude": [
+      "JetsamEvent",
+      "App crash only",
+      "单次偶发"
+    ],
+    "user_impression": "约180秒重启；字段大小写可能不同",
+    "primary_suspect": "充电口尾插总成",
+    "secondary_suspect": "尾插座子/板端连接",
+    "third_suspect": "液损腐蚀",
+    "exclusion_reason": "1. 确认是否固定约180秒重启 2. 检查与 Prs0 对应部件 3. 已知良品件测试 4. 仍复现再查主板线路",
+    "user_advice": "同 PRS0 处理，注意 OCR 把0识别成O",
+    "technician_advice": "同 PRS0 流程",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "高",
+    "base_confidence": 0.84,
+    "base_score": 80,
+    "penalty": -15,
+    "conflict_handling": "若同时命中 ANS/NAND 或 baseband，高风险规则优先提示数据备份",
+    "auto_questions": [
+      "是否固定约3分钟重启？最近是否换过尾插/电池/屏幕/前感？"
+    ],
+    "source_note": "公开资料+规则化样本",
+    "source_url": "https://www.ifixit.com/Wiki/iPhone_Restarting",
+    "verified_by_repair": false,
+    "notes": "Missing sensor Prs0 规则。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0011",
+    "status": "Active",
+    "priority": "P1",
+    "evidence_level": "A",
+    "device_scope": "XS/XR/SE2/SE3",
+    "category": "XS/XR/SE",
+    "log_type": "panic-full",
+    "trigger_scene": "传感器/三分钟重启",
+    "rule_name": "尾插麦克风/底部麦克风",
+    "keywords_all": [
+      "thermalmonitord",
+      "Missing sensor(s): mic1"
+    ],
+    "keywords_any": [
+      "mic1",
+      "watchdog timeout",
+      "180 seconds",
+      "userspace watchdog"
+    ],
+    "keywords_optional": [
+      "service returned not alive",
+      "no successful checkins",
+      "sensor missing"
+    ],
+    "keywords_exclude": [
+      "JetsamEvent",
+      "App crash only",
+      "单次偶发"
+    ],
+    "user_impression": "固定三分钟重启；Missing sensor(s): mic1",
+    "primary_suspect": "尾插排线/麦克风",
+    "secondary_suspect": "音频小板/座子",
+    "third_suspect": "主板音频线路",
+    "exclusion_reason": "1. 确认是否固定约180秒重启 2. 检查与 mic1 对应部件 3. 已知良品件测试 4. 仍复现再查主板线路",
+    "user_advice": "优先检查尾插/底部麦克风相关排线",
+    "technician_advice": "更换已知良品尾插；复位座子；查底部麦克风线路",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "高",
+    "base_confidence": 0.86,
+    "base_score": 80,
+    "penalty": -15,
+    "conflict_handling": "若同时命中 ANS/NAND 或 baseband，高风险规则优先提示数据备份",
+    "auto_questions": [
+      "是否固定约3分钟重启？最近是否换过尾插/电池/屏幕/前感？"
+    ],
+    "source_note": "公开资料+规则化样本",
+    "source_url": "https://www.ifixit.com/Wiki/iPhone_Restarting",
+    "verified_by_repair": false,
+    "notes": "Missing sensor mic1 规则。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0012",
+    "status": "Active",
+    "priority": "P1",
+    "evidence_level": "B",
+    "device_scope": "iPhone 8/X",
+    "category": "iPhone8/X",
+    "log_type": "panic-full",
+    "trigger_scene": "传感器/三分钟重启",
+    "rule_name": "前麦/听筒/前感相关",
+    "keywords_all": [
+      "thermalmonitord",
+      "Missing sensor(s): mic2"
+    ],
+    "keywords_any": [
+      "mic2",
+      "watchdog timeout",
+      "180 seconds",
+      "userspace watchdog"
+    ],
+    "keywords_optional": [
+      "service returned not alive",
+      "no successful checkins",
+      "sensor missing"
+    ],
+    "keywords_exclude": [
+      "JetsamEvent",
+      "App crash only",
+      "单次偶发"
+    ],
+    "user_impression": "固定三分钟重启；Missing sensor(s): mic2",
+    "primary_suspect": "前摄/听筒/前感排线",
+    "secondary_suspect": "座子接触不良",
+    "third_suspect": "主板音频/I2C线路",
+    "exclusion_reason": "1. 确认是否固定约180秒重启 2. 检查与 mic2 对应部件 3. 已知良品件测试 4. 仍复现再查主板线路",
+    "user_advice": "检查前摄听筒前感排线，维修史相关加权",
+    "technician_advice": "先试良品前感/听筒排线；注意 Face ID 配对风险",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "高",
+    "base_confidence": 0.8,
+    "base_score": 80,
+    "penalty": -15,
+    "conflict_handling": "若同时命中 ANS/NAND 或 baseband，高风险规则优先提示数据备份",
+    "auto_questions": [
+      "是否固定约3分钟重启？最近是否换过尾插/电池/屏幕/前感？"
+    ],
+    "source_note": "公开资料+规则化样本",
+    "source_url": "https://www.ifixit.com/Wiki/iPhone_Restarting",
+    "verified_by_repair": false,
+    "notes": "Missing sensor mic2 规则。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0013",
+    "status": "Active",
+    "priority": "P1",
+    "evidence_level": "A",
+    "device_scope": "iPhone X 及以上",
+    "category": "iPhone X-16+",
+    "log_type": "panic-full",
+    "trigger_scene": "传感器/三分钟重启",
+    "rule_name": "电池温度/电池数据",
+    "keywords_all": [
+      "thermalmonitord",
+      "Missing sensor(s): TG0B"
+    ],
+    "keywords_any": [
+      "TG0B",
+      "watchdog timeout",
+      "180 seconds",
+      "userspace watchdog"
+    ],
+    "keywords_optional": [
+      "service returned not alive",
+      "no successful checkins",
+      "sensor missing"
+    ],
+    "keywords_exclude": [
+      "JetsamEvent",
+      "App crash only",
+      "单次偶发"
+    ],
+    "user_impression": "固定三分钟重启或电量异常；Missing sensor TG0B",
+    "primary_suspect": "电池数据线/电池",
+    "secondary_suspect": "电池座子",
+    "third_suspect": "主板电池检测线路",
+    "exclusion_reason": "1. 确认是否固定约180秒重启 2. 检查与 TG0B 对应部件 3. 已知良品件测试 4. 仍复现再查主板线路",
+    "user_advice": "优先检查电池和电池接口；先备份",
+    "technician_advice": "已知良品电池测试；查电池座子和温度/数据线",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "高",
+    "base_confidence": 0.83,
+    "base_score": 80,
+    "penalty": -15,
+    "conflict_handling": "若同时命中 ANS/NAND 或 baseband，高风险规则优先提示数据备份",
+    "auto_questions": [
+      "是否固定约3分钟重启？最近是否换过尾插/电池/屏幕/前感？"
+    ],
+    "source_note": "公开资料+规则化样本",
+    "source_url": "https://www.ifixit.com/Wiki/iPhone_Restarting",
+    "verified_by_repair": false,
+    "notes": "Missing sensor TG0B 规则。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0014",
+    "status": "Active",
+    "priority": "P1",
+    "evidence_level": "B",
+    "device_scope": "iPhone 11-16 系列",
+    "category": "iPhone11-16",
+    "log_type": "panic-full",
+    "trigger_scene": "传感器/三分钟重启",
+    "rule_name": "无线充/后壳/温度传感",
+    "keywords_all": [
+      "thermalmonitord",
+      "Missing sensor(s): TG0V"
+    ],
+    "keywords_any": [
+      "TG0V",
+      "watchdog timeout",
+      "180 seconds",
+      "userspace watchdog"
+    ],
+    "keywords_optional": [
+      "service returned not alive",
+      "no successful checkins",
+      "sensor missing"
+    ],
+    "keywords_exclude": [
+      "JetsamEvent",
+      "App crash only",
+      "单次偶发"
+    ],
+    "user_impression": "维修后或后壳相关故障；Missing sensor TG0V",
+    "primary_suspect": "无线充线圈/后壳排线",
+    "secondary_suspect": "相关座子",
+    "third_suspect": "主板温度检测线路",
+    "exclusion_reason": "1. 确认是否固定约180秒重启 2. 检查与 TG0V 对应部件 3. 已知良品件测试 4. 仍复现再查主板线路",
+    "user_advice": "检查无线充线圈/后壳相关排线",
+    "technician_advice": "良品无线充/后壳排线测试；查座子腐蚀",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中",
+    "base_confidence": 0.76,
+    "base_score": 80,
+    "penalty": -15,
+    "conflict_handling": "若同时命中 ANS/NAND 或 baseband，高风险规则优先提示数据备份",
+    "auto_questions": [
+      "是否固定约3分钟重启？最近是否换过尾插/电池/屏幕/前感？"
+    ],
+    "source_note": "公开资料+规则化样本",
+    "source_url": "https://www.ifixit.com/Wiki/iPhone_Restarting",
+    "verified_by_repair": false,
+    "notes": "Missing sensor TG0V 规则。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0015",
+    "status": "Active",
+    "priority": "P1",
+    "evidence_level": "C",
+    "device_scope": "XS/XR/SE2/SE3",
+    "category": "XS/XR/SE",
+    "log_type": "panic-full",
+    "trigger_scene": "传感器/三分钟重启",
+    "rule_name": "电池/板端温度",
+    "keywords_all": [
+      "thermalmonitord",
+      "Missing sensor(s): TG1B"
+    ],
+    "keywords_any": [
+      "TG1B",
+      "watchdog timeout",
+      "180 seconds",
+      "userspace watchdog"
+    ],
+    "keywords_optional": [
+      "service returned not alive",
+      "no successful checkins",
+      "sensor missing"
+    ],
+    "keywords_exclude": [
+      "JetsamEvent",
+      "App crash only",
+      "单次偶发"
+    ],
+    "user_impression": "电池温度异常或固定重启",
+    "primary_suspect": "电池或主板温度通道",
+    "secondary_suspect": "座子/热敏线路",
+    "third_suspect": "PMU/主板故障",
+    "exclusion_reason": "1. 确认是否固定约180秒重启 2. 检查与 TG1B 对应部件 3. 已知良品件测试 4. 仍复现再查主板线路",
+    "user_advice": "检查电池、板端温度检测",
+    "technician_advice": "先试电池，再查温度检测线路",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中",
+    "base_confidence": 0.72,
+    "base_score": 80,
+    "penalty": -15,
+    "conflict_handling": "若同时命中 ANS/NAND 或 baseband，高风险规则优先提示数据备份",
+    "auto_questions": [
+      "是否固定约3分钟重启？最近是否换过尾插/电池/屏幕/前感？"
+    ],
+    "source_note": "公开资料+规则化样本",
+    "source_url": "https://www.ifixit.com/Wiki/iPhone_Restarting",
+    "verified_by_repair": false,
+    "notes": "Missing sensor TG1B 规则。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0016",
+    "status": "Active",
+    "priority": "P1",
+    "evidence_level": "C",
+    "device_scope": "iPhone 8/X",
+    "category": "iPhone8/X",
+    "log_type": "panic-full",
+    "trigger_scene": "传感器/三分钟重启",
+    "rule_name": "主板/电源温度",
+    "keywords_all": [
+      "thermalmonitord",
+      "Missing sensor(s): TG2B"
+    ],
+    "keywords_any": [
+      "TG2B",
+      "watchdog timeout",
+      "180 seconds",
+      "userspace watchdog"
+    ],
+    "keywords_optional": [
+      "service returned not alive",
+      "no successful checkins",
+      "sensor missing"
+    ],
+    "keywords_exclude": [
+      "JetsamEvent",
+      "App crash only",
+      "单次偶发"
+    ],
+    "user_impression": "发热后重启或传感器缺失",
+    "primary_suspect": "板端温度传感",
+    "secondary_suspect": "PMIC附近温度线",
+    "third_suspect": "主板层问题",
+    "exclusion_reason": "1. 确认是否固定约180秒重启 2. 检查与 TG2B 对应部件 3. 已知良品件测试 4. 仍复现再查主板线路",
+    "user_advice": "不要盲目换屏；主板温度检测优先",
+    "technician_advice": "热像仪定位；查PMIC周边热敏/通信",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "高",
+    "base_confidence": 0.7,
+    "base_score": 80,
+    "penalty": -15,
+    "conflict_handling": "若同时命中 ANS/NAND 或 baseband，高风险规则优先提示数据备份",
+    "auto_questions": [
+      "是否固定约3分钟重启？最近是否换过尾插/电池/屏幕/前感？"
+    ],
+    "source_note": "公开资料+规则化样本",
+    "source_url": "https://www.ifixit.com/Wiki/iPhone_Restarting",
+    "verified_by_repair": false,
+    "notes": "Missing sensor TG2B 规则。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0017",
+    "status": "Active",
+    "priority": "P1",
+    "evidence_level": "C",
+    "device_scope": "iPhone X 及以上",
+    "category": "iPhone X-16+",
+    "log_type": "panic-full",
+    "trigger_scene": "传感器/三分钟重启",
+    "rule_name": "屏幕/前部温度",
+    "keywords_all": [
+      "thermalmonitord",
+      "Missing sensor(s): TG0P"
+    ],
+    "keywords_any": [
+      "TG0P",
+      "watchdog timeout",
+      "180 seconds",
+      "userspace watchdog"
+    ],
+    "keywords_optional": [
+      "service returned not alive",
+      "no successful checkins",
+      "sensor missing"
+    ],
+    "keywords_exclude": [
+      "JetsamEvent",
+      "App crash only",
+      "单次偶发"
+    ],
+    "user_impression": "换屏后重启或温度传感异常",
+    "primary_suspect": "屏幕/前部传感",
+    "secondary_suspect": "前感/显示相关排线",
+    "third_suspect": "主板连接",
+    "exclusion_reason": "1. 确认是否固定约180秒重启 2. 检查与 TG0P 对应部件 3. 已知良品件测试 4. 仍复现再查主板线路",
+    "user_advice": "结合换屏史检查屏幕和前部排线",
+    "technician_advice": "良品屏/前感测试，查座子",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中",
+    "base_confidence": 0.68,
+    "base_score": 80,
+    "penalty": -15,
+    "conflict_handling": "若同时命中 ANS/NAND 或 baseband，高风险规则优先提示数据备份",
+    "auto_questions": [
+      "是否固定约3分钟重启？最近是否换过尾插/电池/屏幕/前感？"
+    ],
+    "source_note": "公开资料+规则化样本",
+    "source_url": "https://www.ifixit.com/Wiki/iPhone_Restarting",
+    "verified_by_repair": false,
+    "notes": "Missing sensor TG0P 规则。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0018",
+    "status": "Active",
+    "priority": "P1",
+    "evidence_level": "C",
+    "device_scope": "iPhone 11-16 系列",
+    "category": "iPhone11-16",
+    "log_type": "panic-full",
+    "trigger_scene": "传感器/三分钟重启",
+    "rule_name": "触控/显示温度",
+    "keywords_all": [
+      "thermalmonitord",
+      "Missing sensor(s): TG0T"
+    ],
+    "keywords_any": [
+      "TG0T",
+      "watchdog timeout",
+      "180 seconds",
+      "userspace watchdog"
+    ],
+    "keywords_optional": [
+      "service returned not alive",
+      "no successful checkins",
+      "sensor missing"
+    ],
+    "keywords_exclude": [
+      "JetsamEvent",
+      "App crash only",
+      "单次偶发"
+    ],
+    "user_impression": "换屏或触控异常后重启",
+    "primary_suspect": "屏幕触控相关",
+    "secondary_suspect": "显示排线/座子",
+    "third_suspect": "主板显示通道",
+    "exclusion_reason": "1. 确认是否固定约180秒重启 2. 检查与 TG0T 对应部件 3. 已知良品件测试 4. 仍复现再查主板线路",
+    "user_advice": "优先检查屏幕触控排线",
+    "technician_advice": "良品屏幕测试，查触控供电/数据",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中",
+    "base_confidence": 0.68,
+    "base_score": 80,
+    "penalty": -15,
+    "conflict_handling": "若同时命中 ANS/NAND 或 baseband，高风险规则优先提示数据备份",
+    "auto_questions": [
+      "是否固定约3分钟重启？最近是否换过尾插/电池/屏幕/前感？"
+    ],
+    "source_note": "公开资料+规则化样本",
+    "source_url": "https://www.ifixit.com/Wiki/iPhone_Restarting",
+    "verified_by_repair": false,
+    "notes": "Missing sensor TG0T 规则。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0019",
+    "status": "Active",
+    "priority": "P1",
+    "evidence_level": "C",
+    "device_scope": "iPhone 15/16/后续新机型",
+    "category": "iPhone15/16 系列",
+    "log_type": "panic-full",
+    "trigger_scene": "传感器/三分钟重启",
+    "rule_name": "未知 Missing sensor",
+    "keywords_all": [
+      "thermalmonitord",
+      "Missing sensor(s)"
+    ],
+    "keywords_any": [
+      "sensor",
+      "watchdog timeout",
+      "180 seconds"
+    ],
+    "keywords_optional": [
+      "未在 Sensor 对照表中",
+      "sensor array"
+    ],
+    "keywords_exclude": [
+      "DCP PANIC",
+      "ANS2",
+      "AppleBaseband"
+    ],
+    "user_impression": "固定时间重启，但传感器代码不在表内",
+    "primary_suspect": "未知传感器/外设通信缺失",
+    "secondary_suspect": "维修后相关部件",
+    "third_suspect": "主板通信线路",
+    "exclusion_reason": "先确认固定重启周期；提取 sensor 原文；结合维修史映射部件；从外设隔离开始",
+    "user_advice": "要求上传完整日志和维修史；不要仅凭未知代码换主板",
+    "technician_advice": "按机型查 sensor 表；拆机逐个断开/替换可疑外设，记录验证结果",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中",
+    "base_confidence": 0.62,
+    "base_score": 65,
+    "penalty": -20,
+    "conflict_handling": "未知代码只能给中低置信度",
+    "auto_questions": [
+      "请补充 sensor 原文、机型、维修史、是否固定180秒"
+    ],
+    "source_note": "规则化样本",
+    "source_url": "https://www.ifixit.com/Wiki/iPhone_Restarting",
+    "verified_by_repair": false,
+    "notes": "V2 保留未知 sensor 兜底规则。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0020",
+    "status": "Active",
+    "priority": "P1",
+    "evidence_level": "C",
+    "device_scope": "iPhone 11-14",
+    "category": "iPhone11-14 系列",
+    "log_type": "panic-full",
+    "trigger_scene": "传感器/三分钟重启",
+    "rule_name": "未知 Missing sensor",
+    "keywords_all": [
+      "thermalmonitord",
+      "Missing sensor(s)"
+    ],
+    "keywords_any": [
+      "sensor",
+      "watchdog timeout",
+      "180 seconds"
+    ],
+    "keywords_optional": [
+      "未在 Sensor 对照表中",
+      "sensor array"
+    ],
+    "keywords_exclude": [
+      "DCP PANIC",
+      "ANS2",
+      "AppleBaseband"
+    ],
+    "user_impression": "固定时间重启，但传感器代码不在表内",
+    "primary_suspect": "未知传感器/外设通信缺失",
+    "secondary_suspect": "维修后相关部件",
+    "third_suspect": "主板通信线路",
+    "exclusion_reason": "先确认固定重启周期；提取 sensor 原文；结合维修史映射部件；从外设隔离开始",
+    "user_advice": "要求上传完整日志和维修史；不要仅凭未知代码换主板",
+    "technician_advice": "按机型查 sensor 表；拆机逐个断开/替换可疑外设，记录验证结果",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中",
+    "base_confidence": 0.66,
+    "base_score": 65,
+    "penalty": -20,
+    "conflict_handling": "未知代码只能给中低置信度",
+    "auto_questions": [
+      "请补充 sensor 原文、机型、维修史、是否固定180秒"
+    ],
+    "source_note": "规则化样本",
+    "source_url": "https://www.ifixit.com/Wiki/iPhone_Restarting",
+    "verified_by_repair": false,
+    "notes": "V2 保留未知 sensor 兜底规则。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0021",
+    "status": "Active",
+    "priority": "P1",
+    "evidence_level": "C",
+    "device_scope": "iPhone X/8/7及以下",
+    "category": "旧机型",
+    "log_type": "panic-full",
+    "trigger_scene": "传感器/三分钟重启",
+    "rule_name": "未知 Missing sensor",
+    "keywords_all": [
+      "thermalmonitord",
+      "Missing sensor(s)"
+    ],
+    "keywords_any": [
+      "sensor",
+      "watchdog timeout",
+      "180 seconds"
+    ],
+    "keywords_optional": [
+      "未在 Sensor 对照表中",
+      "sensor array"
+    ],
+    "keywords_exclude": [
+      "DCP PANIC",
+      "ANS2",
+      "AppleBaseband"
+    ],
+    "user_impression": "固定时间重启，但传感器代码不在表内",
+    "primary_suspect": "未知传感器/外设通信缺失",
+    "secondary_suspect": "维修后相关部件",
+    "third_suspect": "主板通信线路",
+    "exclusion_reason": "先确认固定重启周期；提取 sensor 原文；结合维修史映射部件；从外设隔离开始",
+    "user_advice": "要求上传完整日志和维修史；不要仅凭未知代码换主板",
+    "technician_advice": "按机型查 sensor 表；拆机逐个断开/替换可疑外设，记录验证结果",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中",
+    "base_confidence": 0.55,
+    "base_score": 65,
+    "penalty": -20,
+    "conflict_handling": "未知代码只能给中低置信度",
+    "auto_questions": [
+      "请补充 sensor 原文、机型、维修史、是否固定180秒"
+    ],
+    "source_note": "规则化样本",
+    "source_url": "https://www.ifixit.com/Wiki/iPhone_Restarting",
+    "verified_by_repair": false,
+    "notes": "V2 保留未知 sensor 兜底规则。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0022",
+    "status": "Active",
+    "priority": "P1",
+    "evidence_level": "C",
+    "device_scope": "iPhone 16 系列",
+    "category": "iPhone16+",
+    "log_type": "panic-full",
+    "trigger_scene": "SMC/传感器总线",
+    "rule_name": "SMC BSC failure/传感器总线",
+    "keywords_all": [
+      "SMC PANIC",
+      "sensor array",
+      "2097152"
+    ],
+    "keywords_any": [
+      "BSC failure",
+      "AppleSMC",
+      "smc",
+      "target/d"
+    ],
+    "keywords_optional": [
+      "i2c",
+      "thermalmonitord",
+      "Missing sensor"
+    ],
+    "keywords_exclude": [
+      "DCP PANIC",
+      "ANS2 Recoverable",
+      "panic-base"
+    ],
+    "user_impression": "多见重启，panicString含 SMC PANIC sensor array 0 - 2097152",
+    "primary_suspect": "新机型外设传感器或总线异常",
+    "secondary_suspect": "尾插/后壳/电池相关传感链路",
+    "third_suspect": "主板 BSC/I2C 通信",
+    "exclusion_reason": "1. 确认机型代际 2. 查询 sensor array 对照表 3. 结合维修史定位外设 4. 已知良品件/外设隔离 5. 记录实际维修结果反哺规则",
+    "user_advice": "这是新机型传感器/总线类线索，需结合维修史，不建议自行拆机",
+    "technician_advice": "先按机型与代码映射筛查；无法稳定映射时用外设隔离和总线测量确认",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中高",
+    "base_confidence": 0.64,
+    "base_score": 72,
+    "penalty": -18,
+    "conflict_handling": "若只有 SMC 无代码，降为兜底规则",
+    "auto_questions": [
+      "是否换过屏/尾插/电池/后壳？sensor array 数字完整是多少？"
+    ],
+    "source_note": "公开案例+规则化样本",
+    "source_url": "前序案例库：iPhone16+、iPhone11-15、XS/XR/SE、iPhone8/X、iPhone7及以下案例表",
+    "verified_by_repair": false,
+    "notes": "新机型 sensor array 映射需持续校准。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0023",
+    "status": "Active",
+    "priority": "P1",
+    "evidence_level": "C",
+    "device_scope": "iPhone 16 系列",
+    "category": "iPhone16+",
+    "log_type": "panic-full",
+    "trigger_scene": "SMC/传感器总线",
+    "rule_name": "SMC BSC failure/传感器总线",
+    "keywords_all": [
+      "SMC PANIC",
+      "sensor array",
+      "3145728"
+    ],
+    "keywords_any": [
+      "BSC failure",
+      "AppleSMC",
+      "smc",
+      "target/d"
+    ],
+    "keywords_optional": [
+      "i2c",
+      "thermalmonitord",
+      "Missing sensor"
+    ],
+    "keywords_exclude": [
+      "DCP PANIC",
+      "ANS2 Recoverable",
+      "panic-base"
+    ],
+    "user_impression": "panicString含 sensor array 0 - 3145728",
+    "primary_suspect": "新机型外设传感器或总线异常",
+    "secondary_suspect": "屏幕/前感/后壳传感链路",
+    "third_suspect": "主板 BSC/I2C 通信",
+    "exclusion_reason": "1. 确认机型代际 2. 查询 sensor array 对照表 3. 结合维修史定位外设 4. 已知良品件/外设隔离 5. 记录实际维修结果反哺规则",
+    "user_advice": "这是新机型传感器/总线类线索，需结合维修史，不建议自行拆机",
+    "technician_advice": "先按机型与代码映射筛查；无法稳定映射时用外设隔离和总线测量确认",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中高",
+    "base_confidence": 0.64,
+    "base_score": 72,
+    "penalty": -18,
+    "conflict_handling": "若只有 SMC 无代码，降为兜底规则",
+    "auto_questions": [
+      "是否换过屏/尾插/电池/后壳？sensor array 数字完整是多少？"
+    ],
+    "source_note": "公开案例+规则化样本",
+    "source_url": "前序案例库：iPhone16+、iPhone11-15、XS/XR/SE、iPhone8/X、iPhone7及以下案例表",
+    "verified_by_repair": false,
+    "notes": "新机型 sensor array 映射需持续校准。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0024",
+    "status": "Active",
+    "priority": "P1",
+    "evidence_level": "C",
+    "device_scope": "iPhone 16 系列",
+    "category": "iPhone16+",
+    "log_type": "panic-full",
+    "trigger_scene": "SMC/传感器总线",
+    "rule_name": "SMC BSC failure/传感器总线",
+    "keywords_all": [
+      "SMC PANIC",
+      "sensor array",
+      "3670016"
+    ],
+    "keywords_any": [
+      "BSC failure",
+      "AppleSMC",
+      "smc",
+      "target/d"
+    ],
+    "keywords_optional": [
+      "i2c",
+      "thermalmonitord",
+      "Missing sensor"
+    ],
+    "keywords_exclude": [
+      "DCP PANIC",
+      "ANS2 Recoverable",
+      "panic-base"
+    ],
+    "user_impression": "panicString含 sensor array 0 - 3670016",
+    "primary_suspect": "电池/尾插/无线充传感链路",
+    "secondary_suspect": "无线充/后壳/电池传感链路",
+    "third_suspect": "主板 BSC/I2C 通信",
+    "exclusion_reason": "1. 确认机型代际 2. 查询 sensor array 对照表 3. 结合维修史定位外设 4. 已知良品件/外设隔离 5. 记录实际维修结果反哺规则",
+    "user_advice": "这是新机型传感器/总线类线索，需结合维修史，不建议自行拆机",
+    "technician_advice": "先按机型与代码映射筛查；无法稳定映射时用外设隔离和总线测量确认",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中高",
+    "base_confidence": 0.64,
+    "base_score": 72,
+    "penalty": -18,
+    "conflict_handling": "若只有 SMC 无代码，降为兜底规则",
+    "auto_questions": [
+      "是否换过屏/尾插/电池/后壳？sensor array 数字完整是多少？"
+    ],
+    "source_note": "公开案例+规则化样本",
+    "source_url": "前序案例库：iPhone16+、iPhone11-15、XS/XR/SE、iPhone8/X、iPhone7及以下案例表",
+    "verified_by_repair": false,
+    "notes": "新机型 sensor array 映射需持续校准。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0025",
+    "status": "Active",
+    "priority": "P1",
+    "evidence_level": "C",
+    "device_scope": "iPhone 15/16 系列",
+    "category": "iPhone15/16",
+    "log_type": "panic-full",
+    "trigger_scene": "SMC/传感器总线",
+    "rule_name": "SMC sensor array",
+    "keywords_all": [
+      "SMC PANIC",
+      "sensor array",
+      "1048576"
+    ],
+    "keywords_any": [
+      "BSC failure",
+      "AppleSMC",
+      "smc",
+      "target/d"
+    ],
+    "keywords_optional": [
+      "i2c",
+      "thermalmonitord",
+      "Missing sensor"
+    ],
+    "keywords_exclude": [
+      "DCP PANIC",
+      "ANS2 Recoverable",
+      "panic-base"
+    ],
+    "user_impression": "SMC PANIC，sensor array代码为1048576",
+    "primary_suspect": "外设传感器缺失",
+    "secondary_suspect": "维修史相关部件",
+    "third_suspect": "主板传感器总线",
+    "exclusion_reason": "1. 确认机型代际 2. 查询 sensor array 对照表 3. 结合维修史定位外设 4. 已知良品件/外设隔离 5. 记录实际维修结果反哺规则",
+    "user_advice": "这是新机型传感器/总线类线索，需结合维修史，不建议自行拆机",
+    "technician_advice": "先按机型与代码映射筛查；无法稳定映射时用外设隔离和总线测量确认",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中高",
+    "base_confidence": 0.64,
+    "base_score": 72,
+    "penalty": -18,
+    "conflict_handling": "若只有 SMC 无代码，降为兜底规则",
+    "auto_questions": [
+      "是否换过屏/尾插/电池/后壳？sensor array 数字完整是多少？"
+    ],
+    "source_note": "公开案例+规则化样本",
+    "source_url": "前序案例库：iPhone16+、iPhone11-15、XS/XR/SE、iPhone8/X、iPhone7及以下案例表",
+    "verified_by_repair": false,
+    "notes": "新机型 sensor array 映射需持续校准。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0026",
+    "status": "Active",
+    "priority": "P1",
+    "evidence_level": "C",
+    "device_scope": "iPhone 13-16 系列",
+    "category": "iPhone13-16",
+    "log_type": "panic-full",
+    "trigger_scene": "SMC/传感器总线",
+    "rule_name": "SMC sensor array",
+    "keywords_all": [
+      "SMC PANIC",
+      "sensor array",
+      "524288"
+    ],
+    "keywords_any": [
+      "BSC failure",
+      "AppleSMC",
+      "smc",
+      "target/d"
+    ],
+    "keywords_optional": [
+      "i2c",
+      "thermalmonitord",
+      "Missing sensor"
+    ],
+    "keywords_exclude": [
+      "DCP PANIC",
+      "ANS2 Recoverable",
+      "panic-base"
+    ],
+    "user_impression": "SMC sensor array 0 - 524288",
+    "primary_suspect": "外设传感器缺失",
+    "secondary_suspect": "电池/屏幕/尾插相关",
+    "third_suspect": "主板传感器总线",
+    "exclusion_reason": "1. 确认机型代际 2. 查询 sensor array 对照表 3. 结合维修史定位外设 4. 已知良品件/外设隔离 5. 记录实际维修结果反哺规则",
+    "user_advice": "这是新机型传感器/总线类线索，需结合维修史，不建议自行拆机",
+    "technician_advice": "先按机型与代码映射筛查；无法稳定映射时用外设隔离和总线测量确认",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中高",
+    "base_confidence": 0.64,
+    "base_score": 72,
+    "penalty": -18,
+    "conflict_handling": "若只有 SMC 无代码，降为兜底规则",
+    "auto_questions": [
+      "是否换过屏/尾插/电池/后壳？sensor array 数字完整是多少？"
+    ],
+    "source_note": "公开案例+规则化样本",
+    "source_url": "前序案例库：iPhone16+、iPhone11-15、XS/XR/SE、iPhone8/X、iPhone7及以下案例表",
+    "verified_by_repair": false,
+    "notes": "新机型 sensor array 映射需持续校准。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0027",
+    "status": "Active",
+    "priority": "P1",
+    "evidence_level": "C",
+    "device_scope": "iPhone 13-16 系列",
+    "category": "iPhone13-16",
+    "log_type": "panic-full",
+    "trigger_scene": "SMC/传感器总线",
+    "rule_name": "SMC sensor array",
+    "keywords_all": [
+      "SMC PANIC",
+      "sensor array",
+      "65536"
+    ],
+    "keywords_any": [
+      "BSC failure",
+      "AppleSMC",
+      "smc",
+      "target/d"
+    ],
+    "keywords_optional": [
+      "i2c",
+      "thermalmonitord",
+      "Missing sensor"
+    ],
+    "keywords_exclude": [
+      "DCP PANIC",
+      "ANS2 Recoverable",
+      "panic-base"
+    ],
+    "user_impression": "SMC sensor array 0 - 65536",
+    "primary_suspect": "外设传感器缺失",
+    "secondary_suspect": "前感/屏幕相关",
+    "third_suspect": "主板通信",
+    "exclusion_reason": "1. 确认机型代际 2. 查询 sensor array 对照表 3. 结合维修史定位外设 4. 已知良品件/外设隔离 5. 记录实际维修结果反哺规则",
+    "user_advice": "这是新机型传感器/总线类线索，需结合维修史，不建议自行拆机",
+    "technician_advice": "先按机型与代码映射筛查；无法稳定映射时用外设隔离和总线测量确认",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中高",
+    "base_confidence": 0.64,
+    "base_score": 72,
+    "penalty": -18,
+    "conflict_handling": "若只有 SMC 无代码，降为兜底规则",
+    "auto_questions": [
+      "是否换过屏/尾插/电池/后壳？sensor array 数字完整是多少？"
+    ],
+    "source_note": "公开案例+规则化样本",
+    "source_url": "前序案例库：iPhone16+、iPhone11-15、XS/XR/SE、iPhone8/X、iPhone7及以下案例表",
+    "verified_by_repair": false,
+    "notes": "新机型 sensor array 映射需持续校准。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0028",
+    "status": "Active",
+    "priority": "P1",
+    "evidence_level": "C",
+    "device_scope": "iPhone 13-16 系列",
+    "category": "iPhone13-16",
+    "log_type": "panic-full",
+    "trigger_scene": "SMC/传感器总线",
+    "rule_name": "SMC sensor array",
+    "keywords_all": [
+      "SMC PANIC",
+      "sensor array",
+      "131072"
+    ],
+    "keywords_any": [
+      "BSC failure",
+      "AppleSMC",
+      "smc",
+      "target/d"
+    ],
+    "keywords_optional": [
+      "i2c",
+      "thermalmonitord",
+      "Missing sensor"
+    ],
+    "keywords_exclude": [
+      "DCP PANIC",
+      "ANS2 Recoverable",
+      "panic-base"
+    ],
+    "user_impression": "SMC sensor array 0 - 131072",
+    "primary_suspect": "外设传感器缺失",
+    "secondary_suspect": "后壳/无线充相关",
+    "third_suspect": "主板通信",
+    "exclusion_reason": "1. 确认机型代际 2. 查询 sensor array 对照表 3. 结合维修史定位外设 4. 已知良品件/外设隔离 5. 记录实际维修结果反哺规则",
+    "user_advice": "这是新机型传感器/总线类线索，需结合维修史，不建议自行拆机",
+    "technician_advice": "先按机型与代码映射筛查；无法稳定映射时用外设隔离和总线测量确认",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中高",
+    "base_confidence": 0.64,
+    "base_score": 72,
+    "penalty": -18,
+    "conflict_handling": "若只有 SMC 无代码，降为兜底规则",
+    "auto_questions": [
+      "是否换过屏/尾插/电池/后壳？sensor array 数字完整是多少？"
+    ],
+    "source_note": "公开案例+规则化样本",
+    "source_url": "前序案例库：iPhone16+、iPhone11-15、XS/XR/SE、iPhone8/X、iPhone7及以下案例表",
+    "verified_by_repair": false,
+    "notes": "新机型 sensor array 映射需持续校准。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0029",
+    "status": "Active",
+    "priority": "P1",
+    "evidence_level": "C",
+    "device_scope": "iPhone 13-16 系列",
+    "category": "iPhone13-16",
+    "log_type": "panic-full",
+    "trigger_scene": "SMC/传感器总线",
+    "rule_name": "SMC sensor array",
+    "keywords_all": [
+      "SMC PANIC",
+      "sensor array",
+      "262144"
+    ],
+    "keywords_any": [
+      "BSC failure",
+      "AppleSMC",
+      "smc",
+      "target/d"
+    ],
+    "keywords_optional": [
+      "i2c",
+      "thermalmonitord",
+      "Missing sensor"
+    ],
+    "keywords_exclude": [
+      "DCP PANIC",
+      "ANS2 Recoverable",
+      "panic-base"
+    ],
+    "user_impression": "SMC sensor array 0 - 262144",
+    "primary_suspect": "外设传感器缺失",
+    "secondary_suspect": "电池/温度相关",
+    "third_suspect": "主板通信",
+    "exclusion_reason": "1. 确认机型代际 2. 查询 sensor array 对照表 3. 结合维修史定位外设 4. 已知良品件/外设隔离 5. 记录实际维修结果反哺规则",
+    "user_advice": "这是新机型传感器/总线类线索，需结合维修史，不建议自行拆机",
+    "technician_advice": "先按机型与代码映射筛查；无法稳定映射时用外设隔离和总线测量确认",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中高",
+    "base_confidence": 0.64,
+    "base_score": 72,
+    "penalty": -18,
+    "conflict_handling": "若只有 SMC 无代码，降为兜底规则",
+    "auto_questions": [
+      "是否换过屏/尾插/电池/后壳？sensor array 数字完整是多少？"
+    ],
+    "source_note": "公开案例+规则化样本",
+    "source_url": "前序案例库：iPhone16+、iPhone11-15、XS/XR/SE、iPhone8/X、iPhone7及以下案例表",
+    "verified_by_repair": false,
+    "notes": "新机型 sensor array 映射需持续校准。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0030",
+    "status": "Active",
+    "priority": "P1",
+    "evidence_level": "A",
+    "device_scope": "全系列",
+    "category": "全代际",
+    "log_type": "panic-full",
+    "trigger_scene": "显示/触控/GPU",
+    "rule_name": "显示链路或图形栈",
+    "keywords_all": [
+      "DCP PANIC",
+      "MIPIDSI"
+    ],
+    "keywords_any": [
+      "AppleDCPSynopsysMIPIDSIController",
+      "Timing out on commit"
+    ],
+    "keywords_optional": [
+      "screen",
+      "display",
+      "sleep/wake",
+      "black screen"
+    ],
+    "keywords_exclude": [
+      "ANS2",
+      "AppleBaseband",
+      "thermalmonitord Missing sensor"
+    ],
+    "user_impression": "黑屏/亮屏/锁屏时重启，日志DCP MIPIDSI timeout",
+    "primary_suspect": "屏幕总成",
+    "secondary_suspect": "屏幕排线/座子",
+    "third_suspect": "主板显示MIPI/供电",
+    "exclusion_reason": "1. 判断是否换屏/摔落 2. 多条panic是否同为显示链路 3. 良品屏/排线/座子测试 4. 仍复现再查主板显示供电/MIPI",
+    "user_advice": "屏幕链路高概率；先备份，优先检查屏幕/排线",
+    "technician_advice": "良品屏 A/B 测试；查显示座子、MIPI线、显示供电",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "高",
+    "base_confidence": 0.86,
+    "base_score": 78,
+    "penalty": -15,
+    "conflict_handling": "若同时命中 ANS 或 baseband，按数据/通信高风险优先",
+    "auto_questions": [
+      "是否换过屏？重启发生在亮屏、锁屏、充电还是相机？"
+    ],
+    "source_note": "公开资料+维修经验",
+    "source_url": "https://www.ifixit.com/Wiki/iPhone_Kernel_Panics",
+    "verified_by_repair": false,
+    "notes": "显示类规则。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0031",
+    "status": "Active",
+    "priority": "P1",
+    "evidence_level": "B",
+    "device_scope": "全系列",
+    "category": "全代际",
+    "log_type": "panic-full",
+    "trigger_scene": "显示/触控/GPU",
+    "rule_name": "显示链路或图形栈",
+    "keywords_all": [
+      "DCP PANIC",
+      "iomfb_mailbox"
+    ],
+    "keywords_any": [
+      "iomfb_driver",
+      "iomfb",
+      "disp"
+    ],
+    "keywords_optional": [
+      "screen",
+      "display",
+      "sleep/wake",
+      "black screen"
+    ],
+    "keywords_exclude": [
+      "ANS2",
+      "AppleBaseband",
+      "thermalmonitord Missing sensor"
+    ],
+    "user_impression": "亮屏、息屏、切换应用或相机时重启",
+    "primary_suspect": "屏幕总成/显示管线",
+    "secondary_suspect": "DCP/显示协处理器通信异常",
+    "third_suspect": "主板显示电源/数据线",
+    "exclusion_reason": "1. 判断是否换屏/摔落 2. 多条panic是否同为显示链路 3. 良品屏/排线/座子测试 4. 仍复现再查主板显示供电/MIPI",
+    "user_advice": "偏显示链路问题，若换屏后出现优先返修屏幕",
+    "technician_advice": "测试良品屏；检查显示座子；复现 sleep/wake",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "高",
+    "base_confidence": 0.82,
+    "base_score": 78,
+    "penalty": -15,
+    "conflict_handling": "若同时命中 ANS 或 baseband，按数据/通信高风险优先",
+    "auto_questions": [
+      "是否换过屏？重启发生在亮屏、锁屏、充电还是相机？"
+    ],
+    "source_note": "公开资料+维修经验",
+    "source_url": "https://www.ifixit.com/Wiki/iPhone_Kernel_Panics",
+    "verified_by_repair": false,
+    "notes": "显示类规则。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0032",
+    "status": "Active",
+    "priority": "P1",
+    "evidence_level": "B",
+    "device_scope": "全系列",
+    "category": "全代际",
+    "log_type": "panic-full",
+    "trigger_scene": "显示/触控/GPU",
+    "rule_name": "显示链路或图形栈",
+    "keywords_all": [
+      "DCP PANIC",
+      "dcpext",
+      "mailbox"
+    ],
+    "keywords_any": [
+      "display",
+      "DCPAVController"
+    ],
+    "keywords_optional": [
+      "screen",
+      "display",
+      "sleep/wake",
+      "black screen"
+    ],
+    "keywords_exclude": [
+      "ANS2",
+      "AppleBaseband",
+      "thermalmonitord Missing sensor"
+    ],
+    "user_impression": "随机黑屏重启，DCP mailbox关键词",
+    "primary_suspect": "屏幕或DCP通信",
+    "secondary_suspect": "显示供电/座子",
+    "third_suspect": "系统显示驱动偶发",
+    "exclusion_reason": "1. 判断是否换屏/摔落 2. 多条panic是否同为显示链路 3. 良品屏/排线/座子测试 4. 仍复现再查主板显示供电/MIPI",
+    "user_advice": "显示链路优先；若单次可观察，多次则检测",
+    "technician_advice": "良品屏/座子/显示电源排查；读取多条panic确认一致",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中高",
+    "base_confidence": 0.74,
+    "base_score": 78,
+    "penalty": -15,
+    "conflict_handling": "若同时命中 ANS 或 baseband，按数据/通信高风险优先",
+    "auto_questions": [
+      "是否换过屏？重启发生在亮屏、锁屏、充电还是相机？"
+    ],
+    "source_note": "公开资料+维修经验",
+    "source_url": "https://www.ifixit.com/Wiki/iPhone_Kernel_Panics",
+    "verified_by_repair": false,
+    "notes": "显示类规则。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0033",
+    "status": "Active",
+    "priority": "P1",
+    "evidence_level": "C",
+    "device_scope": "全系列",
+    "category": "全代际",
+    "log_type": "panic-full",
+    "trigger_scene": "显示/触控/GPU",
+    "rule_name": "显示链路或图形栈",
+    "keywords_all": [
+      "WindowServer",
+      "watchdog timeout"
+    ],
+    "keywords_any": [
+      "backboardd",
+      "displayservices"
+    ],
+    "keywords_optional": [
+      "screen",
+      "display",
+      "sleep/wake",
+      "black screen"
+    ],
+    "keywords_exclude": [
+      "ANS2",
+      "AppleBaseband",
+      "thermalmonitord Missing sensor"
+    ],
+    "user_impression": "界面卡死后重启但无DCP/硬件关键词",
+    "primary_suspect": "软件显示栈卡死",
+    "secondary_suspect": "第三方App/系统配置",
+    "third_suspect": "硬件显示链路",
+    "exclusion_reason": "1. 判断是否换屏/摔落 2. 多条panic是否同为显示链路 3. 良品屏/排线/座子测试 4. 仍复现再查主板显示供电/MIPI",
+    "user_advice": "先软件排查：更新、卸载异常App、重置设置",
+    "technician_advice": "若多次伴随DCP/iomfb才转硬件检测",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中",
+    "base_confidence": 0.55,
+    "base_score": 78,
+    "penalty": -15,
+    "conflict_handling": "若同时命中 ANS 或 baseband，按数据/通信高风险优先",
+    "auto_questions": [
+      "是否换过屏？重启发生在亮屏、锁屏、充电还是相机？"
+    ],
+    "source_note": "公开资料+维修经验",
+    "source_url": "https://www.ifixit.com/Wiki/iPhone_Kernel_Panics",
+    "verified_by_repair": false,
+    "notes": "显示类规则。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0034",
+    "status": "Active",
+    "priority": "P1",
+    "evidence_level": "C",
+    "device_scope": "全系列",
+    "category": "全代际",
+    "log_type": "panic-full",
+    "trigger_scene": "显示/触控/GPU",
+    "rule_name": "显示链路或图形栈",
+    "keywords_all": [
+      "AGX",
+      "GPU fault"
+    ],
+    "keywords_any": [
+      "GFX",
+      "graphics",
+      "panic"
+    ],
+    "keywords_optional": [
+      "screen",
+      "display",
+      "sleep/wake",
+      "black screen"
+    ],
+    "keywords_exclude": [
+      "ANS2",
+      "AppleBaseband",
+      "thermalmonitord Missing sensor"
+    ],
+    "user_impression": "打游戏/相机/高负载图形时重启",
+    "primary_suspect": "GPU/图形驱动",
+    "secondary_suspect": "主板SoC/显存相关",
+    "third_suspect": "系统软件/游戏触发",
+    "exclusion_reason": "1. 判断是否换屏/摔落 2. 多条panic是否同为显示链路 3. 良品屏/排线/座子测试 4. 仍复现再查主板显示供电/MIPI",
+    "user_advice": "先更新/备份；若多次同类需主板检测",
+    "technician_advice": "压力测试复现；排除App后查主板/SoC周边供电",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "高",
+    "base_confidence": 0.6,
+    "base_score": 78,
+    "penalty": -15,
+    "conflict_handling": "若同时命中 ANS 或 baseband，按数据/通信高风险优先",
+    "auto_questions": [
+      "是否换过屏？重启发生在亮屏、锁屏、充电还是相机？"
+    ],
+    "source_note": "公开资料+维修经验",
+    "source_url": "https://www.ifixit.com/Wiki/iPhone_Kernel_Panics",
+    "verified_by_repair": false,
+    "notes": "显示类规则。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0035",
+    "status": "Active",
+    "priority": "P1",
+    "evidence_level": "C",
+    "device_scope": "全系列",
+    "category": "全代际",
+    "log_type": "panic-full",
+    "trigger_scene": "显示/触控/GPU",
+    "rule_name": "显示链路或图形栈",
+    "keywords_all": [
+      "AppleCLCD",
+      "display"
+    ],
+    "keywords_any": [
+      "LCD",
+      "framebuffer"
+    ],
+    "keywords_optional": [
+      "screen",
+      "display",
+      "sleep/wake",
+      "black screen"
+    ],
+    "keywords_exclude": [
+      "ANS2",
+      "AppleBaseband",
+      "thermalmonitord Missing sensor"
+    ],
+    "user_impression": "换屏后重启或触控异常",
+    "primary_suspect": "屏幕/触控显示",
+    "secondary_suspect": "屏幕连接器",
+    "third_suspect": "主板显示线路",
+    "exclusion_reason": "1. 判断是否换屏/摔落 2. 多条panic是否同为显示链路 3. 良品屏/排线/座子测试 4. 仍复现再查主板显示供电/MIPI",
+    "user_advice": "屏幕质量和排线优先",
+    "technician_advice": "良品屏测试，查触控/显示供电",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中高",
+    "base_confidence": 0.7,
+    "base_score": 78,
+    "penalty": -15,
+    "conflict_handling": "若同时命中 ANS 或 baseband，按数据/通信高风险优先",
+    "auto_questions": [
+      "是否换过屏？重启发生在亮屏、锁屏、充电还是相机？"
+    ],
+    "source_note": "公开资料+维修经验",
+    "source_url": "https://www.ifixit.com/Wiki/iPhone_Kernel_Panics",
+    "verified_by_repair": false,
+    "notes": "显示类规则。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0036",
+    "status": "Active",
+    "priority": "P1",
+    "evidence_level": "C",
+    "device_scope": "全系列",
+    "category": "全代际",
+    "log_type": "panic-full",
+    "trigger_scene": "显示/触控/GPU",
+    "rule_name": "显示链路或图形栈",
+    "keywords_all": [
+      "touch",
+      "digitizer",
+      "watchdog"
+    ],
+    "keywords_any": [
+      "HID",
+      "multitouch"
+    ],
+    "keywords_optional": [
+      "screen",
+      "display",
+      "sleep/wake",
+      "black screen"
+    ],
+    "keywords_exclude": [
+      "ANS2",
+      "AppleBaseband",
+      "thermalmonitord Missing sensor"
+    ],
+    "user_impression": "触控失灵后重启",
+    "primary_suspect": "触控层/屏幕",
+    "secondary_suspect": "触控IC/座子",
+    "third_suspect": "系统HID卡死",
+    "exclusion_reason": "1. 判断是否换屏/摔落 2. 多条panic是否同为显示链路 3. 良品屏/排线/座子测试 4. 仍复现再查主板显示供电/MIPI",
+    "user_advice": "优先检查屏幕触控排线",
+    "technician_advice": "良品屏幕测试；查触控通信",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中",
+    "base_confidence": 0.62,
+    "base_score": 78,
+    "penalty": -15,
+    "conflict_handling": "若同时命中 ANS 或 baseband，按数据/通信高风险优先",
+    "auto_questions": [
+      "是否换过屏？重启发生在亮屏、锁屏、充电还是相机？"
+    ],
+    "source_note": "公开资料+维修经验",
+    "source_url": "https://www.ifixit.com/Wiki/iPhone_Kernel_Panics",
+    "verified_by_repair": false,
+    "notes": "显示类规则。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0037",
+    "status": "Active",
+    "priority": "P1",
+    "evidence_level": "A",
+    "device_scope": "iPhone 6 Plus",
+    "category": "旧机型",
+    "log_type": "panic-full",
+    "trigger_scene": "显示/触控/GPU",
+    "rule_name": "显示链路或图形栈",
+    "keywords_all": [
+      "iPhone 6 Plus",
+      "touch disease"
+    ],
+    "keywords_any": [
+      "Multi-Touch",
+      "grey bar"
+    ],
+    "keywords_optional": [
+      "screen",
+      "display",
+      "sleep/wake",
+      "black screen"
+    ],
+    "keywords_exclude": [
+      "ANS2",
+      "AppleBaseband",
+      "thermalmonitord Missing sensor"
+    ],
+    "user_impression": "iPhone 6 Plus灰条/触控失灵",
+    "primary_suspect": "触控板层受力",
+    "secondary_suspect": "触控IC焊点",
+    "third_suspect": "屏幕次因",
+    "exclusion_reason": "1. 判断是否换屏/摔落 2. 多条panic是否同为显示链路 3. 良品屏/排线/座子测试 4. 仍复现再查主板显示供电/MIPI",
+    "user_advice": "旧机型触控通病，需维修点检测",
+    "technician_advice": "查触控IC/板层；Apple曾有相关维修计划",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中",
+    "base_confidence": 0.8,
+    "base_score": 78,
+    "penalty": -15,
+    "conflict_handling": "若同时命中 ANS 或 baseband，按数据/通信高风险优先",
+    "auto_questions": [
+      "是否换过屏？重启发生在亮屏、锁屏、充电还是相机？"
+    ],
+    "source_note": "公开资料+维修经验",
+    "source_url": "https://support.apple.com/iphone-6-plus-multitouch",
+    "verified_by_repair": false,
+    "notes": "显示类规则。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0038",
+    "status": "Active",
+    "priority": "P1",
+    "evidence_level": "B",
+    "device_scope": "全系列",
+    "category": "全代际",
+    "log_type": "panic-full/恢复错误",
+    "trigger_scene": "存储/NAND/ANS",
+    "rule_name": "存储链路",
+    "keywords_all": [
+      "ANS2 Recoverable Panic"
+    ],
+    "keywords_any": [
+      "AppleANS",
+      "NVMe",
+      "storage",
+      "NAND"
+    ],
+    "keywords_optional": [
+      "boot loop",
+      "restore failed",
+      "storage",
+      "NVMe"
+    ],
+    "keywords_exclude": [
+      "JetsamEvent only",
+      "DCP PANIC only"
+    ],
+    "user_impression": "随机重启、卡苹果、恢复失败",
+    "primary_suspect": "NAND/存储控制链路",
+    "secondary_suspect": "主板存储供电/焊点",
+    "third_suspect": "文件系统损坏",
+    "exclusion_reason": "1. 询问是否有备份 2. 停止反复刷机 3. 排除线材/电脑 4. 数据优先时先读数据 5. 再做主板存储检测",
+    "user_advice": "先备份数据，不要盲目抹机；存储类风险较高",
+    "technician_advice": "读数据优先；查NAND/ANS供电和焊接；必要时主板级维修",
+    "need_backup": true,
+    "can_flash": true,
+    "risk_level": "高",
+    "base_confidence": 0.82,
+    "base_score": 88,
+    "penalty": -10,
+    "conflict_handling": "存储类覆盖低优先级软件规则",
+    "auto_questions": [
+      "是否已备份？是否刷机报错？报错代码是多少？"
+    ],
+    "source_note": "公开资料+维修经验",
+    "source_url": "https://www.ifixit.com/Wiki/iPhone_Kernel_Panics",
+    "verified_by_repair": false,
+    "notes": "存储类默认高风险。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0039",
+    "status": "Active",
+    "priority": "P1",
+    "evidence_level": "B",
+    "device_scope": "全系列",
+    "category": "全代际",
+    "log_type": "panic-full/恢复错误",
+    "trigger_scene": "存储/NAND/ANS",
+    "rule_name": "存储链路",
+    "keywords_all": [
+      "Unexpected link down"
+    ],
+    "keywords_any": [
+      "ANS",
+      "NAND",
+      "NVMe"
+    ],
+    "keywords_optional": [
+      "boot loop",
+      "restore failed",
+      "storage",
+      "NVMe"
+    ],
+    "keywords_exclude": [
+      "JetsamEvent only",
+      "DCP PANIC only"
+    ],
+    "user_impression": "使用中突然重启或刷机失败",
+    "primary_suspect": "存储链路掉线",
+    "secondary_suspect": "NAND焊点/板层",
+    "third_suspect": "存储控制器供电",
+    "exclusion_reason": "1. 询问是否有备份 2. 停止反复刷机 3. 排除线材/电脑 4. 数据优先时先读数据 5. 再做主板存储检测",
+    "user_advice": "高数据风险，先备份/数据恢复咨询",
+    "technician_advice": "查NAND数据线、供电、板层；避免反复刷机",
+    "need_backup": true,
+    "can_flash": true,
+    "risk_level": "高",
+    "base_confidence": 0.78,
+    "base_score": 88,
+    "penalty": -10,
+    "conflict_handling": "存储类覆盖低优先级软件规则",
+    "auto_questions": [
+      "是否已备份？是否刷机报错？报错代码是多少？"
+    ],
+    "source_note": "公开资料+维修经验",
+    "source_url": "https://www.ifixit.com/Wiki/iPhone_Kernel_Panics",
+    "verified_by_repair": false,
+    "notes": "存储类默认高风险。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0040",
+    "status": "Active",
+    "priority": "P1",
+    "evidence_level": "A",
+    "device_scope": "全系列",
+    "category": "全代际",
+    "log_type": "panic-full/恢复错误",
+    "trigger_scene": "存储/NAND/ANS",
+    "rule_name": "存储链路",
+    "keywords_all": [
+      "NAND_FindFlashMedia"
+    ],
+    "keywords_any": [
+      "NAND",
+      "unable to find flash"
+    ],
+    "keywords_optional": [
+      "boot loop",
+      "restore failed",
+      "storage",
+      "NVMe"
+    ],
+    "keywords_exclude": [
+      "JetsamEvent only",
+      "DCP PANIC only"
+    ],
+    "user_impression": "卡开机/恢复错误",
+    "primary_suspect": "NAND无法识别",
+    "secondary_suspect": "NAND虚焊/损坏",
+    "third_suspect": "主板存储线路",
+    "exclusion_reason": "1. 询问是否有备份 2. 停止反复刷机 3. 排除线材/电脑 4. 数据优先时先读数据 5. 再做主板存储检测",
+    "user_advice": "数据风险极高，先停止反复刷机",
+    "technician_advice": "主板级NAND检测；读数据优先",
+    "need_backup": true,
+    "can_flash": true,
+    "risk_level": "高",
+    "base_confidence": 0.88,
+    "base_score": 88,
+    "penalty": -10,
+    "conflict_handling": "存储类覆盖低优先级软件规则",
+    "auto_questions": [
+      "是否已备份？是否刷机报错？报错代码是多少？"
+    ],
+    "source_note": "公开资料+维修经验",
+    "source_url": "https://www.ifixit.com/Wiki/iPhone_Kernel_Panics",
+    "verified_by_repair": false,
+    "notes": "存储类默认高风险。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0041",
+    "status": "Active",
+    "priority": "P1",
+    "evidence_level": "B",
+    "device_scope": "全系列",
+    "category": "全代际",
+    "log_type": "panic-full/恢复错误",
+    "trigger_scene": "存储/NAND/ANS",
+    "rule_name": "存储链路",
+    "keywords_all": [
+      "error 4013"
+    ],
+    "keywords_any": [
+      "restore",
+      "NAND",
+      "iTunes"
+    ],
+    "keywords_optional": [
+      "boot loop",
+      "restore failed",
+      "storage",
+      "NVMe"
+    ],
+    "keywords_exclude": [
+      "JetsamEvent only",
+      "DCP PANIC only"
+    ],
+    "user_impression": "恢复时报4013",
+    "primary_suspect": "NAND/存储或通信",
+    "secondary_suspect": "数据线/电脑环境",
+    "third_suspect": "主板硬件",
+    "exclusion_reason": "1. 询问是否有备份 2. 停止反复刷机 3. 排除线材/电脑 4. 数据优先时先读数据 5. 再做主板存储检测",
+    "user_advice": "先换线/电脑排除，再考虑硬件",
+    "technician_advice": "DFU恢复环境排除；仍失败查NAND/基带/供电",
+    "need_backup": true,
+    "can_flash": true,
+    "risk_level": "高",
+    "base_confidence": 0.68,
+    "base_score": 88,
+    "penalty": -10,
+    "conflict_handling": "存储类覆盖低优先级软件规则",
+    "auto_questions": [
+      "是否已备份？是否刷机报错？报错代码是多少？"
+    ],
+    "source_note": "公开资料+维修经验",
+    "source_url": "https://www.ifixit.com/Wiki/iPhone_Kernel_Panics",
+    "verified_by_repair": false,
+    "notes": "存储类默认高风险。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0042",
+    "status": "Active",
+    "priority": "P1",
+    "evidence_level": "B",
+    "device_scope": "全系列",
+    "category": "全代际",
+    "log_type": "panic-full/恢复错误",
+    "trigger_scene": "存储/NAND/ANS",
+    "rule_name": "存储链路",
+    "keywords_all": [
+      "error 4014"
+    ],
+    "keywords_any": [
+      "restore",
+      "NAND",
+      "USB"
+    ],
+    "keywords_optional": [
+      "boot loop",
+      "restore failed",
+      "storage",
+      "NVMe"
+    ],
+    "keywords_exclude": [
+      "JetsamEvent only",
+      "DCP PANIC only"
+    ],
+    "user_impression": "恢复时报4014",
+    "primary_suspect": "NAND/恢复通信异常",
+    "secondary_suspect": "USB/尾插/数据线",
+    "third_suspect": "主板存储",
+    "exclusion_reason": "1. 询问是否有备份 2. 停止反复刷机 3. 排除线材/电脑 4. 数据优先时先读数据 5. 再做主板存储检测",
+    "user_advice": "先换线/接口/电脑；无备份谨慎",
+    "technician_advice": "排除环境后查NAND、USB链路、供电",
+    "need_backup": true,
+    "can_flash": true,
+    "risk_level": "高",
+    "base_confidence": 0.66,
+    "base_score": 88,
+    "penalty": -10,
+    "conflict_handling": "存储类覆盖低优先级软件规则",
+    "auto_questions": [
+      "是否已备份？是否刷机报错？报错代码是多少？"
+    ],
+    "source_note": "公开资料+维修经验",
+    "source_url": "https://www.ifixit.com/Wiki/iPhone_Kernel_Panics",
+    "verified_by_repair": false,
+    "notes": "存储类默认高风险。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0043",
+    "status": "Active",
+    "priority": "P1",
+    "evidence_level": "C",
+    "device_scope": "全系列",
+    "category": "全代际",
+    "log_type": "panic-full/恢复错误",
+    "trigger_scene": "存储/NAND/ANS",
+    "rule_name": "存储链路",
+    "keywords_all": [
+      "error 9"
+    ],
+    "keywords_any": [
+      "restore",
+      "boot loop"
+    ],
+    "keywords_optional": [
+      "boot loop",
+      "restore failed",
+      "storage",
+      "NVMe"
+    ],
+    "keywords_exclude": [
+      "JetsamEvent only",
+      "DCP PANIC only"
+    ],
+    "user_impression": "刷机中断或循环恢复",
+    "primary_suspect": "USB/恢复中断",
+    "secondary_suspect": "尾插/数据线/电脑",
+    "third_suspect": "主板/NAND",
+    "exclusion_reason": "1. 询问是否有备份 2. 停止反复刷机 3. 排除线材/电脑 4. 数据优先时先读数据 5. 再做主板存储检测",
+    "user_advice": "先排除线材和电脑，再查硬件",
+    "technician_advice": "查USB链路/尾插/Tristar/Hydra，再查NAND",
+    "need_backup": true,
+    "can_flash": true,
+    "risk_level": "中高",
+    "base_confidence": 0.62,
+    "base_score": 88,
+    "penalty": -10,
+    "conflict_handling": "存储类覆盖低优先级软件规则",
+    "auto_questions": [
+      "是否已备份？是否刷机报错？报错代码是多少？"
+    ],
+    "source_note": "公开资料+维修经验",
+    "source_url": "https://www.ifixit.com/Wiki/iPhone_Kernel_Panics",
+    "verified_by_repair": false,
+    "notes": "存储类默认高风险。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0044",
+    "status": "Active",
+    "priority": "P1",
+    "evidence_level": "C",
+    "device_scope": "全系列",
+    "category": "全代际",
+    "log_type": "panic-full/恢复错误",
+    "trigger_scene": "存储/NAND/ANS",
+    "rule_name": "存储链路",
+    "keywords_all": [
+      "filesystem",
+      "fsck",
+      "apfs"
+    ],
+    "keywords_any": [
+      "mount failed",
+      "panic"
+    ],
+    "keywords_optional": [
+      "boot loop",
+      "restore failed",
+      "storage",
+      "NVMe"
+    ],
+    "keywords_exclude": [
+      "JetsamEvent only",
+      "DCP PANIC only"
+    ],
+    "user_impression": "更新/存储满后重启",
+    "primary_suspect": "文件系统损坏",
+    "secondary_suspect": "存储介质异常",
+    "third_suspect": "系统软件",
+    "exclusion_reason": "1. 询问是否有备份 2. 停止反复刷机 3. 排除线材/电脑 4. 数据优先时先读数据 5. 再做主板存储检测",
+    "user_advice": "可先备份和系统修复；多次复现转存储硬件",
+    "technician_advice": "保留数据优先；测试存储读写稳定性",
+    "need_backup": true,
+    "can_flash": true,
+    "risk_level": "中",
+    "base_confidence": 0.56,
+    "base_score": 88,
+    "penalty": -10,
+    "conflict_handling": "存储类覆盖低优先级软件规则",
+    "auto_questions": [
+      "是否已备份？是否刷机报错？报错代码是多少？"
+    ],
+    "source_note": "公开资料+维修经验",
+    "source_url": "https://www.ifixit.com/Wiki/iPhone_Kernel_Panics",
+    "verified_by_repair": false,
+    "notes": "存储类默认高风险。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0045",
+    "status": "Active",
+    "priority": "P1",
+    "evidence_level": "C",
+    "device_scope": "全系列",
+    "category": "全代际",
+    "log_type": "panic-full/恢复错误",
+    "trigger_scene": "存储/NAND/ANS",
+    "rule_name": "存储链路",
+    "keywords_all": [
+      "panic during restore"
+    ],
+    "keywords_any": [
+      "restore panic",
+      "ramrod"
+    ],
+    "keywords_optional": [
+      "boot loop",
+      "restore failed",
+      "storage",
+      "NVMe"
+    ],
+    "keywords_exclude": [
+      "JetsamEvent only",
+      "DCP PANIC only"
+    ],
+    "user_impression": "刷机/升级过程中panic",
+    "primary_suspect": "恢复流程硬件/软件交界",
+    "secondary_suspect": "线材/电脑/系统包",
+    "third_suspect": "主板硬件",
+    "exclusion_reason": "1. 询问是否有备份 2. 停止反复刷机 3. 排除线材/电脑 4. 数据优先时先读数据 5. 再做主板存储检测",
+    "user_advice": "先排除电脑/线/固件，再做硬件结论",
+    "technician_advice": "换环境重试一次；高风险则暂停",
+    "need_backup": true,
+    "can_flash": true,
+    "risk_level": "中",
+    "base_confidence": 0.52,
+    "base_score": 88,
+    "penalty": -10,
+    "conflict_handling": "存储类覆盖低优先级软件规则",
+    "auto_questions": [
+      "是否已备份？是否刷机报错？报错代码是多少？"
+    ],
+    "source_note": "公开资料+维修经验",
+    "source_url": "https://www.ifixit.com/Wiki/iPhone_Kernel_Panics",
+    "verified_by_repair": false,
+    "notes": "存储类默认高风险。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0046",
+    "status": "Active",
+    "priority": "P1",
+    "evidence_level": "B",
+    "device_scope": "全系列",
+    "category": "全代际",
+    "log_type": "panic-full/panic-base",
+    "trigger_scene": "基带/蜂窝通信",
+    "rule_name": "Baseband/CommCenter",
+    "keywords_all": [
+      "panic-base"
+    ],
+    "keywords_any": [
+      "AppleBaseband",
+      "baseband panic"
+    ],
+    "keywords_optional": [
+      "SIM",
+      "eSIM",
+      "IMEI",
+      "modem firmware"
+    ],
+    "keywords_exclude": [
+      "DCP PANIC only",
+      "thermalmonitord Missing sensor only"
+    ],
+    "user_impression": "无服务/插卡后重启/基带panic",
+    "primary_suspect": "基带CPU/基带系统",
+    "secondary_suspect": "基带电源/射频",
+    "third_suspect": "主板层/板层断线",
+    "exclusion_reason": "1. 是否插卡触发 2. 查看IMEI/调制解调器固件 3. 无卡/飞行模式复现 4. 数据备份 5. 基带主板检测",
+    "user_advice": "先备份；不要只换电池；通信硬件方向",
+    "technician_advice": "查基带电源、基带CPU、射频供电、板层；结合无服务现象",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "高",
+    "base_confidence": 0.8,
+    "base_score": 80,
+    "penalty": -10,
+    "conflict_handling": "若恢复错误-1，基带规则优先",
+    "auto_questions": [
+      "是否无服务？IMEI是否显示？插卡/开蜂窝是否更容易重启？"
+    ],
+    "source_note": "公开资料+维修经验",
+    "source_url": "公开维修问答/论坛案例 + 内部规则化样本，需持续回访校准",
+    "verified_by_repair": false,
+    "notes": "基带类需结合无服务现象。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0047",
+    "status": "Active",
+    "priority": "P1",
+    "evidence_level": "B",
+    "device_scope": "全系列",
+    "category": "全代际",
+    "log_type": "panic-full/panic-base",
+    "trigger_scene": "基带/蜂窝通信",
+    "rule_name": "Baseband/CommCenter",
+    "keywords_all": [
+      "AppleBasebandM20"
+    ],
+    "keywords_any": [
+      "baseband",
+      "BB"
+    ],
+    "keywords_optional": [
+      "SIM",
+      "eSIM",
+      "IMEI",
+      "modem firmware"
+    ],
+    "keywords_exclude": [
+      "DCP PANIC only",
+      "thermalmonitord Missing sensor only"
+    ],
+    "user_impression": "无服务、搜索网络、重启",
+    "primary_suspect": "基带相关",
+    "secondary_suspect": "射频/基带电源",
+    "third_suspect": "系统通信栈",
+    "exclusion_reason": "1. 是否插卡触发 2. 查看IMEI/调制解调器固件 3. 无卡/飞行模式复现 4. 数据备份 5. 基带主板检测",
+    "user_advice": "优先通信硬件排查",
+    "technician_advice": "基带日志/IMEI/调制解调器固件状态检查",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "高",
+    "base_confidence": 0.76,
+    "base_score": 80,
+    "penalty": -10,
+    "conflict_handling": "若恢复错误-1，基带规则优先",
+    "auto_questions": [
+      "是否无服务？IMEI是否显示？插卡/开蜂窝是否更容易重启？"
+    ],
+    "source_note": "公开资料+维修经验",
+    "source_url": "公开维修问答/论坛案例 + 内部规则化样本，需持续回访校准",
+    "verified_by_repair": false,
+    "notes": "基带类需结合无服务现象。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0048",
+    "status": "Active",
+    "priority": "P1",
+    "evidence_level": "C",
+    "device_scope": "全系列",
+    "category": "全代际",
+    "log_type": "panic-full/panic-base",
+    "trigger_scene": "基带/蜂窝通信",
+    "rule_name": "Baseband/CommCenter",
+    "keywords_all": [
+      "CommCenter",
+      "watchdog"
+    ],
+    "keywords_any": [
+      "baseband",
+      "cellular"
+    ],
+    "keywords_optional": [
+      "SIM",
+      "eSIM",
+      "IMEI",
+      "modem firmware"
+    ],
+    "keywords_exclude": [
+      "DCP PANIC only",
+      "thermalmonitord Missing sensor only"
+    ],
+    "user_impression": "插卡或打开蜂窝后卡死",
+    "primary_suspect": "通信进程卡死",
+    "secondary_suspect": "SIM/eSIM配置",
+    "third_suspect": "基带硬件",
+    "exclusion_reason": "1. 是否插卡触发 2. 查看IMEI/调制解调器固件 3. 无卡/飞行模式复现 4. 数据备份 5. 基带主板检测",
+    "user_advice": "先无卡测试、重置网络；多次复现查基带",
+    "technician_advice": "无卡/飞行模式/换SIM复现；再查基带",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中高",
+    "base_confidence": 0.6,
+    "base_score": 80,
+    "penalty": -10,
+    "conflict_handling": "若恢复错误-1，基带规则优先",
+    "auto_questions": [
+      "是否无服务？IMEI是否显示？插卡/开蜂窝是否更容易重启？"
+    ],
+    "source_note": "公开资料+维修经验",
+    "source_url": "公开维修问答/论坛案例 + 内部规则化样本，需持续回访校准",
+    "verified_by_repair": false,
+    "notes": "基带类需结合无服务现象。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0049",
+    "status": "Active",
+    "priority": "P1",
+    "evidence_level": "B",
+    "device_scope": "全系列",
+    "category": "全代际",
+    "log_type": "panic-full/panic-base",
+    "trigger_scene": "基带/蜂窝通信",
+    "rule_name": "Baseband/CommCenter",
+    "keywords_all": [
+      "No Service",
+      "Searching"
+    ],
+    "keywords_any": [
+      "baseband",
+      "-1"
+    ],
+    "keywords_optional": [
+      "SIM",
+      "eSIM",
+      "IMEI",
+      "modem firmware"
+    ],
+    "keywords_exclude": [
+      "DCP PANIC only",
+      "thermalmonitord Missing sensor only"
+    ],
+    "user_impression": "无服务/一直搜索/刷机-1",
+    "primary_suspect": "基带/射频",
+    "secondary_suspect": "SIM/网络配置",
+    "third_suspect": "主板通信",
+    "exclusion_reason": "1. 是否插卡触发 2. 查看IMEI/调制解调器固件 3. 无卡/飞行模式复现 4. 数据备份 5. 基带主板检测",
+    "user_advice": "先备份，基带类可能主板维修",
+    "technician_advice": "查IMEI是否存在；恢复-1重点基带/主板",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "高",
+    "base_confidence": 0.72,
+    "base_score": 80,
+    "penalty": -10,
+    "conflict_handling": "若恢复错误-1，基带规则优先",
+    "auto_questions": [
+      "是否无服务？IMEI是否显示？插卡/开蜂窝是否更容易重启？"
+    ],
+    "source_note": "公开资料+维修经验",
+    "source_url": "公开维修问答/论坛案例 + 内部规则化样本，需持续回访校准",
+    "verified_by_repair": false,
+    "notes": "基带类需结合无服务现象。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0050",
+    "status": "Active",
+    "priority": "P1",
+    "evidence_level": "B",
+    "device_scope": "全系列",
+    "category": "全代际",
+    "log_type": "panic-full/panic-base",
+    "trigger_scene": "基带/蜂窝通信",
+    "rule_name": "Baseband/CommCenter",
+    "keywords_all": [
+      "modem firmware missing"
+    ],
+    "keywords_any": [
+      "IMEI missing",
+      "baseband"
+    ],
+    "keywords_optional": [
+      "SIM",
+      "eSIM",
+      "IMEI",
+      "modem firmware"
+    ],
+    "keywords_exclude": [
+      "DCP PANIC only",
+      "thermalmonitord Missing sensor only"
+    ],
+    "user_impression": "设置里无调制解调器固件",
+    "primary_suspect": "基带无法初始化",
+    "secondary_suspect": "基带CPU/EEPROM/供电",
+    "third_suspect": "板层",
+    "exclusion_reason": "1. 是否插卡触发 2. 查看IMEI/调制解调器固件 3. 无卡/飞行模式复现 4. 数据备份 5. 基带主板检测",
+    "user_advice": "不建议盲目刷机；主板通信方向",
+    "technician_advice": "查基带供电、时钟、EEPROM/CPU",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "高",
+    "base_confidence": 0.84,
+    "base_score": 80,
+    "penalty": -10,
+    "conflict_handling": "若恢复错误-1，基带规则优先",
+    "auto_questions": [
+      "是否无服务？IMEI是否显示？插卡/开蜂窝是否更容易重启？"
+    ],
+    "source_note": "公开资料+维修经验",
+    "source_url": "公开维修问答/论坛案例 + 内部规则化样本，需持续回访校准",
+    "verified_by_repair": false,
+    "notes": "基带类需结合无服务现象。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0051",
+    "status": "Active",
+    "priority": "P1",
+    "evidence_level": "C",
+    "device_scope": "全系列",
+    "category": "全代际",
+    "log_type": "panic-full/panic-base",
+    "trigger_scene": "基带/蜂窝通信",
+    "rule_name": "Baseband/CommCenter",
+    "keywords_all": [
+      "cellular plan",
+      "eSIM",
+      "CommCenter"
+    ],
+    "keywords_any": [
+      "watchdog timeout"
+    ],
+    "keywords_optional": [
+      "SIM",
+      "eSIM",
+      "IMEI",
+      "modem firmware"
+    ],
+    "keywords_exclude": [
+      "DCP PANIC only",
+      "thermalmonitord Missing sensor only"
+    ],
+    "user_impression": "开蜂窝后异常但无硬件panic",
+    "primary_suspect": "eSIM/通信配置",
+    "secondary_suspect": "运营商配置/系统",
+    "third_suspect": "基带硬件低概率",
+    "exclusion_reason": "1. 是否插卡触发 2. 查看IMEI/调制解调器固件 3. 无卡/飞行模式复现 4. 数据备份 5. 基带主板检测",
+    "user_advice": "可先重置网络/更新运营商配置",
+    "technician_advice": "软件排除后再看基带硬件日志",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中",
+    "base_confidence": 0.48,
+    "base_score": 80,
+    "penalty": -10,
+    "conflict_handling": "若恢复错误-1，基带规则优先",
+    "auto_questions": [
+      "是否无服务？IMEI是否显示？插卡/开蜂窝是否更容易重启？"
+    ],
+    "source_note": "公开资料+维修经验",
+    "source_url": "公开维修问答/论坛案例 + 内部规则化样本，需持续回访校准",
+    "verified_by_repair": false,
+    "notes": "基带类需结合无服务现象。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0052",
+    "status": "Active",
+    "priority": "P2",
+    "evidence_level": "B",
+    "device_scope": "iPhone 8 及以上",
+    "category": "iPhone8-16+",
+    "log_type": "panic-full",
+    "trigger_scene": "无线/PCIe/NFC",
+    "rule_name": "无线通信链路",
+    "keywords_all": [
+      "AppleBCMWLAN"
+    ],
+    "keywords_any": [
+      "wlan",
+      "Wi-Fi",
+      "firmware"
+    ],
+    "keywords_optional": [
+      "Wi-Fi gray",
+      "Bluetooth unavailable",
+      "AirDrop"
+    ],
+    "keywords_exclude": [
+      "ANS2",
+      "baseband panic",
+      "DCP PANIC"
+    ],
+    "user_impression": "开Wi-Fi或使用网络时重启",
+    "primary_suspect": "Wi-Fi模块/无线链路",
+    "secondary_suspect": "PCIe通信",
+    "third_suspect": "系统网络驱动",
+    "exclusion_reason": "1. 关闭Wi-Fi/蓝牙/蜂窝分别测试 2. 看是否伴随PCIe/AppleBCMWLAN 3. 备份 4. 无线/主板检测",
+    "user_advice": "先关闭Wi-Fi测试；多次命中需无线硬件检测",
+    "technician_advice": "查WLAN供电、PCIe、晶振/模块；iPhone16注意T8140 PCIe",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中高",
+    "base_confidence": 0.74,
+    "base_score": 70,
+    "penalty": -12,
+    "conflict_handling": "PCIe规则需要伴随模块关键词提升置信度",
+    "auto_questions": [
+      "Wi-Fi/蓝牙能否打开？关闭后是否还重启？"
+    ],
+    "source_note": "公开案例+维修经验",
+    "source_url": "公开维修问答/论坛案例 + 内部规则化样本，需持续回访校准",
+    "verified_by_repair": false,
+    "notes": "无线类规则。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0053",
+    "status": "Active",
+    "priority": "P2",
+    "evidence_level": "B",
+    "device_scope": "iPhone 8 及以上",
+    "category": "iPhone8-16+",
+    "log_type": "panic-full",
+    "trigger_scene": "无线/PCIe/NFC",
+    "rule_name": "无线通信链路",
+    "keywords_all": [
+      "AppleT8140PCIePort"
+    ],
+    "keywords_any": [
+      "port enable failed",
+      "PCIe"
+    ],
+    "keywords_optional": [
+      "Wi-Fi gray",
+      "Bluetooth unavailable",
+      "AirDrop"
+    ],
+    "keywords_exclude": [
+      "ANS2",
+      "baseband panic",
+      "DCP PANIC"
+    ],
+    "user_impression": "日志显示 PCIe port enable failed",
+    "primary_suspect": "PCIe端口/无线或外设链路",
+    "secondary_suspect": "Wi-Fi/BT相关",
+    "third_suspect": "主板PCIe线路",
+    "exclusion_reason": "1. 关闭Wi-Fi/蓝牙/蜂窝分别测试 2. 看是否伴随PCIe/AppleBCMWLAN 3. 备份 4. 无线/主板检测",
+    "user_advice": "偏无线/PCIe硬件链路，需维修检测",
+    "technician_advice": "查对应PCIe端口供电/时钟/复位；结合Wi-Fi蓝牙状态",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "高",
+    "base_confidence": 0.76,
+    "base_score": 70,
+    "penalty": -12,
+    "conflict_handling": "PCIe规则需要伴随模块关键词提升置信度",
+    "auto_questions": [
+      "Wi-Fi/蓝牙能否打开？关闭后是否还重启？"
+    ],
+    "source_note": "公开案例+维修经验",
+    "source_url": "公开维修问答/论坛案例 + 内部规则化样本，需持续回访校准",
+    "verified_by_repair": false,
+    "notes": "无线类规则。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0054",
+    "status": "Active",
+    "priority": "P2",
+    "evidence_level": "C",
+    "device_scope": "iPhone 8 及以上",
+    "category": "iPhone8-16+",
+    "log_type": "panic-full",
+    "trigger_scene": "无线/PCIe/NFC",
+    "rule_name": "无线通信链路",
+    "keywords_all": [
+      "port enable failed"
+    ],
+    "keywords_any": [
+      "PCIe",
+      "link down"
+    ],
+    "keywords_optional": [
+      "Wi-Fi gray",
+      "Bluetooth unavailable",
+      "AirDrop"
+    ],
+    "keywords_exclude": [
+      "ANS2",
+      "baseband panic",
+      "DCP PANIC"
+    ],
+    "user_impression": "随机重启，PCIe link失败",
+    "primary_suspect": "PCIe外设链路",
+    "secondary_suspect": "无线/存储/外设",
+    "third_suspect": "主板板层",
+    "exclusion_reason": "1. 关闭Wi-Fi/蓝牙/蜂窝分别测试 2. 看是否伴随PCIe/AppleBCMWLAN 3. 备份 4. 无线/主板检测",
+    "user_advice": "不能直接判断具体模块，需看伴随关键词",
+    "technician_advice": "按伴随 AppleBCMWLAN/ANS/Baseband 区分模块",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中高",
+    "base_confidence": 0.64,
+    "base_score": 70,
+    "penalty": -12,
+    "conflict_handling": "PCIe规则需要伴随模块关键词提升置信度",
+    "auto_questions": [
+      "Wi-Fi/蓝牙能否打开？关闭后是否还重启？"
+    ],
+    "source_note": "公开案例+维修经验",
+    "source_url": "公开维修问答/论坛案例 + 内部规则化样本，需持续回访校准",
+    "verified_by_repair": false,
+    "notes": "无线类规则。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0055",
+    "status": "Active",
+    "priority": "P2",
+    "evidence_level": "C",
+    "device_scope": "iPhone 8 及以上",
+    "category": "iPhone8-16+",
+    "log_type": "panic-full",
+    "trigger_scene": "无线/PCIe/NFC",
+    "rule_name": "无线通信链路",
+    "keywords_all": [
+      "Bluetooth",
+      "BTServer"
+    ],
+    "keywords_any": [
+      "AppleBCMWLAN",
+      "wireless"
+    ],
+    "keywords_optional": [
+      "Wi-Fi gray",
+      "Bluetooth unavailable",
+      "AirDrop"
+    ],
+    "keywords_exclude": [
+      "ANS2",
+      "baseband panic",
+      "DCP PANIC"
+    ],
+    "user_impression": "蓝牙开启或连接设备重启",
+    "primary_suspect": "蓝牙/无线共用链路",
+    "secondary_suspect": "Wi-Fi/BT模块",
+    "third_suspect": "系统配置",
+    "exclusion_reason": "1. 关闭Wi-Fi/蓝牙/蜂窝分别测试 2. 看是否伴随PCIe/AppleBCMWLAN 3. 备份 4. 无线/主板检测",
+    "user_advice": "先关闭蓝牙和Wi-Fi验证",
+    "technician_advice": "查无线模块共用供电/时钟；软件排除",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中",
+    "base_confidence": 0.58,
+    "base_score": 70,
+    "penalty": -12,
+    "conflict_handling": "PCIe规则需要伴随模块关键词提升置信度",
+    "auto_questions": [
+      "Wi-Fi/蓝牙能否打开？关闭后是否还重启？"
+    ],
+    "source_note": "公开案例+维修经验",
+    "source_url": "公开维修问答/论坛案例 + 内部规则化样本，需持续回访校准",
+    "verified_by_repair": false,
+    "notes": "无线类规则。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0056",
+    "status": "Active",
+    "priority": "P2",
+    "evidence_level": "C",
+    "device_scope": "iPhone 8 及以上",
+    "category": "iPhone8-16+",
+    "log_type": "panic-full",
+    "trigger_scene": "无线/PCIe/NFC",
+    "rule_name": "无线通信链路",
+    "keywords_all": [
+      "UWB",
+      "uwb",
+      "nearbyd"
+    ],
+    "keywords_any": [
+      "AppleSPU",
+      "rose"
+    ],
+    "keywords_optional": [
+      "Wi-Fi gray",
+      "Bluetooth unavailable",
+      "AirDrop"
+    ],
+    "keywords_exclude": [
+      "ANS2",
+      "baseband panic",
+      "DCP PANIC"
+    ],
+    "user_impression": "AirDrop/查找/靠近设备异常",
+    "primary_suspect": "UWB/定位近场模块",
+    "secondary_suspect": "后壳/天线/主板通信",
+    "third_suspect": "系统近场服务",
+    "exclusion_reason": "1. 关闭Wi-Fi/蓝牙/蜂窝分别测试 2. 看是否伴随PCIe/AppleBCMWLAN 3. 备份 4. 无线/主板检测",
+    "user_advice": "可先关闭相关功能验证；多次命中检测UWB",
+    "technician_advice": "查UWB相关供电/天线/连接",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中",
+    "base_confidence": 0.52,
+    "base_score": 70,
+    "penalty": -12,
+    "conflict_handling": "PCIe规则需要伴随模块关键词提升置信度",
+    "auto_questions": [
+      "Wi-Fi/蓝牙能否打开？关闭后是否还重启？"
+    ],
+    "source_note": "公开案例+维修经验",
+    "source_url": "公开维修问答/论坛案例 + 内部规则化样本，需持续回访校准",
+    "verified_by_repair": false,
+    "notes": "无线类规则。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0057",
+    "status": "Active",
+    "priority": "P2",
+    "evidence_level": "C",
+    "device_scope": "iPhone 8 及以上",
+    "category": "iPhone8-16+",
+    "log_type": "panic-full",
+    "trigger_scene": "无线/PCIe/NFC",
+    "rule_name": "无线通信链路",
+    "keywords_all": [
+      "NFC",
+      "nfcd",
+      "ApplePay"
+    ],
+    "keywords_any": [
+      "SE",
+      "secure element"
+    ],
+    "keywords_optional": [
+      "Wi-Fi gray",
+      "Bluetooth unavailable",
+      "AirDrop"
+    ],
+    "keywords_exclude": [
+      "ANS2",
+      "baseband panic",
+      "DCP PANIC"
+    ],
+    "user_impression": "刷公交/Apple Pay时异常",
+    "primary_suspect": "NFC/安全支付链路",
+    "secondary_suspect": "NFC天线/后壳",
+    "third_suspect": "SEP/系统配置",
+    "exclusion_reason": "1. 关闭Wi-Fi/蓝牙/蜂窝分别测试 2. 看是否伴随PCIe/AppleBCMWLAN 3. 备份 4. 无线/主板检测",
+    "user_advice": "先软件排除；涉及支付不建议自行拆机",
+    "technician_advice": "查NFC天线/后壳/安全芯片通信",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中",
+    "base_confidence": 0.5,
+    "base_score": 70,
+    "penalty": -12,
+    "conflict_handling": "PCIe规则需要伴随模块关键词提升置信度",
+    "auto_questions": [
+      "Wi-Fi/蓝牙能否打开？关闭后是否还重启？"
+    ],
+    "source_note": "公开案例+维修经验",
+    "source_url": "公开维修问答/论坛案例 + 内部规则化样本，需持续回访校准",
+    "verified_by_repair": false,
+    "notes": "无线类规则。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0058",
+    "status": "Active",
+    "priority": "P2",
+    "evidence_level": "B",
+    "device_scope": "全系列",
+    "category": "全代际",
+    "log_type": "panic-full",
+    "trigger_scene": "模块/外设/电源",
+    "rule_name": "I2C/AOP/总线",
+    "keywords_all": [
+      "i2c0::_checkBusStatus"
+    ],
+    "keywords_any": [
+      "i2c bus stuck",
+      "SDA",
+      "SCL"
+    ],
+    "keywords_optional": [
+      "repair history",
+      "liquid damage",
+      "after drop"
+    ],
+    "keywords_exclude": [
+      "ANS2",
+      "panic-base",
+      "pure JetsamEvent"
+    ],
+    "user_impression": "维修后随机重启或开机卡顿，i2c bus stuck",
+    "primary_suspect": "I2C总线被拉低",
+    "secondary_suspect": "外设短路/排线损坏",
+    "third_suspect": "主板I2C线路",
+    "exclusion_reason": "1. 结合触发场景 2. 查询维修史/液损/摔落 3. 外设隔离或良品件测试 4. 主板测量确认",
+    "user_advice": "外设通信短路可能性高，勿盲目刷机",
+    "technician_advice": "逐个断开外设定位；测SDA/SCL电平；查短路",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "高",
+    "base_confidence": 0.78,
+    "base_score": 72,
+    "penalty": -12,
+    "conflict_handling": "模块类与高风险存储/基带冲突时先做数据提示",
+    "auto_questions": [
+      "故障是否在充电/相机/通话/解锁/发热时触发？"
+    ],
+    "source_note": "公开资料+维修经验",
+    "source_url": "公开维修问答/论坛案例 + 内部规则化样本，需持续回访校准",
+    "verified_by_repair": false,
+    "notes": "模块/外设类规则。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0059",
+    "status": "Active",
+    "priority": "P2",
+    "evidence_level": "C",
+    "device_scope": "全系列",
+    "category": "全代际",
+    "log_type": "panic-full",
+    "trigger_scene": "模块/外设/电源",
+    "rule_name": "I2C/AOP/总线",
+    "keywords_all": [
+      "i2c1 timed out"
+    ],
+    "keywords_any": [
+      "AppleS5L",
+      "bus timeout"
+    ],
+    "keywords_optional": [
+      "repair history",
+      "liquid damage",
+      "after drop"
+    ],
+    "keywords_exclude": [
+      "ANS2",
+      "panic-base",
+      "pure JetsamEvent"
+    ],
+    "user_impression": "开机或固定操作后重启",
+    "primary_suspect": "I2C超时",
+    "secondary_suspect": "电池/尾插/前感等外设",
+    "third_suspect": "主板总线",
+    "exclusion_reason": "1. 结合触发场景 2. 查询维修史/液损/摔落 3. 外设隔离或良品件测试 4. 主板测量确认",
+    "user_advice": "需拆机外设隔离",
+    "technician_advice": "按总线拓扑隔离相关外设",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中高",
+    "base_confidence": 0.7,
+    "base_score": 72,
+    "penalty": -12,
+    "conflict_handling": "模块类与高风险存储/基带冲突时先做数据提示",
+    "auto_questions": [
+      "故障是否在充电/相机/通话/解锁/发热时触发？"
+    ],
+    "source_note": "公开资料+维修经验",
+    "source_url": "公开维修问答/论坛案例 + 内部规则化样本，需持续回访校准",
+    "verified_by_repair": false,
+    "notes": "模块/外设类规则。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0060",
+    "status": "Active",
+    "priority": "P2",
+    "evidence_level": "B",
+    "device_scope": "全系列",
+    "category": "全代际",
+    "log_type": "panic-full",
+    "trigger_scene": "模块/外设/电源",
+    "rule_name": "I2C/AOP/总线",
+    "keywords_all": [
+      "AOP PANIC"
+    ],
+    "keywords_any": [
+      "aop",
+      "audio",
+      "sensor hub"
+    ],
+    "keywords_optional": [
+      "repair history",
+      "liquid damage",
+      "after drop"
+    ],
+    "keywords_exclude": [
+      "ANS2",
+      "panic-base",
+      "pure JetsamEvent"
+    ],
+    "user_impression": "待机/唤醒/音频传感异常后重启",
+    "primary_suspect": "AOP协处理器/传感器集线器",
+    "secondary_suspect": "相关外设/音频/运动传感",
+    "third_suspect": "主板AOP通信",
+    "exclusion_reason": "1. 结合触发场景 2. 查询维修史/液损/摔落 3. 外设隔离或良品件测试 4. 主板测量确认",
+    "user_advice": "AOP类需结合外设，先看维修史",
+    "technician_advice": "查AOP相关外设、音频、传感器电源和通信",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中高",
+    "base_confidence": 0.68,
+    "base_score": 72,
+    "penalty": -12,
+    "conflict_handling": "模块类与高风险存储/基带冲突时先做数据提示",
+    "auto_questions": [
+      "故障是否在充电/相机/通话/解锁/发热时触发？"
+    ],
+    "source_note": "公开资料+维修经验",
+    "source_url": "公开维修问答/论坛案例 + 内部规则化样本，需持续回访校准",
+    "verified_by_repair": false,
+    "notes": "模块/外设类规则。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0061",
+    "status": "Active",
+    "priority": "P2",
+    "evidence_level": "C",
+    "device_scope": "iPhone 15/16",
+    "category": "全代际",
+    "log_type": "panic-full",
+    "trigger_scene": "模块/外设/电源",
+    "rule_name": "I2C/AOP/总线",
+    "keywords_all": [
+      "AOP PREFETCH ABORT"
+    ],
+    "keywords_any": [
+      "aop panic"
+    ],
+    "keywords_optional": [
+      "repair history",
+      "liquid damage",
+      "after drop"
+    ],
+    "keywords_exclude": [
+      "ANS2",
+      "panic-base",
+      "pure JetsamEvent"
+    ],
+    "user_impression": "iPhone 16等新机型出现AOP abort",
+    "primary_suspect": "AOP固件/总线异常",
+    "secondary_suspect": "外设通信异常",
+    "third_suspect": "主板AOP",
+    "exclusion_reason": "1. 结合触发场景 2. 查询维修史/液损/摔落 3. 外设隔离或良品件测试 4. 主板测量确认",
+    "user_advice": "新机型需维修检测，不要盲目换屏",
+    "technician_advice": "保留原文，查AOP相关电源/外设链路",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中高",
+    "base_confidence": 0.62,
+    "base_score": 72,
+    "penalty": -12,
+    "conflict_handling": "模块类与高风险存储/基带冲突时先做数据提示",
+    "auto_questions": [
+      "故障是否在充电/相机/通话/解锁/发热时触发？"
+    ],
+    "source_note": "公开资料+维修经验",
+    "source_url": "公开维修问答/论坛案例 + 内部规则化样本，需持续回访校准",
+    "verified_by_repair": false,
+    "notes": "模块/外设类规则。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0062",
+    "status": "Active",
+    "priority": "P2",
+    "evidence_level": "C",
+    "device_scope": "全系列",
+    "category": "全代际",
+    "log_type": "panic-full",
+    "trigger_scene": "模块/外设/电源",
+    "rule_name": "SEP/安全模块",
+    "keywords_all": [
+      "SEP ROM boot"
+    ],
+    "keywords_any": [
+      "timeout waiting for SEP reply"
+    ],
+    "keywords_optional": [
+      "repair history",
+      "liquid damage",
+      "after drop"
+    ],
+    "keywords_exclude": [
+      "ANS2",
+      "panic-base",
+      "pure JetsamEvent"
+    ],
+    "user_impression": "解锁、恢复、开机过程中异常",
+    "primary_suspect": "SEP安全模块通信",
+    "secondary_suspect": "主板/安全协处理器",
+    "third_suspect": "系统更新/恢复异常",
+    "exclusion_reason": "1. 结合触发场景 2. 查询维修史/液损/摔落 3. 外设隔离或良品件测试 4. 主板测量确认",
+    "user_advice": "先备份；安全模块类不适合普通换件",
+    "technician_advice": "查SEP相关供电/时钟/主板，谨慎处理数据",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "高",
+    "base_confidence": 0.66,
+    "base_score": 72,
+    "penalty": -12,
+    "conflict_handling": "模块类与高风险存储/基带冲突时先做数据提示",
+    "auto_questions": [
+      "故障是否在充电/相机/通话/解锁/发热时触发？"
+    ],
+    "source_note": "公开资料+维修经验",
+    "source_url": "公开维修问答/论坛案例 + 内部规则化样本，需持续回访校准",
+    "verified_by_repair": false,
+    "notes": "模块/外设类规则。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0063",
+    "status": "Active",
+    "priority": "P2",
+    "evidence_level": "C",
+    "device_scope": "全系列",
+    "category": "全代际",
+    "log_type": "panic-full",
+    "trigger_scene": "模块/外设/电源",
+    "rule_name": "FaceID/相机",
+    "keywords_all": [
+      "FaceID",
+      "TrueDepth"
+    ],
+    "keywords_any": [
+      "Pearl",
+      "flood",
+      "dot projector"
+    ],
+    "keywords_optional": [
+      "repair history",
+      "liquid damage",
+      "after drop"
+    ],
+    "keywords_exclude": [
+      "ANS2",
+      "panic-base",
+      "pure JetsamEvent"
+    ],
+    "user_impression": "Face ID不可用后重启或前感维修后异常",
+    "primary_suspect": "TrueDepth/前感链路",
+    "secondary_suspect": "前摄/听筒/泛光/点阵",
+    "third_suspect": "主板前感通信",
+    "exclusion_reason": "1. 结合触发场景 2. 查询维修史/液损/摔落 3. 外设隔离或良品件测试 4. 主板测量确认",
+    "user_advice": "前感/Face ID涉及配对，勿随意换件",
+    "technician_advice": "查前感排线、听筒、座子和相关供电；注意配对件",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中高",
+    "base_confidence": 0.62,
+    "base_score": 72,
+    "penalty": -12,
+    "conflict_handling": "模块类与高风险存储/基带冲突时先做数据提示",
+    "auto_questions": [
+      "故障是否在充电/相机/通话/解锁/发热时触发？"
+    ],
+    "source_note": "公开资料+维修经验",
+    "source_url": "公开维修问答/论坛案例 + 内部规则化样本，需持续回访校准",
+    "verified_by_repair": false,
+    "notes": "模块/外设类规则。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0064",
+    "status": "Active",
+    "priority": "P2",
+    "evidence_level": "C",
+    "device_scope": "全系列",
+    "category": "全代际",
+    "log_type": "panic-full",
+    "trigger_scene": "模块/外设/电源",
+    "rule_name": "FaceID/相机",
+    "keywords_all": [
+      "camera",
+      "ISP",
+      "AppleH13Camera"
+    ],
+    "keywords_any": [
+      "back camera",
+      "front camera"
+    ],
+    "keywords_optional": [
+      "repair history",
+      "liquid damage",
+      "after drop"
+    ],
+    "keywords_exclude": [
+      "ANS2",
+      "panic-base",
+      "pure JetsamEvent"
+    ],
+    "user_impression": "打开相机、扫码、视频时重启",
+    "primary_suspect": "摄像头/ISP链路",
+    "secondary_suspect": "前后摄排线/座子",
+    "third_suspect": "主板相机供电",
+    "exclusion_reason": "1. 结合触发场景 2. 查询维修史/液损/摔落 3. 外设隔离或良品件测试 4. 主板测量确认",
+    "user_advice": "先关闭相机相关App，备份后检测摄像头",
+    "technician_advice": "良品摄像头测试；查相机供电/I2C/CSI",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中",
+    "base_confidence": 0.6,
+    "base_score": 72,
+    "penalty": -12,
+    "conflict_handling": "模块类与高风险存储/基带冲突时先做数据提示",
+    "auto_questions": [
+      "故障是否在充电/相机/通话/解锁/发热时触发？"
+    ],
+    "source_note": "公开资料+维修经验",
+    "source_url": "公开维修问答/论坛案例 + 内部规则化样本，需持续回访校准",
+    "verified_by_repair": false,
+    "notes": "模块/外设类规则。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0065",
+    "status": "Active",
+    "priority": "P2",
+    "evidence_level": "C",
+    "device_scope": "全系列",
+    "category": "全代际",
+    "log_type": "panic-full",
+    "trigger_scene": "模块/外设/电源",
+    "rule_name": "FaceID/相机",
+    "keywords_all": [
+      "LiDAR",
+      "tof",
+      "dcp camera"
+    ],
+    "keywords_any": [
+      "rear sensor"
+    ],
+    "keywords_optional": [
+      "repair history",
+      "liquid damage",
+      "after drop"
+    ],
+    "keywords_exclude": [
+      "ANS2",
+      "panic-base",
+      "pure JetsamEvent"
+    ],
+    "user_impression": "开相机/测距/人像时异常",
+    "primary_suspect": "LiDAR/后摄传感",
+    "secondary_suspect": "后摄排线/座子",
+    "third_suspect": "主板相机链路",
+    "exclusion_reason": "1. 结合触发场景 2. 查询维修史/液损/摔落 3. 外设隔离或良品件测试 4. 主板测量确认",
+    "user_advice": "后摄/雷达模块方向",
+    "technician_advice": "良品后摄/LiDAR测试，查供电/数据线",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中",
+    "base_confidence": 0.54,
+    "base_score": 72,
+    "penalty": -12,
+    "conflict_handling": "模块类与高风险存储/基带冲突时先做数据提示",
+    "auto_questions": [
+      "故障是否在充电/相机/通话/解锁/发热时触发？"
+    ],
+    "source_note": "公开资料+维修经验",
+    "source_url": "公开维修问答/论坛案例 + 内部规则化样本，需持续回访校准",
+    "verified_by_repair": false,
+    "notes": "模块/外设类规则。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0066",
+    "status": "Active",
+    "priority": "P2",
+    "evidence_level": "B",
+    "device_scope": "iPhone 7/7 Plus",
+    "category": "旧机型",
+    "log_type": "panic-full",
+    "trigger_scene": "模块/外设/电源",
+    "rule_name": "音频/麦克风",
+    "keywords_all": [
+      "Audio IC",
+      "speaker greyed"
+    ],
+    "keywords_any": [
+      "C12 pad",
+      "voice memo"
+    ],
+    "keywords_optional": [
+      "repair history",
+      "liquid damage",
+      "after drop"
+    ],
+    "keywords_exclude": [
+      "ANS2",
+      "panic-base",
+      "pure JetsamEvent"
+    ],
+    "user_impression": "iPhone7语音备忘录灰、免提灰、重启",
+    "primary_suspect": "音频IC通病",
+    "secondary_suspect": "基带/音频焊点/板层",
+    "third_suspect": "软件低概率",
+    "exclusion_reason": "1. 结合触发场景 2. 查询维修史/液损/摔落 3. 外设隔离或良品件测试 4. 主板测量确认",
+    "user_advice": "iPhone7音频IC方向，需专业维修",
+    "technician_advice": "查音频IC及C12等焊点；避免只换尾插",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中高",
+    "base_confidence": 0.82,
+    "base_score": 72,
+    "penalty": -12,
+    "conflict_handling": "模块类与高风险存储/基带冲突时先做数据提示",
+    "auto_questions": [
+      "故障是否在充电/相机/通话/解锁/发热时触发？"
+    ],
+    "source_note": "公开资料+维修经验",
+    "source_url": "公开维修问答/论坛案例 + 内部规则化样本，需持续回访校准",
+    "verified_by_repair": false,
+    "notes": "模块/外设类规则。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0067",
+    "status": "Active",
+    "priority": "P2",
+    "evidence_level": "C",
+    "device_scope": "全系列",
+    "category": "全代际",
+    "log_type": "panic-full",
+    "trigger_scene": "模块/外设/电源",
+    "rule_name": "音频/麦克风",
+    "keywords_all": [
+      "codec",
+      "AppleCS42L"
+    ],
+    "keywords_any": [
+      "audio",
+      "mic",
+      "speaker"
+    ],
+    "keywords_optional": [
+      "repair history",
+      "liquid damage",
+      "after drop"
+    ],
+    "keywords_exclude": [
+      "ANS2",
+      "panic-base",
+      "pure JetsamEvent"
+    ],
+    "user_impression": "录音/通话/扬声器异常后重启",
+    "primary_suspect": "音频codec/麦克风链路",
+    "secondary_suspect": "尾插/前感/音频IC",
+    "third_suspect": "主板音频线路",
+    "exclusion_reason": "1. 结合触发场景 2. 查询维修史/液损/摔落 3. 外设隔离或良品件测试 4. 主板测量确认",
+    "user_advice": "结合 mic missing 判断外设或音频链路",
+    "technician_advice": "逐步替换尾插/前感，查音频IC/codec",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中",
+    "base_confidence": 0.58,
+    "base_score": 72,
+    "penalty": -12,
+    "conflict_handling": "模块类与高风险存储/基带冲突时先做数据提示",
+    "auto_questions": [
+      "故障是否在充电/相机/通话/解锁/发热时触发？"
+    ],
+    "source_note": "公开资料+维修经验",
+    "source_url": "公开维修问答/论坛案例 + 内部规则化样本，需持续回访校准",
+    "verified_by_repair": false,
+    "notes": "模块/外设类规则。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0068",
+    "status": "Active",
+    "priority": "P2",
+    "evidence_level": "B",
+    "device_scope": "全系列",
+    "category": "全代际",
+    "log_type": "panic-full",
+    "trigger_scene": "模块/外设/电源",
+    "rule_name": "电源/温度",
+    "keywords_all": [
+      "AppleSocHot"
+    ],
+    "keywords_any": [
+      "Hot Hot Hot",
+      "thermal"
+    ],
+    "keywords_optional": [
+      "repair history",
+      "liquid damage",
+      "after drop"
+    ],
+    "keywords_exclude": [
+      "ANS2",
+      "panic-base",
+      "pure JetsamEvent"
+    ],
+    "user_impression": "机身发烫后重启，日志过热",
+    "primary_suspect": "SoC过热/热保护",
+    "secondary_suspect": "短路/PMIC/散热",
+    "third_suspect": "环境温度/充电发热",
+    "exclusion_reason": "1. 结合触发场景 2. 查询维修史/液损/摔落 3. 外设隔离或良品件测试 4. 主板测量确认",
+    "user_advice": "先停止使用并备份；不要继续高负载",
+    "technician_advice": "热像仪定位短路/发热点；查PMIC/供电",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "高",
+    "base_confidence": 0.76,
+    "base_score": 72,
+    "penalty": -12,
+    "conflict_handling": "模块类与高风险存储/基带冲突时先做数据提示",
+    "auto_questions": [
+      "故障是否在充电/相机/通话/解锁/发热时触发？"
+    ],
+    "source_note": "公开资料+维修经验",
+    "source_url": "公开维修问答/论坛案例 + 内部规则化样本，需持续回访校准",
+    "verified_by_repair": false,
+    "notes": "模块/外设类规则。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0069",
+    "status": "Active",
+    "priority": "P2",
+    "evidence_level": "B",
+    "device_scope": "全系列",
+    "category": "全代际",
+    "log_type": "panic-full",
+    "trigger_scene": "模块/外设/电源",
+    "rule_name": "电源/温度",
+    "keywords_all": [
+      "PMP NMI"
+    ],
+    "keywords_any": [
+      "PMU",
+      "power",
+      "nmi"
+    ],
+    "keywords_optional": [
+      "repair history",
+      "liquid damage",
+      "after drop"
+    ],
+    "keywords_exclude": [
+      "ANS2",
+      "panic-base",
+      "pure JetsamEvent"
+    ],
+    "user_impression": "随机断电重启，电源panic",
+    "primary_suspect": "电源管理异常",
+    "secondary_suspect": "PMIC/供电轨",
+    "third_suspect": "电池/充电链路",
+    "exclusion_reason": "1. 结合触发场景 2. 查询维修史/液损/摔落 3. 外设隔离或良品件测试 4. 主板测量确认",
+    "user_advice": "先备份；电源类需专业检测",
+    "technician_advice": "稳压电源观察电流；查PMIC、buck、LDO",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "高",
+    "base_confidence": 0.72,
+    "base_score": 72,
+    "penalty": -12,
+    "conflict_handling": "模块类与高风险存储/基带冲突时先做数据提示",
+    "auto_questions": [
+      "故障是否在充电/相机/通话/解锁/发热时触发？"
+    ],
+    "source_note": "公开资料+维修经验",
+    "source_url": "公开维修问答/论坛案例 + 内部规则化样本，需持续回访校准",
+    "verified_by_repair": false,
+    "notes": "模块/外设类规则。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0070",
+    "status": "Active",
+    "priority": "P2",
+    "evidence_level": "C",
+    "device_scope": "全系列",
+    "category": "全代际",
+    "log_type": "panic-full",
+    "trigger_scene": "模块/外设/电源",
+    "rule_name": "充电/USB",
+    "keywords_all": [
+      "chargingd",
+      "USB",
+      "Hydra"
+    ],
+    "keywords_any": [
+      "Tristar",
+      "Tigris",
+      "dock"
+    ],
+    "keywords_optional": [
+      "repair history",
+      "liquid damage",
+      "after drop"
+    ],
+    "keywords_exclude": [
+      "ANS2",
+      "panic-base",
+      "pure JetsamEvent"
+    ],
+    "user_impression": "插线充电/连接电脑时重启",
+    "primary_suspect": "充电/USB链路",
+    "secondary_suspect": "尾插/USB-C/充电IC",
+    "third_suspect": "主板充电电源",
+    "exclusion_reason": "1. 结合触发场景 2. 查询维修史/液损/摔落 3. 外设隔离或良品件测试 4. 主板测量确认",
+    "user_advice": "换线/充电器排除后查尾插充电链路",
+    "technician_advice": "查尾插、USB-C/Hydra/Tristar/Tigris、充电IC",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中高",
+    "base_confidence": 0.66,
+    "base_score": 72,
+    "penalty": -12,
+    "conflict_handling": "模块类与高风险存储/基带冲突时先做数据提示",
+    "auto_questions": [
+      "故障是否在充电/相机/通话/解锁/发热时触发？"
+    ],
+    "source_note": "公开资料+维修经验",
+    "source_url": "公开维修问答/论坛案例 + 内部规则化样本，需持续回访校准",
+    "verified_by_repair": false,
+    "notes": "模块/外设类规则。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0071",
+    "status": "Active",
+    "priority": "P2",
+    "evidence_level": "C",
+    "device_scope": "iPhone 15/16",
+    "category": "全代际",
+    "log_type": "panic-full",
+    "trigger_scene": "模块/外设/电源",
+    "rule_name": "充电/USB",
+    "keywords_all": [
+      "USB-C",
+      "accessoryd"
+    ],
+    "keywords_any": [
+      "Type-C",
+      "usb controller"
+    ],
+    "keywords_optional": [
+      "repair history",
+      "liquid damage",
+      "after drop"
+    ],
+    "keywords_exclude": [
+      "ANS2",
+      "panic-base",
+      "pure JetsamEvent"
+    ],
+    "user_impression": "iPhone15/16接线或配件时重启",
+    "primary_suspect": "USB-C控制/附件识别",
+    "secondary_suspect": "尾插USB-C模组",
+    "third_suspect": "主板USB控制",
+    "exclusion_reason": "1. 结合触发场景 2. 查询维修史/液损/摔落 3. 外设隔离或良品件测试 4. 主板测量确认",
+    "user_advice": "先换线和充电器；再检测USB-C尾插",
+    "technician_advice": "良品尾插/USB-C小板测试；查CC线/供电",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中",
+    "base_confidence": 0.62,
+    "base_score": 72,
+    "penalty": -12,
+    "conflict_handling": "模块类与高风险存储/基带冲突时先做数据提示",
+    "auto_questions": [
+      "故障是否在充电/相机/通话/解锁/发热时触发？"
+    ],
+    "source_note": "公开资料+维修经验",
+    "source_url": "公开维修问答/论坛案例 + 内部规则化样本，需持续回访校准",
+    "verified_by_repair": false,
+    "notes": "模块/外设类规则。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0072",
+    "status": "Active",
+    "priority": "P2",
+    "evidence_level": "C",
+    "device_scope": "全系列",
+    "category": "全代际",
+    "log_type": "panic-full/analytics",
+    "trigger_scene": "软件/watchdog/低证据",
+    "rule_name": "系统服务或信息不足",
+    "keywords_all": [
+      "userspace watchdog timeout"
+    ],
+    "keywords_any": [
+      "SpringBoard",
+      "backboardd"
+    ],
+    "keywords_optional": [
+      "service",
+      "process",
+      "exception"
+    ],
+    "keywords_exclude": [
+      "thermalmonitord Missing sensor",
+      "ANS2",
+      "DCP PANIC",
+      "SMC PANIC",
+      "panic-base"
+    ],
+    "user_impression": "界面卡死后重启，无明确硬件关键词",
+    "primary_suspect": "系统进程卡死",
+    "secondary_suspect": "App/配置文件/系统Bug",
+    "third_suspect": "硬件外设卡死",
+    "exclusion_reason": "1. 检查是否缺少硬件关键词 2. 先软件排查 3. 多次同类才提高置信度 4. 若出现硬件关键词则转对应规则",
+    "user_advice": "先更新/卸载异常App/重置设置；反复同类再查硬件",
+    "technician_advice": "看 service 名称；若 thermalmonitord 则转传感器规则",
+    "need_backup": true,
+    "can_flash": true,
+    "risk_level": "中",
+    "base_confidence": 0.48,
+    "base_score": 45,
+    "penalty": -25,
+    "conflict_handling": "硬件强关键词优先级高于软件watchdog",
+    "auto_questions": [
+      "是否只有这一条？有没有 panic-full？是否最近安装新App/描述文件？"
+    ],
+    "source_note": "公开资料+规则化样本",
+    "source_url": "https://support.apple.com/guide/iphone/share-analytics-diagnostics-and-usage-information-iphf5d2a72d7/ios",
+    "verified_by_repair": false,
+    "notes": "防止过度维修。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0073",
+    "status": "Active",
+    "priority": "P2",
+    "evidence_level": "C",
+    "device_scope": "全系列",
+    "category": "全代际",
+    "log_type": "panic-full/analytics",
+    "trigger_scene": "软件/watchdog/低证据",
+    "rule_name": "系统服务或信息不足",
+    "keywords_all": [
+      "logd",
+      "watchdog timeout"
+    ],
+    "keywords_any": [
+      "logd not responding"
+    ],
+    "keywords_optional": [
+      "service",
+      "process",
+      "exception"
+    ],
+    "keywords_exclude": [
+      "thermalmonitord Missing sensor",
+      "ANS2",
+      "DCP PANIC",
+      "SMC PANIC",
+      "panic-base"
+    ],
+    "user_impression": "日志进程卡死重启",
+    "primary_suspect": "系统日志服务卡死",
+    "secondary_suspect": "存储写入压力",
+    "third_suspect": "系统配置",
+    "exclusion_reason": "1. 检查是否缺少硬件关键词 2. 先软件排查 3. 多次同类才提高置信度 4. 若出现硬件关键词则转对应规则",
+    "user_advice": "先备份并释放空间/更新系统",
+    "technician_advice": "排除存储满和系统异常；多次伴随ANS转存储",
+    "need_backup": true,
+    "can_flash": true,
+    "risk_level": "中",
+    "base_confidence": 0.45,
+    "base_score": 45,
+    "penalty": -25,
+    "conflict_handling": "硬件强关键词优先级高于软件watchdog",
+    "auto_questions": [
+      "是否只有这一条？有没有 panic-full？是否最近安装新App/描述文件？"
+    ],
+    "source_note": "公开资料+规则化样本",
+    "source_url": "https://support.apple.com/guide/iphone/share-analytics-diagnostics-and-usage-information-iphf5d2a72d7/ios",
+    "verified_by_repair": false,
+    "notes": "防止过度维修。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0074",
+    "status": "Active",
+    "priority": "P2",
+    "evidence_level": "C",
+    "device_scope": "全系列",
+    "category": "全代际",
+    "log_type": "panic-full/analytics",
+    "trigger_scene": "软件/watchdog/低证据",
+    "rule_name": "系统服务或信息不足",
+    "keywords_all": [
+      "launchd",
+      "watchdog"
+    ],
+    "keywords_any": [
+      "service timeout"
+    ],
+    "keywords_optional": [
+      "service",
+      "process",
+      "exception"
+    ],
+    "keywords_exclude": [
+      "thermalmonitord Missing sensor",
+      "ANS2",
+      "DCP PANIC",
+      "SMC PANIC",
+      "panic-base"
+    ],
+    "user_impression": "开机后系统服务超时",
+    "primary_suspect": "系统服务启动失败",
+    "secondary_suspect": "系统配置/越狱残留",
+    "third_suspect": "硬件低概率",
+    "exclusion_reason": "1. 检查是否缺少硬件关键词 2. 先软件排查 3. 多次同类才提高置信度 4. 若出现硬件关键词则转对应规则",
+    "user_advice": "先软件排查，不直接换件",
+    "technician_advice": "检查是否越狱/描述文件/异常App；必要时保资料更新",
+    "need_backup": true,
+    "can_flash": true,
+    "risk_level": "中",
+    "base_confidence": 0.42,
+    "base_score": 45,
+    "penalty": -25,
+    "conflict_handling": "硬件强关键词优先级高于软件watchdog",
+    "auto_questions": [
+      "是否只有这一条？有没有 panic-full？是否最近安装新App/描述文件？"
+    ],
+    "source_note": "公开资料+规则化样本",
+    "source_url": "https://support.apple.com/guide/iphone/share-analytics-diagnostics-and-usage-information-iphf5d2a72d7/ios",
+    "verified_by_repair": false,
+    "notes": "防止过度维修。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0075",
+    "status": "Active",
+    "priority": "P2",
+    "evidence_level": "A",
+    "device_scope": "全系列",
+    "category": "全代际",
+    "log_type": "panic-full/analytics",
+    "trigger_scene": "软件/watchdog/低证据",
+    "rule_name": "系统服务或信息不足",
+    "keywords_all": [
+      "JetsamEvent"
+    ],
+    "keywords_any": [
+      "memory pressure",
+      "highwater"
+    ],
+    "keywords_optional": [
+      "service",
+      "process",
+      "exception"
+    ],
+    "keywords_exclude": [
+      "thermalmonitord Missing sensor",
+      "ANS2",
+      "DCP PANIC",
+      "SMC PANIC",
+      "panic-base"
+    ],
+    "user_impression": "只看到JetsamEvent或App崩溃",
+    "primary_suspect": "内存压力/App被杀",
+    "secondary_suspect": "App占用过高",
+    "third_suspect": "不是kernel panic",
+    "exclusion_reason": "1. 检查是否缺少硬件关键词 2. 先软件排查 3. 多次同类才提高置信度 4. 若出现硬件关键词则转对应规则",
+    "user_advice": "不是硬件panic结论；要求上传panic-full",
+    "technician_advice": "无需拆机；指导用户找 panic-full",
+    "need_backup": true,
+    "can_flash": true,
+    "risk_level": "低",
+    "base_confidence": 0.3,
+    "base_score": 45,
+    "penalty": -25,
+    "conflict_handling": "硬件强关键词优先级高于软件watchdog",
+    "auto_questions": [
+      "是否只有这一条？有没有 panic-full？是否最近安装新App/描述文件？"
+    ],
+    "source_note": "公开资料+规则化样本",
+    "source_url": "https://support.apple.com/guide/iphone/share-analytics-diagnostics-and-usage-information-iphf5d2a72d7/ios",
+    "verified_by_repair": false,
+    "notes": "防止过度维修。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0076",
+    "status": "Active",
+    "priority": "P2",
+    "evidence_level": "C",
+    "device_scope": "全系列",
+    "category": "全代际",
+    "log_type": "panic-full/analytics",
+    "trigger_scene": "软件/watchdog/低证据",
+    "rule_name": "系统服务或信息不足",
+    "keywords_all": [
+      "resetCounter",
+      "bug_type 115"
+    ],
+    "keywords_any": [
+      "reset reason",
+      "panic absent"
+    ],
+    "keywords_optional": [
+      "service",
+      "process",
+      "exception"
+    ],
+    "keywords_exclude": [
+      "thermalmonitord Missing sensor",
+      "ANS2",
+      "DCP PANIC",
+      "SMC PANIC",
+      "panic-base"
+    ],
+    "user_impression": "没有panicString但有重启记录",
+    "primary_suspect": "普通重启记录",
+    "secondary_suspect": "电量/系统/手动重启",
+    "third_suspect": "日志不足",
+    "exclusion_reason": "1. 检查是否缺少硬件关键词 2. 先软件排查 3. 多次同类才提高置信度 4. 若出现硬件关键词则转对应规则",
+    "user_advice": "信息不足；收集更多日志",
+    "technician_advice": "不做硬件结论",
+    "need_backup": true,
+    "can_flash": true,
+    "risk_level": "低",
+    "base_confidence": 0.32,
+    "base_score": 45,
+    "penalty": -25,
+    "conflict_handling": "硬件强关键词优先级高于软件watchdog",
+    "auto_questions": [
+      "是否只有这一条？有没有 panic-full？是否最近安装新App/描述文件？"
+    ],
+    "source_note": "公开资料+规则化样本",
+    "source_url": "https://support.apple.com/guide/iphone/share-analytics-diagnostics-and-usage-information-iphf5d2a72d7/ios",
+    "verified_by_repair": false,
+    "notes": "防止过度维修。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0077",
+    "status": "Active",
+    "priority": "P2",
+    "evidence_level": "C",
+    "device_scope": "全系列",
+    "category": "全代际",
+    "log_type": "panic-full/analytics",
+    "trigger_scene": "软件/watchdog/低证据",
+    "rule_name": "系统服务或信息不足",
+    "keywords_all": [
+      "kernel data abort"
+    ],
+    "keywords_any": [
+      "data abort",
+      "panic"
+    ],
+    "keywords_optional": [
+      "service",
+      "process",
+      "exception"
+    ],
+    "keywords_exclude": [
+      "thermalmonitord Missing sensor",
+      "ANS2",
+      "DCP PANIC",
+      "SMC PANIC",
+      "panic-base"
+    ],
+    "user_impression": "只出现通用abort，无模块名",
+    "primary_suspect": "内核异常",
+    "secondary_suspect": "驱动/硬件均可能",
+    "third_suspect": "需伴随模块关键词",
+    "exclusion_reason": "1. 检查是否缺少硬件关键词 2. 先软件排查 3. 多次同类才提高置信度 4. 若出现硬件关键词则转对应规则",
+    "user_advice": "需要更多上下文，不直接判断",
+    "technician_advice": "结合 backtrace/loaded kext/service 定位",
+    "need_backup": true,
+    "can_flash": true,
+    "risk_level": "中",
+    "base_confidence": 0.4,
+    "base_score": 45,
+    "penalty": -25,
+    "conflict_handling": "硬件强关键词优先级高于软件watchdog",
+    "auto_questions": [
+      "是否只有这一条？有没有 panic-full？是否最近安装新App/描述文件？"
+    ],
+    "source_note": "公开资料+规则化样本",
+    "source_url": "https://support.apple.com/guide/iphone/share-analytics-diagnostics-and-usage-information-iphf5d2a72d7/ios",
+    "verified_by_repair": false,
+    "notes": "防止过度维修。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0078",
+    "status": "Active",
+    "priority": "P2",
+    "evidence_level": "B",
+    "device_scope": "iPhone 7 及以下",
+    "category": "旧机型",
+    "log_type": "panic-full/恢复错误/症状",
+    "trigger_scene": "旧机型专项",
+    "rule_name": "旧机型高频故障",
+    "keywords_all": [
+      "iPhone 7",
+      "Audio IC"
+    ],
+    "keywords_any": [
+      "speaker greyed",
+      "voice memo"
+    ],
+    "keywords_optional": [
+      "after drop",
+      "liquid damage",
+      "restore error"
+    ],
+    "keywords_exclude": [
+      "SMC sensor array 新机型规则"
+    ],
+    "user_impression": "免提灰、语音备忘录无法录音、重启",
+    "primary_suspect": "Audio IC焊点/板层",
+    "secondary_suspect": "C12相关焊点",
+    "third_suspect": "尾插麦克风",
+    "exclusion_reason": "1. 确认旧机型 2. 不套用新机型SMC规则 3. 结合典型症状 4. 良品件/主板检测",
+    "user_advice": "iPhone7常见音频IC方向",
+    "technician_advice": "主板音频IC维修而非普通换尾插",
+    "need_backup": true,
+    "can_flash": true,
+    "risk_level": "中高",
+    "base_confidence": 0.84,
+    "base_score": 70,
+    "penalty": -10,
+    "conflict_handling": "旧机型专项规则只在对应机型触发",
+    "auto_questions": [
+      "请确认是否 iPhone 7 及以下，以及具体症状/恢复错误码"
+    ],
+    "source_note": "公开资料+维修经验",
+    "source_url": "公开维修问答/论坛案例 + 内部规则化样本，需持续回访校准",
+    "verified_by_repair": false,
+    "notes": "旧机型专项规则。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0079",
+    "status": "Active",
+    "priority": "P2",
+    "evidence_level": "B",
+    "device_scope": "iPhone 7 及以下",
+    "category": "旧机型",
+    "log_type": "panic-full/恢复错误/症状",
+    "trigger_scene": "旧机型专项",
+    "rule_name": "旧机型高频故障",
+    "keywords_all": [
+      "iPhone 7",
+      "No Service"
+    ],
+    "keywords_any": [
+      "baseband",
+      "searching"
+    ],
+    "keywords_optional": [
+      "after drop",
+      "liquid damage",
+      "restore error"
+    ],
+    "keywords_exclude": [
+      "SMC sensor array 新机型规则"
+    ],
+    "user_impression": "无服务、搜索中、刷机-1",
+    "primary_suspect": "基带通病/射频",
+    "secondary_suspect": "基带电源/板层",
+    "third_suspect": "SIM卡",
+    "exclusion_reason": "1. 确认旧机型 2. 不套用新机型SMC规则 3. 结合典型症状 4. 良品件/主板检测",
+    "user_advice": "基带/主板方向，先备份",
+    "technician_advice": "查基带状态、IMEI、基带电源",
+    "need_backup": true,
+    "can_flash": true,
+    "risk_level": "高",
+    "base_confidence": 0.78,
+    "base_score": 70,
+    "penalty": -10,
+    "conflict_handling": "旧机型专项规则只在对应机型触发",
+    "auto_questions": [
+      "请确认是否 iPhone 7 及以下，以及具体症状/恢复错误码"
+    ],
+    "source_note": "公开资料+维修经验",
+    "source_url": "公开维修问答/论坛案例 + 内部规则化样本，需持续回访校准",
+    "verified_by_repair": false,
+    "notes": "旧机型专项规则。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0080",
+    "status": "Active",
+    "priority": "P2",
+    "evidence_level": "B",
+    "device_scope": "iPhone 7 及以下",
+    "category": "旧机型",
+    "log_type": "panic-full/恢复错误/症状",
+    "trigger_scene": "旧机型专项",
+    "rule_name": "旧机型高频故障",
+    "keywords_all": [
+      "iPhone 6s",
+      "NAND"
+    ],
+    "keywords_any": [
+      "error 4013",
+      "boot loop"
+    ],
+    "keywords_optional": [
+      "after drop",
+      "liquid damage",
+      "restore error"
+    ],
+    "keywords_exclude": [
+      "SMC sensor array 新机型规则"
+    ],
+    "user_impression": "卡苹果或恢复失败",
+    "primary_suspect": "NAND/存储",
+    "secondary_suspect": "电源/数据线",
+    "third_suspect": "系统",
+    "exclusion_reason": "1. 确认旧机型 2. 不套用新机型SMC规则 3. 结合典型症状 4. 良品件/主板检测",
+    "user_advice": "先备份/数据恢复，勿反复刷机",
+    "technician_advice": "查NAND、供电和恢复链路",
+    "need_backup": true,
+    "can_flash": true,
+    "risk_level": "高",
+    "base_confidence": 0.72,
+    "base_score": 70,
+    "penalty": -10,
+    "conflict_handling": "旧机型专项规则只在对应机型触发",
+    "auto_questions": [
+      "请确认是否 iPhone 7 及以下，以及具体症状/恢复错误码"
+    ],
+    "source_note": "公开资料+维修经验",
+    "source_url": "公开维修问答/论坛案例 + 内部规则化样本，需持续回访校准",
+    "verified_by_repair": false,
+    "notes": "旧机型专项规则。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0081",
+    "status": "Active",
+    "priority": "P2",
+    "evidence_level": "A",
+    "device_scope": "iPhone 7 及以下",
+    "category": "旧机型",
+    "log_type": "panic-full/恢复错误/症状",
+    "trigger_scene": "旧机型专项",
+    "rule_name": "旧机型高频故障",
+    "keywords_all": [
+      "iPhone 6",
+      "touch"
+    ],
+    "keywords_any": [
+      "grey bar",
+      "multi-touch"
+    ],
+    "keywords_optional": [
+      "after drop",
+      "liquid damage",
+      "restore error"
+    ],
+    "keywords_exclude": [
+      "SMC sensor array 新机型规则"
+    ],
+    "user_impression": "灰条、触控失灵",
+    "primary_suspect": "触控IC/板层",
+    "secondary_suspect": "屏幕低概率",
+    "third_suspect": "跌落受力",
+    "exclusion_reason": "1. 确认旧机型 2. 不套用新机型SMC规则 3. 结合典型症状 4. 良品件/主板检测",
+    "user_advice": "旧机型触控通病，需专业检测",
+    "technician_advice": "查触控IC和板层",
+    "need_backup": true,
+    "can_flash": true,
+    "risk_level": "中",
+    "base_confidence": 0.82,
+    "base_score": 70,
+    "penalty": -10,
+    "conflict_handling": "旧机型专项规则只在对应机型触发",
+    "auto_questions": [
+      "请确认是否 iPhone 7 及以下，以及具体症状/恢复错误码"
+    ],
+    "source_note": "公开资料+维修经验",
+    "source_url": "公开维修问答/论坛案例 + 内部规则化样本，需持续回访校准",
+    "verified_by_repair": false,
+    "notes": "旧机型专项规则。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0082",
+    "status": "Active",
+    "priority": "P2",
+    "evidence_level": "C",
+    "device_scope": "iPhone 7 及以下",
+    "category": "旧机型",
+    "log_type": "panic-full/恢复错误/症状",
+    "trigger_scene": "旧机型专项",
+    "rule_name": "旧机型高频故障",
+    "keywords_all": [
+      "iPhone 5s",
+      "battery"
+    ],
+    "keywords_any": [
+      "random reboot",
+      "shutdown"
+    ],
+    "keywords_optional": [
+      "after drop",
+      "liquid damage",
+      "restore error"
+    ],
+    "keywords_exclude": [
+      "SMC sensor array 新机型规则"
+    ],
+    "user_impression": "低温/低电量重启",
+    "primary_suspect": "电池老化",
+    "secondary_suspect": "尾插/电源键",
+    "third_suspect": "主板电源",
+    "exclusion_reason": "1. 确认旧机型 2. 不套用新机型SMC规则 3. 结合典型症状 4. 良品件/主板检测",
+    "user_advice": "先换良品电池测试",
+    "technician_advice": "电池容量和内阻测试",
+    "need_backup": true,
+    "can_flash": true,
+    "risk_level": "中",
+    "base_confidence": 0.58,
+    "base_score": 70,
+    "penalty": -10,
+    "conflict_handling": "旧机型专项规则只在对应机型触发",
+    "auto_questions": [
+      "请确认是否 iPhone 7 及以下，以及具体症状/恢复错误码"
+    ],
+    "source_note": "公开资料+维修经验",
+    "source_url": "公开维修问答/论坛案例 + 内部规则化样本，需持续回访校准",
+    "verified_by_repair": false,
+    "notes": "旧机型专项规则。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0083",
+    "status": "Active",
+    "priority": "P2",
+    "evidence_level": "C",
+    "device_scope": "iPhone 7 及以下",
+    "category": "旧机型",
+    "log_type": "panic-full/恢复错误/症状",
+    "trigger_scene": "旧机型专项",
+    "rule_name": "旧机型高频故障",
+    "keywords_all": [
+      "iPhone 4s/5",
+      "PMIC"
+    ],
+    "keywords_any": [
+      "no boot",
+      "reboot"
+    ],
+    "keywords_optional": [
+      "after drop",
+      "liquid damage",
+      "restore error"
+    ],
+    "keywords_exclude": [
+      "SMC sensor array 新机型规则"
+    ],
+    "user_impression": "老机型随机断电",
+    "primary_suspect": "电源管理",
+    "secondary_suspect": "电池/尾插",
+    "third_suspect": "主板PMIC",
+    "exclusion_reason": "1. 确认旧机型 2. 不套用新机型SMC规则 3. 结合典型症状 4. 良品件/主板检测",
+    "user_advice": "电池尾插排除后查电源",
+    "technician_advice": "稳压电源电流法定位",
+    "need_backup": true,
+    "can_flash": true,
+    "risk_level": "中高",
+    "base_confidence": 0.58,
+    "base_score": 70,
+    "penalty": -10,
+    "conflict_handling": "旧机型专项规则只在对应机型触发",
+    "auto_questions": [
+      "请确认是否 iPhone 7 及以下，以及具体症状/恢复错误码"
+    ],
+    "source_note": "公开资料+维修经验",
+    "source_url": "公开维修问答/论坛案例 + 内部规则化样本，需持续回访校准",
+    "verified_by_repair": false,
+    "notes": "旧机型专项规则。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0084",
+    "status": "Active",
+    "priority": "P3",
+    "evidence_level": "C",
+    "device_scope": "iPhone 16 系列",
+    "category": "iPhone16+",
+    "log_type": "所有日志",
+    "trigger_scene": "机型加权",
+    "rule_name": "机型专项加权",
+    "keywords_all": [
+      "AppleT8140PCIePort",
+      "SMC PANIC",
+      "AOP PREFETCH ABORT"
+    ],
+    "keywords_any": [
+      "series-specific",
+      "model"
+    ],
+    "keywords_optional": [
+      "维修史",
+      "多日志一致"
+    ],
+    "keywords_exclude": [
+      "强硬件规则已命中时不单独输出"
+    ],
+    "user_impression": "新机型反复重启，出现上述关键词",
+    "primary_suspect": "新机型传感器总线或PCIe链路",
+    "secondary_suspect": "维修史相关外设",
+    "third_suspect": "主板通信",
+    "exclusion_reason": "作为加权规则使用：不单独判定故障，仅提高对应类别排序",
+    "user_advice": "报告中显示“该机型需重点关注的方向”",
+    "technician_advice": "维修端用于排序排查，不作为独立维修结论",
+    "need_backup": true,
+    "can_flash": true,
+    "risk_level": "中高",
+    "base_confidence": 0.62,
+    "base_score": 40,
+    "penalty": -5,
+    "conflict_handling": "仅加权，不覆盖P1强规则",
+    "auto_questions": [
+      "请确认具体型号和维修史"
+    ],
+    "source_note": "规则化样本",
+    "source_url": "前序案例库：iPhone16+、iPhone11-15、XS/XR/SE、iPhone8/X、iPhone7及以下案例表",
+    "verified_by_repair": false,
+    "notes": "V2机型矩阵驱动的加权规则。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0085",
+    "status": "Active",
+    "priority": "P3",
+    "evidence_level": "C",
+    "device_scope": "iPhone 15 系列",
+    "category": "iPhone15",
+    "log_type": "所有日志",
+    "trigger_scene": "机型加权",
+    "rule_name": "机型专项加权",
+    "keywords_all": [
+      "USB-C",
+      "Hydra",
+      "thermalmonitord",
+      "SMC PANIC"
+    ],
+    "keywords_any": [
+      "series-specific",
+      "model"
+    ],
+    "keywords_optional": [
+      "维修史",
+      "多日志一致"
+    ],
+    "keywords_exclude": [
+      "强硬件规则已命中时不单独输出"
+    ],
+    "user_impression": "接线/充电/连接电脑触发",
+    "primary_suspect": "USB-C尾插/充电链路",
+    "secondary_suspect": "传感器总线",
+    "third_suspect": "主板USB控制",
+    "exclusion_reason": "作为加权规则使用：不单独判定故障，仅提高对应类别排序",
+    "user_advice": "报告中显示“该机型需重点关注的方向”",
+    "technician_advice": "维修端用于排序排查，不作为独立维修结论",
+    "need_backup": true,
+    "can_flash": true,
+    "risk_level": "中高",
+    "base_confidence": 0.64,
+    "base_score": 40,
+    "penalty": -5,
+    "conflict_handling": "仅加权，不覆盖P1强规则",
+    "auto_questions": [
+      "请确认具体型号和维修史"
+    ],
+    "source_note": "规则化样本",
+    "source_url": "前序案例库：iPhone16+、iPhone11-15、XS/XR/SE、iPhone8/X、iPhone7及以下案例表",
+    "verified_by_repair": false,
+    "notes": "V2机型矩阵驱动的加权规则。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0086",
+    "status": "Active",
+    "priority": "P3",
+    "evidence_level": "C",
+    "device_scope": "iPhone 14 系列",
+    "category": "iPhone14",
+    "log_type": "所有日志",
+    "trigger_scene": "机型加权",
+    "rule_name": "机型专项加权",
+    "keywords_all": [
+      "SMC PANIC",
+      "Missing sensor",
+      "DCP PANIC"
+    ],
+    "keywords_any": [
+      "series-specific",
+      "model"
+    ],
+    "keywords_optional": [
+      "维修史",
+      "多日志一致"
+    ],
+    "keywords_exclude": [
+      "强硬件规则已命中时不单独输出"
+    ],
+    "user_impression": "维修后固定重启或DCP",
+    "primary_suspect": "外设传感器",
+    "secondary_suspect": "屏幕/尾插/电池",
+    "third_suspect": "主板总线",
+    "exclusion_reason": "作为加权规则使用：不单独判定故障，仅提高对应类别排序",
+    "user_advice": "报告中显示“该机型需重点关注的方向”",
+    "technician_advice": "维修端用于排序排查，不作为独立维修结论",
+    "need_backup": true,
+    "can_flash": true,
+    "risk_level": "中",
+    "base_confidence": 0.62,
+    "base_score": 40,
+    "penalty": -5,
+    "conflict_handling": "仅加权，不覆盖P1强规则",
+    "auto_questions": [
+      "请确认具体型号和维修史"
+    ],
+    "source_note": "规则化样本",
+    "source_url": "前序案例库：iPhone16+、iPhone11-15、XS/XR/SE、iPhone8/X、iPhone7及以下案例表",
+    "verified_by_repair": false,
+    "notes": "V2机型矩阵驱动的加权规则。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0087",
+    "status": "Active",
+    "priority": "P3",
+    "evidence_level": "C",
+    "device_scope": "iPhone 13 系列",
+    "category": "iPhone13",
+    "log_type": "所有日志",
+    "trigger_scene": "机型加权",
+    "rule_name": "机型专项加权",
+    "keywords_all": [
+      "DCP PANIC",
+      "SMC PANIC",
+      "AppleBCMWLAN"
+    ],
+    "keywords_any": [
+      "series-specific",
+      "model"
+    ],
+    "keywords_optional": [
+      "维修史",
+      "多日志一致"
+    ],
+    "keywords_exclude": [
+      "强硬件规则已命中时不单独输出"
+    ],
+    "user_impression": "换屏/无线异常后重启",
+    "primary_suspect": "屏幕显示链路",
+    "secondary_suspect": "SMC传感器",
+    "third_suspect": "无线链路",
+    "exclusion_reason": "作为加权规则使用：不单独判定故障，仅提高对应类别排序",
+    "user_advice": "报告中显示“该机型需重点关注的方向”",
+    "technician_advice": "维修端用于排序排查，不作为独立维修结论",
+    "need_backup": true,
+    "can_flash": true,
+    "risk_level": "中",
+    "base_confidence": 0.64,
+    "base_score": 40,
+    "penalty": -5,
+    "conflict_handling": "仅加权，不覆盖P1强规则",
+    "auto_questions": [
+      "请确认具体型号和维修史"
+    ],
+    "source_note": "规则化样本",
+    "source_url": "前序案例库：iPhone16+、iPhone11-15、XS/XR/SE、iPhone8/X、iPhone7及以下案例表",
+    "verified_by_repair": false,
+    "notes": "V2机型矩阵驱动的加权规则。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0088",
+    "status": "Active",
+    "priority": "P3",
+    "evidence_level": "C",
+    "device_scope": "iPhone 12 系列",
+    "category": "iPhone12",
+    "log_type": "所有日志",
+    "trigger_scene": "机型加权",
+    "rule_name": "机型专项加权",
+    "keywords_all": [
+      "panic-base",
+      "AppleBCMWLAN",
+      "ANS2"
+    ],
+    "keywords_any": [
+      "series-specific",
+      "model"
+    ],
+    "keywords_optional": [
+      "维修史",
+      "多日志一致"
+    ],
+    "keywords_exclude": [
+      "强硬件规则已命中时不单独输出"
+    ],
+    "user_impression": "无服务或Wi-Fi异常伴重启",
+    "primary_suspect": "通信链路",
+    "secondary_suspect": "无线PCIe",
+    "third_suspect": "存储",
+    "exclusion_reason": "作为加权规则使用：不单独判定故障，仅提高对应类别排序",
+    "user_advice": "报告中显示“该机型需重点关注的方向”",
+    "technician_advice": "维修端用于排序排查，不作为独立维修结论",
+    "need_backup": true,
+    "can_flash": true,
+    "risk_level": "中高",
+    "base_confidence": 0.62,
+    "base_score": 40,
+    "penalty": -5,
+    "conflict_handling": "仅加权，不覆盖P1强规则",
+    "auto_questions": [
+      "请确认具体型号和维修史"
+    ],
+    "source_note": "规则化样本",
+    "source_url": "前序案例库：iPhone16+、iPhone11-15、XS/XR/SE、iPhone8/X、iPhone7及以下案例表",
+    "verified_by_repair": false,
+    "notes": "V2机型矩阵驱动的加权规则。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0089",
+    "status": "Active",
+    "priority": "P3",
+    "evidence_level": "C",
+    "device_scope": "iPhone 11 系列",
+    "category": "iPhone11",
+    "log_type": "所有日志",
+    "trigger_scene": "机型加权",
+    "rule_name": "机型专项加权",
+    "keywords_all": [
+      "thermalmonitord",
+      "PRS0",
+      "mic1",
+      "ANS2"
+    ],
+    "keywords_any": [
+      "series-specific",
+      "model"
+    ],
+    "keywords_optional": [
+      "维修史",
+      "多日志一致"
+    ],
+    "keywords_exclude": [
+      "强硬件规则已命中时不单独输出"
+    ],
+    "user_impression": "三分钟重启或存储panic",
+    "primary_suspect": "尾插传感器",
+    "secondary_suspect": "底部麦克风",
+    "third_suspect": "存储",
+    "exclusion_reason": "作为加权规则使用：不单独判定故障，仅提高对应类别排序",
+    "user_advice": "报告中显示“该机型需重点关注的方向”",
+    "technician_advice": "维修端用于排序排查，不作为独立维修结论",
+    "need_backup": true,
+    "can_flash": true,
+    "risk_level": "中",
+    "base_confidence": 0.66,
+    "base_score": 40,
+    "penalty": -5,
+    "conflict_handling": "仅加权，不覆盖P1强规则",
+    "auto_questions": [
+      "请确认具体型号和维修史"
+    ],
+    "source_note": "规则化样本",
+    "source_url": "前序案例库：iPhone16+、iPhone11-15、XS/XR/SE、iPhone8/X、iPhone7及以下案例表",
+    "verified_by_repair": false,
+    "notes": "V2机型矩阵驱动的加权规则。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0090",
+    "status": "Active",
+    "priority": "P2",
+    "evidence_level": "C",
+    "device_scope": "iPhone 16/15 系列",
+    "category": "iPhone15-16",
+    "log_type": "panic-full",
+    "trigger_scene": "传感器/三分钟重启",
+    "rule_name": "机型化 Missing sensor",
+    "keywords_all": [
+      "thermalmonitord",
+      "Missing sensor(s): PRS0"
+    ],
+    "keywords_any": [
+      "PRS0",
+      "userspace watchdog",
+      "180 seconds"
+    ],
+    "keywords_optional": [
+      "USB-C/新机型传感器"
+    ],
+    "keywords_exclude": [
+      "DCP PANIC",
+      "ANS2",
+      "panic-base"
+    ],
+    "user_impression": "iPhone 16/15 系列 固定约180秒重启，Missing sensor PRS0",
+    "primary_suspect": "PRS0对应外设/传感链路",
+    "secondary_suspect": "维修史相关部件",
+    "third_suspect": "主板传感器线路",
+    "exclusion_reason": "1. 确认固定180秒 2. 按机型矩阵查部件 3. 先测最近维修部位 4. 良品件验证 5. 回填维修结果",
+    "user_advice": "PRS0 是传感器缺失线索，需结合机型和维修史判断",
+    "technician_advice": "按机型矩阵缩小范围；不要跨机型照搬旧规则",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中高",
+    "base_confidence": 0.63,
+    "base_score": 66,
+    "penalty": -15,
+    "conflict_handling": "机型化规则低于明确部件规则",
+    "auto_questions": [
+      "是否固定三分钟？是否维修过 USB-C/新机型传感器？"
+    ],
+    "source_note": "规则化样本",
+    "source_url": "前序案例库：iPhone16+、iPhone11-15、XS/XR/SE、iPhone8/X、iPhone7及以下案例表",
+    "verified_by_repair": false,
+    "notes": "用于提升各系列规则覆盖。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0091",
+    "status": "Active",
+    "priority": "P2",
+    "evidence_level": "C",
+    "device_scope": "iPhone 16/15 系列",
+    "category": "iPhone15-16",
+    "log_type": "panic-full",
+    "trigger_scene": "传感器/三分钟重启",
+    "rule_name": "机型化 Missing sensor",
+    "keywords_all": [
+      "thermalmonitord",
+      "Missing sensor(s): mic1"
+    ],
+    "keywords_any": [
+      "mic1",
+      "userspace watchdog",
+      "180 seconds"
+    ],
+    "keywords_optional": [
+      "USB-C/新机型传感器"
+    ],
+    "keywords_exclude": [
+      "DCP PANIC",
+      "ANS2",
+      "panic-base"
+    ],
+    "user_impression": "iPhone 16/15 系列 固定约180秒重启，Missing sensor mic1",
+    "primary_suspect": "mic1对应外设/传感链路",
+    "secondary_suspect": "维修史相关部件",
+    "third_suspect": "主板传感器线路",
+    "exclusion_reason": "1. 确认固定180秒 2. 按机型矩阵查部件 3. 先测最近维修部位 4. 良品件验证 5. 回填维修结果",
+    "user_advice": "mic1 是传感器缺失线索，需结合机型和维修史判断",
+    "technician_advice": "按机型矩阵缩小范围；不要跨机型照搬旧规则",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中高",
+    "base_confidence": 0.63,
+    "base_score": 66,
+    "penalty": -15,
+    "conflict_handling": "机型化规则低于明确部件规则",
+    "auto_questions": [
+      "是否固定三分钟？是否维修过 USB-C/新机型传感器？"
+    ],
+    "source_note": "规则化样本",
+    "source_url": "前序案例库：iPhone16+、iPhone11-15、XS/XR/SE、iPhone8/X、iPhone7及以下案例表",
+    "verified_by_repair": false,
+    "notes": "用于提升各系列规则覆盖。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0092",
+    "status": "Active",
+    "priority": "P2",
+    "evidence_level": "C",
+    "device_scope": "iPhone 16/15 系列",
+    "category": "iPhone15-16",
+    "log_type": "panic-full",
+    "trigger_scene": "传感器/三分钟重启",
+    "rule_name": "机型化 Missing sensor",
+    "keywords_all": [
+      "thermalmonitord",
+      "Missing sensor(s): mic2"
+    ],
+    "keywords_any": [
+      "mic2",
+      "userspace watchdog",
+      "180 seconds"
+    ],
+    "keywords_optional": [
+      "USB-C/新机型传感器"
+    ],
+    "keywords_exclude": [
+      "DCP PANIC",
+      "ANS2",
+      "panic-base"
+    ],
+    "user_impression": "iPhone 16/15 系列 固定约180秒重启，Missing sensor mic2",
+    "primary_suspect": "mic2对应外设/传感链路",
+    "secondary_suspect": "维修史相关部件",
+    "third_suspect": "主板传感器线路",
+    "exclusion_reason": "1. 确认固定180秒 2. 按机型矩阵查部件 3. 先测最近维修部位 4. 良品件验证 5. 回填维修结果",
+    "user_advice": "mic2 是传感器缺失线索，需结合机型和维修史判断",
+    "technician_advice": "按机型矩阵缩小范围；不要跨机型照搬旧规则",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中高",
+    "base_confidence": 0.63,
+    "base_score": 66,
+    "penalty": -15,
+    "conflict_handling": "机型化规则低于明确部件规则",
+    "auto_questions": [
+      "是否固定三分钟？是否维修过 USB-C/新机型传感器？"
+    ],
+    "source_note": "规则化样本",
+    "source_url": "前序案例库：iPhone16+、iPhone11-15、XS/XR/SE、iPhone8/X、iPhone7及以下案例表",
+    "verified_by_repair": false,
+    "notes": "用于提升各系列规则覆盖。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0093",
+    "status": "Active",
+    "priority": "P2",
+    "evidence_level": "C",
+    "device_scope": "iPhone 16/15 系列",
+    "category": "iPhone15-16",
+    "log_type": "panic-full",
+    "trigger_scene": "传感器/三分钟重启",
+    "rule_name": "机型化 Missing sensor",
+    "keywords_all": [
+      "thermalmonitord",
+      "Missing sensor(s): TG0B"
+    ],
+    "keywords_any": [
+      "TG0B",
+      "userspace watchdog",
+      "180 seconds"
+    ],
+    "keywords_optional": [
+      "USB-C/新机型传感器"
+    ],
+    "keywords_exclude": [
+      "DCP PANIC",
+      "ANS2",
+      "panic-base"
+    ],
+    "user_impression": "iPhone 16/15 系列 固定约180秒重启，Missing sensor TG0B",
+    "primary_suspect": "TG0B对应外设/传感链路",
+    "secondary_suspect": "维修史相关部件",
+    "third_suspect": "主板传感器线路",
+    "exclusion_reason": "1. 确认固定180秒 2. 按机型矩阵查部件 3. 先测最近维修部位 4. 良品件验证 5. 回填维修结果",
+    "user_advice": "TG0B 是传感器缺失线索，需结合机型和维修史判断",
+    "technician_advice": "按机型矩阵缩小范围；不要跨机型照搬旧规则",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中高",
+    "base_confidence": 0.63,
+    "base_score": 66,
+    "penalty": -15,
+    "conflict_handling": "机型化规则低于明确部件规则",
+    "auto_questions": [
+      "是否固定三分钟？是否维修过 USB-C/新机型传感器？"
+    ],
+    "source_note": "规则化样本",
+    "source_url": "前序案例库：iPhone16+、iPhone11-15、XS/XR/SE、iPhone8/X、iPhone7及以下案例表",
+    "verified_by_repair": false,
+    "notes": "用于提升各系列规则覆盖。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0094",
+    "status": "Active",
+    "priority": "P2",
+    "evidence_level": "C",
+    "device_scope": "iPhone 16/15 系列",
+    "category": "iPhone15-16",
+    "log_type": "panic-full",
+    "trigger_scene": "传感器/三分钟重启",
+    "rule_name": "机型化 Missing sensor",
+    "keywords_all": [
+      "thermalmonitord",
+      "Missing sensor(s): TG0V"
+    ],
+    "keywords_any": [
+      "TG0V",
+      "userspace watchdog",
+      "180 seconds"
+    ],
+    "keywords_optional": [
+      "USB-C/新机型传感器"
+    ],
+    "keywords_exclude": [
+      "DCP PANIC",
+      "ANS2",
+      "panic-base"
+    ],
+    "user_impression": "iPhone 16/15 系列 固定约180秒重启，Missing sensor TG0V",
+    "primary_suspect": "TG0V对应外设/传感链路",
+    "secondary_suspect": "维修史相关部件",
+    "third_suspect": "主板传感器线路",
+    "exclusion_reason": "1. 确认固定180秒 2. 按机型矩阵查部件 3. 先测最近维修部位 4. 良品件验证 5. 回填维修结果",
+    "user_advice": "TG0V 是传感器缺失线索，需结合机型和维修史判断",
+    "technician_advice": "按机型矩阵缩小范围；不要跨机型照搬旧规则",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中高",
+    "base_confidence": 0.63,
+    "base_score": 66,
+    "penalty": -15,
+    "conflict_handling": "机型化规则低于明确部件规则",
+    "auto_questions": [
+      "是否固定三分钟？是否维修过 USB-C/新机型传感器？"
+    ],
+    "source_note": "规则化样本",
+    "source_url": "前序案例库：iPhone16+、iPhone11-15、XS/XR/SE、iPhone8/X、iPhone7及以下案例表",
+    "verified_by_repair": false,
+    "notes": "用于提升各系列规则覆盖。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0095",
+    "status": "Active",
+    "priority": "P2",
+    "evidence_level": "C",
+    "device_scope": "iPhone 16/15 系列",
+    "category": "iPhone15-16",
+    "log_type": "panic-full",
+    "trigger_scene": "传感器/三分钟重启",
+    "rule_name": "机型化 Missing sensor",
+    "keywords_all": [
+      "thermalmonitord",
+      "Missing sensor(s): TG1B"
+    ],
+    "keywords_any": [
+      "TG1B",
+      "userspace watchdog",
+      "180 seconds"
+    ],
+    "keywords_optional": [
+      "USB-C/新机型传感器"
+    ],
+    "keywords_exclude": [
+      "DCP PANIC",
+      "ANS2",
+      "panic-base"
+    ],
+    "user_impression": "iPhone 16/15 系列 固定约180秒重启，Missing sensor TG1B",
+    "primary_suspect": "TG1B对应外设/传感链路",
+    "secondary_suspect": "维修史相关部件",
+    "third_suspect": "主板传感器线路",
+    "exclusion_reason": "1. 确认固定180秒 2. 按机型矩阵查部件 3. 先测最近维修部位 4. 良品件验证 5. 回填维修结果",
+    "user_advice": "TG1B 是传感器缺失线索，需结合机型和维修史判断",
+    "technician_advice": "按机型矩阵缩小范围；不要跨机型照搬旧规则",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中高",
+    "base_confidence": 0.63,
+    "base_score": 66,
+    "penalty": -15,
+    "conflict_handling": "机型化规则低于明确部件规则",
+    "auto_questions": [
+      "是否固定三分钟？是否维修过 USB-C/新机型传感器？"
+    ],
+    "source_note": "规则化样本",
+    "source_url": "前序案例库：iPhone16+、iPhone11-15、XS/XR/SE、iPhone8/X、iPhone7及以下案例表",
+    "verified_by_repair": false,
+    "notes": "用于提升各系列规则覆盖。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0096",
+    "status": "Active",
+    "priority": "P2",
+    "evidence_level": "C",
+    "device_scope": "iPhone 14/13 系列",
+    "category": "iPhone13-14",
+    "log_type": "panic-full",
+    "trigger_scene": "传感器/三分钟重启",
+    "rule_name": "机型化 Missing sensor",
+    "keywords_all": [
+      "thermalmonitord",
+      "Missing sensor(s): PRS0"
+    ],
+    "keywords_any": [
+      "PRS0",
+      "userspace watchdog",
+      "180 seconds"
+    ],
+    "keywords_optional": [
+      "屏幕/前感/尾插传感器"
+    ],
+    "keywords_exclude": [
+      "DCP PANIC",
+      "ANS2",
+      "panic-base"
+    ],
+    "user_impression": "iPhone 14/13 系列 固定约180秒重启，Missing sensor PRS0",
+    "primary_suspect": "PRS0对应外设/传感链路",
+    "secondary_suspect": "维修史相关部件",
+    "third_suspect": "主板传感器线路",
+    "exclusion_reason": "1. 确认固定180秒 2. 按机型矩阵查部件 3. 先测最近维修部位 4. 良品件验证 5. 回填维修结果",
+    "user_advice": "PRS0 是传感器缺失线索，需结合机型和维修史判断",
+    "technician_advice": "按机型矩阵缩小范围；不要跨机型照搬旧规则",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中高",
+    "base_confidence": 0.63,
+    "base_score": 66,
+    "penalty": -15,
+    "conflict_handling": "机型化规则低于明确部件规则",
+    "auto_questions": [
+      "是否固定三分钟？是否维修过 屏幕/前感/尾插传感器？"
+    ],
+    "source_note": "规则化样本",
+    "source_url": "前序案例库：iPhone16+、iPhone11-15、XS/XR/SE、iPhone8/X、iPhone7及以下案例表",
+    "verified_by_repair": false,
+    "notes": "用于提升各系列规则覆盖。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0097",
+    "status": "Active",
+    "priority": "P2",
+    "evidence_level": "C",
+    "device_scope": "iPhone 14/13 系列",
+    "category": "iPhone13-14",
+    "log_type": "panic-full",
+    "trigger_scene": "传感器/三分钟重启",
+    "rule_name": "机型化 Missing sensor",
+    "keywords_all": [
+      "thermalmonitord",
+      "Missing sensor(s): mic1"
+    ],
+    "keywords_any": [
+      "mic1",
+      "userspace watchdog",
+      "180 seconds"
+    ],
+    "keywords_optional": [
+      "屏幕/前感/尾插传感器"
+    ],
+    "keywords_exclude": [
+      "DCP PANIC",
+      "ANS2",
+      "panic-base"
+    ],
+    "user_impression": "iPhone 14/13 系列 固定约180秒重启，Missing sensor mic1",
+    "primary_suspect": "mic1对应外设/传感链路",
+    "secondary_suspect": "维修史相关部件",
+    "third_suspect": "主板传感器线路",
+    "exclusion_reason": "1. 确认固定180秒 2. 按机型矩阵查部件 3. 先测最近维修部位 4. 良品件验证 5. 回填维修结果",
+    "user_advice": "mic1 是传感器缺失线索，需结合机型和维修史判断",
+    "technician_advice": "按机型矩阵缩小范围；不要跨机型照搬旧规则",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中高",
+    "base_confidence": 0.63,
+    "base_score": 66,
+    "penalty": -15,
+    "conflict_handling": "机型化规则低于明确部件规则",
+    "auto_questions": [
+      "是否固定三分钟？是否维修过 屏幕/前感/尾插传感器？"
+    ],
+    "source_note": "规则化样本",
+    "source_url": "前序案例库：iPhone16+、iPhone11-15、XS/XR/SE、iPhone8/X、iPhone7及以下案例表",
+    "verified_by_repair": false,
+    "notes": "用于提升各系列规则覆盖。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0098",
+    "status": "Active",
+    "priority": "P2",
+    "evidence_level": "C",
+    "device_scope": "iPhone 14/13 系列",
+    "category": "iPhone13-14",
+    "log_type": "panic-full",
+    "trigger_scene": "传感器/三分钟重启",
+    "rule_name": "机型化 Missing sensor",
+    "keywords_all": [
+      "thermalmonitord",
+      "Missing sensor(s): mic2"
+    ],
+    "keywords_any": [
+      "mic2",
+      "userspace watchdog",
+      "180 seconds"
+    ],
+    "keywords_optional": [
+      "屏幕/前感/尾插传感器"
+    ],
+    "keywords_exclude": [
+      "DCP PANIC",
+      "ANS2",
+      "panic-base"
+    ],
+    "user_impression": "iPhone 14/13 系列 固定约180秒重启，Missing sensor mic2",
+    "primary_suspect": "mic2对应外设/传感链路",
+    "secondary_suspect": "维修史相关部件",
+    "third_suspect": "主板传感器线路",
+    "exclusion_reason": "1. 确认固定180秒 2. 按机型矩阵查部件 3. 先测最近维修部位 4. 良品件验证 5. 回填维修结果",
+    "user_advice": "mic2 是传感器缺失线索，需结合机型和维修史判断",
+    "technician_advice": "按机型矩阵缩小范围；不要跨机型照搬旧规则",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中高",
+    "base_confidence": 0.63,
+    "base_score": 66,
+    "penalty": -15,
+    "conflict_handling": "机型化规则低于明确部件规则",
+    "auto_questions": [
+      "是否固定三分钟？是否维修过 屏幕/前感/尾插传感器？"
+    ],
+    "source_note": "规则化样本",
+    "source_url": "前序案例库：iPhone16+、iPhone11-15、XS/XR/SE、iPhone8/X、iPhone7及以下案例表",
+    "verified_by_repair": false,
+    "notes": "用于提升各系列规则覆盖。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0099",
+    "status": "Active",
+    "priority": "P2",
+    "evidence_level": "C",
+    "device_scope": "iPhone 14/13 系列",
+    "category": "iPhone13-14",
+    "log_type": "panic-full",
+    "trigger_scene": "传感器/三分钟重启",
+    "rule_name": "机型化 Missing sensor",
+    "keywords_all": [
+      "thermalmonitord",
+      "Missing sensor(s): TG0B"
+    ],
+    "keywords_any": [
+      "TG0B",
+      "userspace watchdog",
+      "180 seconds"
+    ],
+    "keywords_optional": [
+      "屏幕/前感/尾插传感器"
+    ],
+    "keywords_exclude": [
+      "DCP PANIC",
+      "ANS2",
+      "panic-base"
+    ],
+    "user_impression": "iPhone 14/13 系列 固定约180秒重启，Missing sensor TG0B",
+    "primary_suspect": "TG0B对应外设/传感链路",
+    "secondary_suspect": "维修史相关部件",
+    "third_suspect": "主板传感器线路",
+    "exclusion_reason": "1. 确认固定180秒 2. 按机型矩阵查部件 3. 先测最近维修部位 4. 良品件验证 5. 回填维修结果",
+    "user_advice": "TG0B 是传感器缺失线索，需结合机型和维修史判断",
+    "technician_advice": "按机型矩阵缩小范围；不要跨机型照搬旧规则",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中高",
+    "base_confidence": 0.63,
+    "base_score": 66,
+    "penalty": -15,
+    "conflict_handling": "机型化规则低于明确部件规则",
+    "auto_questions": [
+      "是否固定三分钟？是否维修过 屏幕/前感/尾插传感器？"
+    ],
+    "source_note": "规则化样本",
+    "source_url": "前序案例库：iPhone16+、iPhone11-15、XS/XR/SE、iPhone8/X、iPhone7及以下案例表",
+    "verified_by_repair": false,
+    "notes": "用于提升各系列规则覆盖。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0100",
+    "status": "Active",
+    "priority": "P2",
+    "evidence_level": "C",
+    "device_scope": "iPhone 14/13 系列",
+    "category": "iPhone13-14",
+    "log_type": "panic-full",
+    "trigger_scene": "传感器/三分钟重启",
+    "rule_name": "机型化 Missing sensor",
+    "keywords_all": [
+      "thermalmonitord",
+      "Missing sensor(s): TG0V"
+    ],
+    "keywords_any": [
+      "TG0V",
+      "userspace watchdog",
+      "180 seconds"
+    ],
+    "keywords_optional": [
+      "屏幕/前感/尾插传感器"
+    ],
+    "keywords_exclude": [
+      "DCP PANIC",
+      "ANS2",
+      "panic-base"
+    ],
+    "user_impression": "iPhone 14/13 系列 固定约180秒重启，Missing sensor TG0V",
+    "primary_suspect": "TG0V对应外设/传感链路",
+    "secondary_suspect": "维修史相关部件",
+    "third_suspect": "主板传感器线路",
+    "exclusion_reason": "1. 确认固定180秒 2. 按机型矩阵查部件 3. 先测最近维修部位 4. 良品件验证 5. 回填维修结果",
+    "user_advice": "TG0V 是传感器缺失线索，需结合机型和维修史判断",
+    "technician_advice": "按机型矩阵缩小范围；不要跨机型照搬旧规则",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中高",
+    "base_confidence": 0.63,
+    "base_score": 66,
+    "penalty": -15,
+    "conflict_handling": "机型化规则低于明确部件规则",
+    "auto_questions": [
+      "是否固定三分钟？是否维修过 屏幕/前感/尾插传感器？"
+    ],
+    "source_note": "规则化样本",
+    "source_url": "前序案例库：iPhone16+、iPhone11-15、XS/XR/SE、iPhone8/X、iPhone7及以下案例表",
+    "verified_by_repair": false,
+    "notes": "用于提升各系列规则覆盖。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0101",
+    "status": "Active",
+    "priority": "P2",
+    "evidence_level": "C",
+    "device_scope": "iPhone 14/13 系列",
+    "category": "iPhone13-14",
+    "log_type": "panic-full",
+    "trigger_scene": "传感器/三分钟重启",
+    "rule_name": "机型化 Missing sensor",
+    "keywords_all": [
+      "thermalmonitord",
+      "Missing sensor(s): TG1B"
+    ],
+    "keywords_any": [
+      "TG1B",
+      "userspace watchdog",
+      "180 seconds"
+    ],
+    "keywords_optional": [
+      "屏幕/前感/尾插传感器"
+    ],
+    "keywords_exclude": [
+      "DCP PANIC",
+      "ANS2",
+      "panic-base"
+    ],
+    "user_impression": "iPhone 14/13 系列 固定约180秒重启，Missing sensor TG1B",
+    "primary_suspect": "TG1B对应外设/传感链路",
+    "secondary_suspect": "维修史相关部件",
+    "third_suspect": "主板传感器线路",
+    "exclusion_reason": "1. 确认固定180秒 2. 按机型矩阵查部件 3. 先测最近维修部位 4. 良品件验证 5. 回填维修结果",
+    "user_advice": "TG1B 是传感器缺失线索，需结合机型和维修史判断",
+    "technician_advice": "按机型矩阵缩小范围；不要跨机型照搬旧规则",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中高",
+    "base_confidence": 0.63,
+    "base_score": 66,
+    "penalty": -15,
+    "conflict_handling": "机型化规则低于明确部件规则",
+    "auto_questions": [
+      "是否固定三分钟？是否维修过 屏幕/前感/尾插传感器？"
+    ],
+    "source_note": "规则化样本",
+    "source_url": "前序案例库：iPhone16+、iPhone11-15、XS/XR/SE、iPhone8/X、iPhone7及以下案例表",
+    "verified_by_repair": false,
+    "notes": "用于提升各系列规则覆盖。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0102",
+    "status": "Active",
+    "priority": "P2",
+    "evidence_level": "C",
+    "device_scope": "iPhone 12/11 系列",
+    "category": "iPhone11-12",
+    "log_type": "panic-full",
+    "trigger_scene": "传感器/三分钟重启",
+    "rule_name": "机型化 Missing sensor",
+    "keywords_all": [
+      "thermalmonitord",
+      "Missing sensor(s): PRS0"
+    ],
+    "keywords_any": [
+      "PRS0",
+      "userspace watchdog",
+      "180 seconds"
+    ],
+    "keywords_optional": [
+      "尾插/基带/无线"
+    ],
+    "keywords_exclude": [
+      "DCP PANIC",
+      "ANS2",
+      "panic-base"
+    ],
+    "user_impression": "iPhone 12/11 系列 固定约180秒重启，Missing sensor PRS0",
+    "primary_suspect": "PRS0对应外设/传感链路",
+    "secondary_suspect": "维修史相关部件",
+    "third_suspect": "主板传感器线路",
+    "exclusion_reason": "1. 确认固定180秒 2. 按机型矩阵查部件 3. 先测最近维修部位 4. 良品件验证 5. 回填维修结果",
+    "user_advice": "PRS0 是传感器缺失线索，需结合机型和维修史判断",
+    "technician_advice": "按机型矩阵缩小范围；不要跨机型照搬旧规则",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中高",
+    "base_confidence": 0.63,
+    "base_score": 66,
+    "penalty": -15,
+    "conflict_handling": "机型化规则低于明确部件规则",
+    "auto_questions": [
+      "是否固定三分钟？是否维修过 尾插/基带/无线？"
+    ],
+    "source_note": "规则化样本",
+    "source_url": "前序案例库：iPhone16+、iPhone11-15、XS/XR/SE、iPhone8/X、iPhone7及以下案例表",
+    "verified_by_repair": false,
+    "notes": "用于提升各系列规则覆盖。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0103",
+    "status": "Active",
+    "priority": "P2",
+    "evidence_level": "C",
+    "device_scope": "iPhone 12/11 系列",
+    "category": "iPhone11-12",
+    "log_type": "panic-full",
+    "trigger_scene": "传感器/三分钟重启",
+    "rule_name": "机型化 Missing sensor",
+    "keywords_all": [
+      "thermalmonitord",
+      "Missing sensor(s): mic1"
+    ],
+    "keywords_any": [
+      "mic1",
+      "userspace watchdog",
+      "180 seconds"
+    ],
+    "keywords_optional": [
+      "尾插/基带/无线"
+    ],
+    "keywords_exclude": [
+      "DCP PANIC",
+      "ANS2",
+      "panic-base"
+    ],
+    "user_impression": "iPhone 12/11 系列 固定约180秒重启，Missing sensor mic1",
+    "primary_suspect": "mic1对应外设/传感链路",
+    "secondary_suspect": "维修史相关部件",
+    "third_suspect": "主板传感器线路",
+    "exclusion_reason": "1. 确认固定180秒 2. 按机型矩阵查部件 3. 先测最近维修部位 4. 良品件验证 5. 回填维修结果",
+    "user_advice": "mic1 是传感器缺失线索，需结合机型和维修史判断",
+    "technician_advice": "按机型矩阵缩小范围；不要跨机型照搬旧规则",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中高",
+    "base_confidence": 0.63,
+    "base_score": 66,
+    "penalty": -15,
+    "conflict_handling": "机型化规则低于明确部件规则",
+    "auto_questions": [
+      "是否固定三分钟？是否维修过 尾插/基带/无线？"
+    ],
+    "source_note": "规则化样本",
+    "source_url": "前序案例库：iPhone16+、iPhone11-15、XS/XR/SE、iPhone8/X、iPhone7及以下案例表",
+    "verified_by_repair": false,
+    "notes": "用于提升各系列规则覆盖。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0104",
+    "status": "Active",
+    "priority": "P2",
+    "evidence_level": "C",
+    "device_scope": "iPhone 12/11 系列",
+    "category": "iPhone11-12",
+    "log_type": "panic-full",
+    "trigger_scene": "传感器/三分钟重启",
+    "rule_name": "机型化 Missing sensor",
+    "keywords_all": [
+      "thermalmonitord",
+      "Missing sensor(s): mic2"
+    ],
+    "keywords_any": [
+      "mic2",
+      "userspace watchdog",
+      "180 seconds"
+    ],
+    "keywords_optional": [
+      "尾插/基带/无线"
+    ],
+    "keywords_exclude": [
+      "DCP PANIC",
+      "ANS2",
+      "panic-base"
+    ],
+    "user_impression": "iPhone 12/11 系列 固定约180秒重启，Missing sensor mic2",
+    "primary_suspect": "mic2对应外设/传感链路",
+    "secondary_suspect": "维修史相关部件",
+    "third_suspect": "主板传感器线路",
+    "exclusion_reason": "1. 确认固定180秒 2. 按机型矩阵查部件 3. 先测最近维修部位 4. 良品件验证 5. 回填维修结果",
+    "user_advice": "mic2 是传感器缺失线索，需结合机型和维修史判断",
+    "technician_advice": "按机型矩阵缩小范围；不要跨机型照搬旧规则",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中高",
+    "base_confidence": 0.63,
+    "base_score": 66,
+    "penalty": -15,
+    "conflict_handling": "机型化规则低于明确部件规则",
+    "auto_questions": [
+      "是否固定三分钟？是否维修过 尾插/基带/无线？"
+    ],
+    "source_note": "规则化样本",
+    "source_url": "前序案例库：iPhone16+、iPhone11-15、XS/XR/SE、iPhone8/X、iPhone7及以下案例表",
+    "verified_by_repair": false,
+    "notes": "用于提升各系列规则覆盖。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0105",
+    "status": "Active",
+    "priority": "P2",
+    "evidence_level": "C",
+    "device_scope": "iPhone 12/11 系列",
+    "category": "iPhone11-12",
+    "log_type": "panic-full",
+    "trigger_scene": "传感器/三分钟重启",
+    "rule_name": "机型化 Missing sensor",
+    "keywords_all": [
+      "thermalmonitord",
+      "Missing sensor(s): TG0B"
+    ],
+    "keywords_any": [
+      "TG0B",
+      "userspace watchdog",
+      "180 seconds"
+    ],
+    "keywords_optional": [
+      "尾插/基带/无线"
+    ],
+    "keywords_exclude": [
+      "DCP PANIC",
+      "ANS2",
+      "panic-base"
+    ],
+    "user_impression": "iPhone 12/11 系列 固定约180秒重启，Missing sensor TG0B",
+    "primary_suspect": "TG0B对应外设/传感链路",
+    "secondary_suspect": "维修史相关部件",
+    "third_suspect": "主板传感器线路",
+    "exclusion_reason": "1. 确认固定180秒 2. 按机型矩阵查部件 3. 先测最近维修部位 4. 良品件验证 5. 回填维修结果",
+    "user_advice": "TG0B 是传感器缺失线索，需结合机型和维修史判断",
+    "technician_advice": "按机型矩阵缩小范围；不要跨机型照搬旧规则",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中高",
+    "base_confidence": 0.63,
+    "base_score": 66,
+    "penalty": -15,
+    "conflict_handling": "机型化规则低于明确部件规则",
+    "auto_questions": [
+      "是否固定三分钟？是否维修过 尾插/基带/无线？"
+    ],
+    "source_note": "规则化样本",
+    "source_url": "前序案例库：iPhone16+、iPhone11-15、XS/XR/SE、iPhone8/X、iPhone7及以下案例表",
+    "verified_by_repair": false,
+    "notes": "用于提升各系列规则覆盖。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0106",
+    "status": "Active",
+    "priority": "P2",
+    "evidence_level": "C",
+    "device_scope": "iPhone 12/11 系列",
+    "category": "iPhone11-12",
+    "log_type": "panic-full",
+    "trigger_scene": "传感器/三分钟重启",
+    "rule_name": "机型化 Missing sensor",
+    "keywords_all": [
+      "thermalmonitord",
+      "Missing sensor(s): TG0V"
+    ],
+    "keywords_any": [
+      "TG0V",
+      "userspace watchdog",
+      "180 seconds"
+    ],
+    "keywords_optional": [
+      "尾插/基带/无线"
+    ],
+    "keywords_exclude": [
+      "DCP PANIC",
+      "ANS2",
+      "panic-base"
+    ],
+    "user_impression": "iPhone 12/11 系列 固定约180秒重启，Missing sensor TG0V",
+    "primary_suspect": "TG0V对应外设/传感链路",
+    "secondary_suspect": "维修史相关部件",
+    "third_suspect": "主板传感器线路",
+    "exclusion_reason": "1. 确认固定180秒 2. 按机型矩阵查部件 3. 先测最近维修部位 4. 良品件验证 5. 回填维修结果",
+    "user_advice": "TG0V 是传感器缺失线索，需结合机型和维修史判断",
+    "technician_advice": "按机型矩阵缩小范围；不要跨机型照搬旧规则",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中高",
+    "base_confidence": 0.63,
+    "base_score": 66,
+    "penalty": -15,
+    "conflict_handling": "机型化规则低于明确部件规则",
+    "auto_questions": [
+      "是否固定三分钟？是否维修过 尾插/基带/无线？"
+    ],
+    "source_note": "规则化样本",
+    "source_url": "前序案例库：iPhone16+、iPhone11-15、XS/XR/SE、iPhone8/X、iPhone7及以下案例表",
+    "verified_by_repair": false,
+    "notes": "用于提升各系列规则覆盖。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0107",
+    "status": "Active",
+    "priority": "P2",
+    "evidence_level": "C",
+    "device_scope": "iPhone 12/11 系列",
+    "category": "iPhone11-12",
+    "log_type": "panic-full",
+    "trigger_scene": "传感器/三分钟重启",
+    "rule_name": "机型化 Missing sensor",
+    "keywords_all": [
+      "thermalmonitord",
+      "Missing sensor(s): TG1B"
+    ],
+    "keywords_any": [
+      "TG1B",
+      "userspace watchdog",
+      "180 seconds"
+    ],
+    "keywords_optional": [
+      "尾插/基带/无线"
+    ],
+    "keywords_exclude": [
+      "DCP PANIC",
+      "ANS2",
+      "panic-base"
+    ],
+    "user_impression": "iPhone 12/11 系列 固定约180秒重启，Missing sensor TG1B",
+    "primary_suspect": "TG1B对应外设/传感链路",
+    "secondary_suspect": "维修史相关部件",
+    "third_suspect": "主板传感器线路",
+    "exclusion_reason": "1. 确认固定180秒 2. 按机型矩阵查部件 3. 先测最近维修部位 4. 良品件验证 5. 回填维修结果",
+    "user_advice": "TG1B 是传感器缺失线索，需结合机型和维修史判断",
+    "technician_advice": "按机型矩阵缩小范围；不要跨机型照搬旧规则",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中高",
+    "base_confidence": 0.63,
+    "base_score": 66,
+    "penalty": -15,
+    "conflict_handling": "机型化规则低于明确部件规则",
+    "auto_questions": [
+      "是否固定三分钟？是否维修过 尾插/基带/无线？"
+    ],
+    "source_note": "规则化样本",
+    "source_url": "前序案例库：iPhone16+、iPhone11-15、XS/XR/SE、iPhone8/X、iPhone7及以下案例表",
+    "verified_by_repair": false,
+    "notes": "用于提升各系列规则覆盖。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0108",
+    "status": "Active",
+    "priority": "P2",
+    "evidence_level": "C",
+    "device_scope": "XS/XR/SE2/SE3",
+    "category": "XS/XR/SE",
+    "log_type": "panic-full",
+    "trigger_scene": "传感器/三分钟重启",
+    "rule_name": "机型化 Missing sensor",
+    "keywords_all": [
+      "thermalmonitord",
+      "Missing sensor(s): PRS0"
+    ],
+    "keywords_any": [
+      "PRS0",
+      "userspace watchdog",
+      "180 seconds"
+    ],
+    "keywords_optional": [
+      "尾插/电池/前感"
+    ],
+    "keywords_exclude": [
+      "DCP PANIC",
+      "ANS2",
+      "panic-base"
+    ],
+    "user_impression": "XS/XR/SE2/SE3 固定约180秒重启，Missing sensor PRS0",
+    "primary_suspect": "PRS0对应外设/传感链路",
+    "secondary_suspect": "维修史相关部件",
+    "third_suspect": "主板传感器线路",
+    "exclusion_reason": "1. 确认固定180秒 2. 按机型矩阵查部件 3. 先测最近维修部位 4. 良品件验证 5. 回填维修结果",
+    "user_advice": "PRS0 是传感器缺失线索，需结合机型和维修史判断",
+    "technician_advice": "按机型矩阵缩小范围；不要跨机型照搬旧规则",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中高",
+    "base_confidence": 0.63,
+    "base_score": 66,
+    "penalty": -15,
+    "conflict_handling": "机型化规则低于明确部件规则",
+    "auto_questions": [
+      "是否固定三分钟？是否维修过 尾插/电池/前感？"
+    ],
+    "source_note": "规则化样本",
+    "source_url": "前序案例库：iPhone16+、iPhone11-15、XS/XR/SE、iPhone8/X、iPhone7及以下案例表",
+    "verified_by_repair": false,
+    "notes": "用于提升各系列规则覆盖。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0109",
+    "status": "Active",
+    "priority": "P2",
+    "evidence_level": "C",
+    "device_scope": "XS/XR/SE2/SE3",
+    "category": "XS/XR/SE",
+    "log_type": "panic-full",
+    "trigger_scene": "传感器/三分钟重启",
+    "rule_name": "机型化 Missing sensor",
+    "keywords_all": [
+      "thermalmonitord",
+      "Missing sensor(s): mic1"
+    ],
+    "keywords_any": [
+      "mic1",
+      "userspace watchdog",
+      "180 seconds"
+    ],
+    "keywords_optional": [
+      "尾插/电池/前感"
+    ],
+    "keywords_exclude": [
+      "DCP PANIC",
+      "ANS2",
+      "panic-base"
+    ],
+    "user_impression": "XS/XR/SE2/SE3 固定约180秒重启，Missing sensor mic1",
+    "primary_suspect": "mic1对应外设/传感链路",
+    "secondary_suspect": "维修史相关部件",
+    "third_suspect": "主板传感器线路",
+    "exclusion_reason": "1. 确认固定180秒 2. 按机型矩阵查部件 3. 先测最近维修部位 4. 良品件验证 5. 回填维修结果",
+    "user_advice": "mic1 是传感器缺失线索，需结合机型和维修史判断",
+    "technician_advice": "按机型矩阵缩小范围；不要跨机型照搬旧规则",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中高",
+    "base_confidence": 0.63,
+    "base_score": 66,
+    "penalty": -15,
+    "conflict_handling": "机型化规则低于明确部件规则",
+    "auto_questions": [
+      "是否固定三分钟？是否维修过 尾插/电池/前感？"
+    ],
+    "source_note": "规则化样本",
+    "source_url": "前序案例库：iPhone16+、iPhone11-15、XS/XR/SE、iPhone8/X、iPhone7及以下案例表",
+    "verified_by_repair": false,
+    "notes": "用于提升各系列规则覆盖。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0110",
+    "status": "Active",
+    "priority": "P2",
+    "evidence_level": "C",
+    "device_scope": "XS/XR/SE2/SE3",
+    "category": "XS/XR/SE",
+    "log_type": "panic-full",
+    "trigger_scene": "传感器/三分钟重启",
+    "rule_name": "机型化 Missing sensor",
+    "keywords_all": [
+      "thermalmonitord",
+      "Missing sensor(s): mic2"
+    ],
+    "keywords_any": [
+      "mic2",
+      "userspace watchdog",
+      "180 seconds"
+    ],
+    "keywords_optional": [
+      "尾插/电池/前感"
+    ],
+    "keywords_exclude": [
+      "DCP PANIC",
+      "ANS2",
+      "panic-base"
+    ],
+    "user_impression": "XS/XR/SE2/SE3 固定约180秒重启，Missing sensor mic2",
+    "primary_suspect": "mic2对应外设/传感链路",
+    "secondary_suspect": "维修史相关部件",
+    "third_suspect": "主板传感器线路",
+    "exclusion_reason": "1. 确认固定180秒 2. 按机型矩阵查部件 3. 先测最近维修部位 4. 良品件验证 5. 回填维修结果",
+    "user_advice": "mic2 是传感器缺失线索，需结合机型和维修史判断",
+    "technician_advice": "按机型矩阵缩小范围；不要跨机型照搬旧规则",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中高",
+    "base_confidence": 0.63,
+    "base_score": 66,
+    "penalty": -15,
+    "conflict_handling": "机型化规则低于明确部件规则",
+    "auto_questions": [
+      "是否固定三分钟？是否维修过 尾插/电池/前感？"
+    ],
+    "source_note": "规则化样本",
+    "source_url": "前序案例库：iPhone16+、iPhone11-15、XS/XR/SE、iPhone8/X、iPhone7及以下案例表",
+    "verified_by_repair": false,
+    "notes": "用于提升各系列规则覆盖。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0111",
+    "status": "Active",
+    "priority": "P2",
+    "evidence_level": "C",
+    "device_scope": "XS/XR/SE2/SE3",
+    "category": "XS/XR/SE",
+    "log_type": "panic-full",
+    "trigger_scene": "传感器/三分钟重启",
+    "rule_name": "机型化 Missing sensor",
+    "keywords_all": [
+      "thermalmonitord",
+      "Missing sensor(s): TG0B"
+    ],
+    "keywords_any": [
+      "TG0B",
+      "userspace watchdog",
+      "180 seconds"
+    ],
+    "keywords_optional": [
+      "尾插/电池/前感"
+    ],
+    "keywords_exclude": [
+      "DCP PANIC",
+      "ANS2",
+      "panic-base"
+    ],
+    "user_impression": "XS/XR/SE2/SE3 固定约180秒重启，Missing sensor TG0B",
+    "primary_suspect": "TG0B对应外设/传感链路",
+    "secondary_suspect": "维修史相关部件",
+    "third_suspect": "主板传感器线路",
+    "exclusion_reason": "1. 确认固定180秒 2. 按机型矩阵查部件 3. 先测最近维修部位 4. 良品件验证 5. 回填维修结果",
+    "user_advice": "TG0B 是传感器缺失线索，需结合机型和维修史判断",
+    "technician_advice": "按机型矩阵缩小范围；不要跨机型照搬旧规则",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中高",
+    "base_confidence": 0.63,
+    "base_score": 66,
+    "penalty": -15,
+    "conflict_handling": "机型化规则低于明确部件规则",
+    "auto_questions": [
+      "是否固定三分钟？是否维修过 尾插/电池/前感？"
+    ],
+    "source_note": "规则化样本",
+    "source_url": "前序案例库：iPhone16+、iPhone11-15、XS/XR/SE、iPhone8/X、iPhone7及以下案例表",
+    "verified_by_repair": false,
+    "notes": "用于提升各系列规则覆盖。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0112",
+    "status": "Active",
+    "priority": "P2",
+    "evidence_level": "C",
+    "device_scope": "XS/XR/SE2/SE3",
+    "category": "XS/XR/SE",
+    "log_type": "panic-full",
+    "trigger_scene": "传感器/三分钟重启",
+    "rule_name": "机型化 Missing sensor",
+    "keywords_all": [
+      "thermalmonitord",
+      "Missing sensor(s): TG0V"
+    ],
+    "keywords_any": [
+      "TG0V",
+      "userspace watchdog",
+      "180 seconds"
+    ],
+    "keywords_optional": [
+      "尾插/电池/前感"
+    ],
+    "keywords_exclude": [
+      "DCP PANIC",
+      "ANS2",
+      "panic-base"
+    ],
+    "user_impression": "XS/XR/SE2/SE3 固定约180秒重启，Missing sensor TG0V",
+    "primary_suspect": "TG0V对应外设/传感链路",
+    "secondary_suspect": "维修史相关部件",
+    "third_suspect": "主板传感器线路",
+    "exclusion_reason": "1. 确认固定180秒 2. 按机型矩阵查部件 3. 先测最近维修部位 4. 良品件验证 5. 回填维修结果",
+    "user_advice": "TG0V 是传感器缺失线索，需结合机型和维修史判断",
+    "technician_advice": "按机型矩阵缩小范围；不要跨机型照搬旧规则",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中高",
+    "base_confidence": 0.63,
+    "base_score": 66,
+    "penalty": -15,
+    "conflict_handling": "机型化规则低于明确部件规则",
+    "auto_questions": [
+      "是否固定三分钟？是否维修过 尾插/电池/前感？"
+    ],
+    "source_note": "规则化样本",
+    "source_url": "前序案例库：iPhone16+、iPhone11-15、XS/XR/SE、iPhone8/X、iPhone7及以下案例表",
+    "verified_by_repair": false,
+    "notes": "用于提升各系列规则覆盖。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0113",
+    "status": "Active",
+    "priority": "P2",
+    "evidence_level": "C",
+    "device_scope": "XS/XR/SE2/SE3",
+    "category": "XS/XR/SE",
+    "log_type": "panic-full",
+    "trigger_scene": "传感器/三分钟重启",
+    "rule_name": "机型化 Missing sensor",
+    "keywords_all": [
+      "thermalmonitord",
+      "Missing sensor(s): TG1B"
+    ],
+    "keywords_any": [
+      "TG1B",
+      "userspace watchdog",
+      "180 seconds"
+    ],
+    "keywords_optional": [
+      "尾插/电池/前感"
+    ],
+    "keywords_exclude": [
+      "DCP PANIC",
+      "ANS2",
+      "panic-base"
+    ],
+    "user_impression": "XS/XR/SE2/SE3 固定约180秒重启，Missing sensor TG1B",
+    "primary_suspect": "TG1B对应外设/传感链路",
+    "secondary_suspect": "维修史相关部件",
+    "third_suspect": "主板传感器线路",
+    "exclusion_reason": "1. 确认固定180秒 2. 按机型矩阵查部件 3. 先测最近维修部位 4. 良品件验证 5. 回填维修结果",
+    "user_advice": "TG1B 是传感器缺失线索，需结合机型和维修史判断",
+    "technician_advice": "按机型矩阵缩小范围；不要跨机型照搬旧规则",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中高",
+    "base_confidence": 0.63,
+    "base_score": 66,
+    "penalty": -15,
+    "conflict_handling": "机型化规则低于明确部件规则",
+    "auto_questions": [
+      "是否固定三分钟？是否维修过 尾插/电池/前感？"
+    ],
+    "source_note": "规则化样本",
+    "source_url": "前序案例库：iPhone16+、iPhone11-15、XS/XR/SE、iPhone8/X、iPhone7及以下案例表",
+    "verified_by_repair": false,
+    "notes": "用于提升各系列规则覆盖。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0114",
+    "status": "Active",
+    "priority": "P2",
+    "evidence_level": "C",
+    "device_scope": "iPhone X/8 系列",
+    "category": "iPhone8/X",
+    "log_type": "panic-full",
+    "trigger_scene": "传感器/三分钟重启",
+    "rule_name": "机型化 Missing sensor",
+    "keywords_all": [
+      "thermalmonitord",
+      "Missing sensor(s): PRS0"
+    ],
+    "keywords_any": [
+      "PRS0",
+      "userspace watchdog",
+      "180 seconds"
+    ],
+    "keywords_optional": [
+      "尾插/麦克风/电池"
+    ],
+    "keywords_exclude": [
+      "DCP PANIC",
+      "ANS2",
+      "panic-base"
+    ],
+    "user_impression": "iPhone X/8 系列 固定约180秒重启，Missing sensor PRS0",
+    "primary_suspect": "PRS0对应外设/传感链路",
+    "secondary_suspect": "维修史相关部件",
+    "third_suspect": "主板传感器线路",
+    "exclusion_reason": "1. 确认固定180秒 2. 按机型矩阵查部件 3. 先测最近维修部位 4. 良品件验证 5. 回填维修结果",
+    "user_advice": "PRS0 是传感器缺失线索，需结合机型和维修史判断",
+    "technician_advice": "按机型矩阵缩小范围；不要跨机型照搬旧规则",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中高",
+    "base_confidence": 0.63,
+    "base_score": 66,
+    "penalty": -15,
+    "conflict_handling": "机型化规则低于明确部件规则",
+    "auto_questions": [
+      "是否固定三分钟？是否维修过 尾插/麦克风/电池？"
+    ],
+    "source_note": "规则化样本",
+    "source_url": "前序案例库：iPhone16+、iPhone11-15、XS/XR/SE、iPhone8/X、iPhone7及以下案例表",
+    "verified_by_repair": false,
+    "notes": "用于提升各系列规则覆盖。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0115",
+    "status": "Active",
+    "priority": "P2",
+    "evidence_level": "C",
+    "device_scope": "iPhone X/8 系列",
+    "category": "iPhone8/X",
+    "log_type": "panic-full",
+    "trigger_scene": "传感器/三分钟重启",
+    "rule_name": "机型化 Missing sensor",
+    "keywords_all": [
+      "thermalmonitord",
+      "Missing sensor(s): mic1"
+    ],
+    "keywords_any": [
+      "mic1",
+      "userspace watchdog",
+      "180 seconds"
+    ],
+    "keywords_optional": [
+      "尾插/麦克风/电池"
+    ],
+    "keywords_exclude": [
+      "DCP PANIC",
+      "ANS2",
+      "panic-base"
+    ],
+    "user_impression": "iPhone X/8 系列 固定约180秒重启，Missing sensor mic1",
+    "primary_suspect": "mic1对应外设/传感链路",
+    "secondary_suspect": "维修史相关部件",
+    "third_suspect": "主板传感器线路",
+    "exclusion_reason": "1. 确认固定180秒 2. 按机型矩阵查部件 3. 先测最近维修部位 4. 良品件验证 5. 回填维修结果",
+    "user_advice": "mic1 是传感器缺失线索，需结合机型和维修史判断",
+    "technician_advice": "按机型矩阵缩小范围；不要跨机型照搬旧规则",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中高",
+    "base_confidence": 0.63,
+    "base_score": 66,
+    "penalty": -15,
+    "conflict_handling": "机型化规则低于明确部件规则",
+    "auto_questions": [
+      "是否固定三分钟？是否维修过 尾插/麦克风/电池？"
+    ],
+    "source_note": "规则化样本",
+    "source_url": "前序案例库：iPhone16+、iPhone11-15、XS/XR/SE、iPhone8/X、iPhone7及以下案例表",
+    "verified_by_repair": false,
+    "notes": "用于提升各系列规则覆盖。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0116",
+    "status": "Active",
+    "priority": "P2",
+    "evidence_level": "C",
+    "device_scope": "iPhone X/8 系列",
+    "category": "iPhone8/X",
+    "log_type": "panic-full",
+    "trigger_scene": "传感器/三分钟重启",
+    "rule_name": "机型化 Missing sensor",
+    "keywords_all": [
+      "thermalmonitord",
+      "Missing sensor(s): mic2"
+    ],
+    "keywords_any": [
+      "mic2",
+      "userspace watchdog",
+      "180 seconds"
+    ],
+    "keywords_optional": [
+      "尾插/麦克风/电池"
+    ],
+    "keywords_exclude": [
+      "DCP PANIC",
+      "ANS2",
+      "panic-base"
+    ],
+    "user_impression": "iPhone X/8 系列 固定约180秒重启，Missing sensor mic2",
+    "primary_suspect": "mic2对应外设/传感链路",
+    "secondary_suspect": "维修史相关部件",
+    "third_suspect": "主板传感器线路",
+    "exclusion_reason": "1. 确认固定180秒 2. 按机型矩阵查部件 3. 先测最近维修部位 4. 良品件验证 5. 回填维修结果",
+    "user_advice": "mic2 是传感器缺失线索，需结合机型和维修史判断",
+    "technician_advice": "按机型矩阵缩小范围；不要跨机型照搬旧规则",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中高",
+    "base_confidence": 0.63,
+    "base_score": 66,
+    "penalty": -15,
+    "conflict_handling": "机型化规则低于明确部件规则",
+    "auto_questions": [
+      "是否固定三分钟？是否维修过 尾插/麦克风/电池？"
+    ],
+    "source_note": "规则化样本",
+    "source_url": "前序案例库：iPhone16+、iPhone11-15、XS/XR/SE、iPhone8/X、iPhone7及以下案例表",
+    "verified_by_repair": false,
+    "notes": "用于提升各系列规则覆盖。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0117",
+    "status": "Active",
+    "priority": "P2",
+    "evidence_level": "C",
+    "device_scope": "iPhone X/8 系列",
+    "category": "iPhone8/X",
+    "log_type": "panic-full",
+    "trigger_scene": "传感器/三分钟重启",
+    "rule_name": "机型化 Missing sensor",
+    "keywords_all": [
+      "thermalmonitord",
+      "Missing sensor(s): TG0B"
+    ],
+    "keywords_any": [
+      "TG0B",
+      "userspace watchdog",
+      "180 seconds"
+    ],
+    "keywords_optional": [
+      "尾插/麦克风/电池"
+    ],
+    "keywords_exclude": [
+      "DCP PANIC",
+      "ANS2",
+      "panic-base"
+    ],
+    "user_impression": "iPhone X/8 系列 固定约180秒重启，Missing sensor TG0B",
+    "primary_suspect": "TG0B对应外设/传感链路",
+    "secondary_suspect": "维修史相关部件",
+    "third_suspect": "主板传感器线路",
+    "exclusion_reason": "1. 确认固定180秒 2. 按机型矩阵查部件 3. 先测最近维修部位 4. 良品件验证 5. 回填维修结果",
+    "user_advice": "TG0B 是传感器缺失线索，需结合机型和维修史判断",
+    "technician_advice": "按机型矩阵缩小范围；不要跨机型照搬旧规则",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中高",
+    "base_confidence": 0.63,
+    "base_score": 66,
+    "penalty": -15,
+    "conflict_handling": "机型化规则低于明确部件规则",
+    "auto_questions": [
+      "是否固定三分钟？是否维修过 尾插/麦克风/电池？"
+    ],
+    "source_note": "规则化样本",
+    "source_url": "前序案例库：iPhone16+、iPhone11-15、XS/XR/SE、iPhone8/X、iPhone7及以下案例表",
+    "verified_by_repair": false,
+    "notes": "用于提升各系列规则覆盖。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0118",
+    "status": "Active",
+    "priority": "P2",
+    "evidence_level": "C",
+    "device_scope": "iPhone X/8 系列",
+    "category": "iPhone8/X",
+    "log_type": "panic-full",
+    "trigger_scene": "传感器/三分钟重启",
+    "rule_name": "机型化 Missing sensor",
+    "keywords_all": [
+      "thermalmonitord",
+      "Missing sensor(s): TG0V"
+    ],
+    "keywords_any": [
+      "TG0V",
+      "userspace watchdog",
+      "180 seconds"
+    ],
+    "keywords_optional": [
+      "尾插/麦克风/电池"
+    ],
+    "keywords_exclude": [
+      "DCP PANIC",
+      "ANS2",
+      "panic-base"
+    ],
+    "user_impression": "iPhone X/8 系列 固定约180秒重启，Missing sensor TG0V",
+    "primary_suspect": "TG0V对应外设/传感链路",
+    "secondary_suspect": "维修史相关部件",
+    "third_suspect": "主板传感器线路",
+    "exclusion_reason": "1. 确认固定180秒 2. 按机型矩阵查部件 3. 先测最近维修部位 4. 良品件验证 5. 回填维修结果",
+    "user_advice": "TG0V 是传感器缺失线索，需结合机型和维修史判断",
+    "technician_advice": "按机型矩阵缩小范围；不要跨机型照搬旧规则",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中高",
+    "base_confidence": 0.63,
+    "base_score": 66,
+    "penalty": -15,
+    "conflict_handling": "机型化规则低于明确部件规则",
+    "auto_questions": [
+      "是否固定三分钟？是否维修过 尾插/麦克风/电池？"
+    ],
+    "source_note": "规则化样本",
+    "source_url": "前序案例库：iPhone16+、iPhone11-15、XS/XR/SE、iPhone8/X、iPhone7及以下案例表",
+    "verified_by_repair": false,
+    "notes": "用于提升各系列规则覆盖。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  },
+  {
+    "rule_id": "V2-R0119",
+    "status": "Active",
+    "priority": "P2",
+    "evidence_level": "C",
+    "device_scope": "iPhone X/8 系列",
+    "category": "iPhone8/X",
+    "log_type": "panic-full",
+    "trigger_scene": "传感器/三分钟重启",
+    "rule_name": "机型化 Missing sensor",
+    "keywords_all": [
+      "thermalmonitord",
+      "Missing sensor(s): TG1B"
+    ],
+    "keywords_any": [
+      "TG1B",
+      "userspace watchdog",
+      "180 seconds"
+    ],
+    "keywords_optional": [
+      "尾插/麦克风/电池"
+    ],
+    "keywords_exclude": [
+      "DCP PANIC",
+      "ANS2",
+      "panic-base"
+    ],
+    "user_impression": "iPhone X/8 系列 固定约180秒重启，Missing sensor TG1B",
+    "primary_suspect": "TG1B对应外设/传感链路",
+    "secondary_suspect": "维修史相关部件",
+    "third_suspect": "主板传感器线路",
+    "exclusion_reason": "1. 确认固定180秒 2. 按机型矩阵查部件 3. 先测最近维修部位 4. 良品件验证 5. 回填维修结果",
+    "user_advice": "TG1B 是传感器缺失线索，需结合机型和维修史判断",
+    "technician_advice": "按机型矩阵缩小范围；不要跨机型照搬旧规则",
+    "need_backup": true,
+    "can_flash": false,
+    "risk_level": "中高",
+    "base_confidence": 0.63,
+    "base_score": 66,
+    "penalty": -15,
+    "conflict_handling": "机型化规则低于明确部件规则",
+    "auto_questions": [
+      "是否固定三分钟？是否维修过 尾插/麦克风/电池？"
+    ],
+    "source_note": "规则化样本",
+    "source_url": "前序案例库：iPhone16+、iPhone11-15、XS/XR/SE、iPhone8/X、iPhone7及以下案例表",
+    "verified_by_repair": false,
+    "notes": "用于提升各系列规则覆盖。",
+    "version": "v2.0",
+    "date": "2026-05-08"
+  }
+]

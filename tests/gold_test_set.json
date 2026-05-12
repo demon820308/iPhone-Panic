@@ -1,0 +1,1537 @@
+[
+  {
+    "test_id": "GT-001",
+    "source_case_id": "CASE-0020",
+    "source_file": "iphone11_15.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"thermalmonitord\" - Loss of or failure to reach service: com.apple.iokit.IOHIDEvent.service (Missing sensor(s): TG0B)\nProduct: iPhone16,1\nModel: iPhone 15 Pro\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "传感器/热管理",
+    "expected_primary_suspect": "电池/热传感通讯/尾插链路需结合机型",
+    "expected_rule_id_pattern": "V2-R0001~R0010",
+    "expected_confidence_min": 70,
+    "expected_confidence_max": 95,
+    "expected_evidence_level": "A",
+    "expected_keywords": [
+      "thermalmonitord",
+      "Missing sensor(s)",
+      "TG0B",
+      "TG0V"
+    ],
+    "notes": "iPhone 15 Pro - 传感器/三分钟重启"
+  },
+  {
+    "test_id": "GT-002",
+    "source_case_id": "14",
+    "source_file": "iphone_xs_xr_se.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"thermalmonitord\" - Loss of or failure to reach service: com.apple.iokit.IOHIDEvent.service (Missing sensor(s): Prs0)\nProduct: iPhone11,2\nModel: iPhone XS\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "传感器/热管理",
+    "expected_primary_suspect": "1. 充电口总成/尾插排线 PRS0 缺失或损坏；2. 尾插座子接触不良；3. ",
+    "expected_rule_id_pattern": "V2-R0001~R0010",
+    "expected_confidence_min": 55,
+    "expected_confidence_max": 80,
+    "expected_evidence_level": "A",
+    "expected_keywords": [
+      "thermalmonitord",
+      "Missing sensor(s)",
+      "PRS0",
+      "Prs0"
+    ],
+    "notes": "iPhone XS - 传感器/尾插压力传感器"
+  },
+  {
+    "test_id": "GT-003",
+    "source_case_id": "CASE-0256",
+    "source_file": "iphone11_15.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"thermalmonitord\" - Loss of or failure to reach service: com.apple.iokit.IOHIDEvent.service (Missing sensor(s): TG0P)\nProduct: iPhone14,5\nModel: iPhone 13\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "传感器/热管理",
+    "expected_primary_suspect": "温度传感器链路，需结合排线",
+    "expected_rule_id_pattern": "V2-R0001~R0010",
+    "expected_confidence_min": 55,
+    "expected_confidence_max": 80,
+    "expected_evidence_level": "A",
+    "expected_keywords": [
+      "thermalmonitord",
+      "Missing sensor(s)",
+      "TG0P"
+    ],
+    "notes": "iPhone 13 - 传感器/三分钟重启"
+  },
+  {
+    "test_id": "GT-004",
+    "source_case_id": "CASE-0218",
+    "source_file": "iphone11_15.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"thermalmonitord\" - Loss of or failure to reach service: com.apple.iokit.IOHIDEvent.service (Missing sensor(s): mic2)\nProduct: iPhone14,5\nModel: iPhone 13\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "传感器/热管理",
+    "expected_primary_suspect": "麦克风/电源键或侧键相关排线",
+    "expected_rule_id_pattern": "V2-R0001~R0010",
+    "expected_confidence_min": 70,
+    "expected_confidence_max": 95,
+    "expected_evidence_level": "A",
+    "expected_keywords": [
+      "thermalmonitord",
+      "Missing sensor(s)",
+      "mic2"
+    ],
+    "notes": "iPhone 13 - 传感器/三分钟重启"
+  },
+  {
+    "test_id": "GT-005",
+    "source_case_id": "CASE-0184",
+    "source_file": "iphone11_15.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"thermalmonitord\" - Loss of or failure to reach service: com.apple.iokit.IOHIDEvent.service (Missing sensor(s): TG0V)\nProduct: iPhone14,8\nModel: iPhone 14 Plus\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "传感器/热管理",
+    "expected_primary_suspect": "电池/热传感通讯",
+    "expected_rule_id_pattern": "V2-R0001~R0010",
+    "expected_confidence_min": 55,
+    "expected_confidence_max": 80,
+    "expected_evidence_level": "A",
+    "expected_keywords": [
+      "thermalmonitord",
+      "Missing sensor(s)",
+      "TG0V"
+    ],
+    "notes": "iPhone 14 Plus - 传感器/三分钟重启"
+  },
+  {
+    "test_id": "GT-006",
+    "source_case_id": "CASE-0060",
+    "source_file": "iphone11_15.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"thermalmonitord\" - Loss of or failure to reach service: com.apple.iokit.IOHIDEvent.service (Missing sensor(s): mic2)\nProduct: iPhone16,2\nModel: iPhone 15 Pro Max\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "传感器/热管理",
+    "expected_primary_suspect": "麦克风/电源键或侧键相关排线",
+    "expected_rule_id_pattern": "V2-R0001~R0010",
+    "expected_confidence_min": 70,
+    "expected_confidence_max": 95,
+    "expected_evidence_level": "A",
+    "expected_keywords": [
+      "thermalmonitord",
+      "Missing sensor(s)",
+      "mic2"
+    ],
+    "notes": "iPhone 15 Pro Max - 传感器/三分钟重启"
+  },
+  {
+    "test_id": "GT-007",
+    "source_case_id": "CASE-0011",
+    "source_file": "iphone11_15.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"thermalmonitord\" - Loss of or failure to reach service: com.apple.iokit.IOHIDEvent.service (Missing sensor(s): mic2)\nProduct: iPhone12,1\nModel: iPhone 11\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "传感器/热管理",
+    "expected_primary_suspect": "mic2相关排线/侧键/板端",
+    "expected_rule_id_pattern": "V2-R0001~R0010",
+    "expected_confidence_min": 60,
+    "expected_confidence_max": 85,
+    "expected_evidence_level": "A",
+    "expected_keywords": [
+      "thermalmonitord",
+      "Missing sensor(s)",
+      "mic2"
+    ],
+    "notes": "iPhone 11 - 传感器/三分钟重启"
+  },
+  {
+    "test_id": "GT-008",
+    "source_case_id": "8X-100",
+    "source_file": "iphone8_x.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"thermalmonitord\" - Loss of or failure to reach service: com.apple.iokit.IOHIDEvent.service (Missing sensor(s): mic1)\nProduct: iPhone10,1 / iPhone10,4\nModel: iPhone 8\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "传感器/热管理",
+    "expected_primary_suspect": "底部麦克风/尾插排线上的传感器数据缺失；排线损伤、尾插副厂件缺少传感器、座子虚接",
+    "expected_rule_id_pattern": "V2-R0001~R0010",
+    "expected_confidence_min": 63,
+    "expected_confidence_max": 88,
+    "expected_evidence_level": "A",
+    "expected_keywords": [
+      "thermalmonitord",
+      "Missing sensor(s)",
+      "mic1"
+    ],
+    "notes": "iPhone 8 - 3分钟重启 / 底部麦克风温度传感器"
+  },
+  {
+    "test_id": "GT-009",
+    "source_case_id": "86",
+    "source_file": "iphone_xs_xr_se.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"thermalmonitord\" - Loss of or failure to reach service: com.apple.iokit.IOHIDEvent.service (Missing sensor(s): TG0V)\nProduct: iPhone12,8\nModel: iPhone SE 2020\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "传感器/热管理",
+    "expected_primary_suspect": "1. 电池包/BMS；2. 电池座子；3. 充电/电源管理线路",
+    "expected_rule_id_pattern": "V2-R0001~R0010",
+    "expected_confidence_min": 55,
+    "expected_confidence_max": 80,
+    "expected_evidence_level": "A",
+    "expected_keywords": [
+      "thermalmonitord",
+      "Missing sensor(s)",
+      "TG0V"
+    ],
+    "notes": "iPhone SE 2020 - 电池/电压温度检测"
+  },
+  {
+    "test_id": "GT-010",
+    "source_case_id": "CASE-0419",
+    "source_file": "iphone11_15.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"thermalmonitord\" - Loss of or failure to reach service: com.apple.iokit.IOHIDEvent.service (Missing sensor(s): TG0V)\nProduct: iPhone12,5\nModel: iPhone 11 Pro Max\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "传感器/热管理",
+    "expected_primary_suspect": "电池/热传感通讯",
+    "expected_rule_id_pattern": "V2-R0001~R0010",
+    "expected_confidence_min": 55,
+    "expected_confidence_max": 80,
+    "expected_evidence_level": "A",
+    "expected_keywords": [
+      "thermalmonitord",
+      "Missing sensor(s)",
+      "TG0V"
+    ],
+    "notes": "iPhone 11 Pro Max - 传感器/三分钟重启"
+  },
+  {
+    "test_id": "GT-011",
+    "source_case_id": "CASE-0024",
+    "source_file": "iphone11_15.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"SMC PANIC\" - ASSERT ... SMC BSC failure (0xa1)\nProduct: iPhone16,2\nModel: iPhone 15 Pro Max\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "SMC PANIC / sensor array",
+    "expected_primary_suspect": "电池/电池传感通讯（15 Pro/Max）",
+    "expected_rule_id_pattern": "V2-R0011~R0020",
+    "expected_confidence_min": 70,
+    "expected_confidence_max": 95,
+    "expected_evidence_level": "A",
+    "expected_keywords": [
+      "SMC PANIC",
+      "SMC BSC failure",
+      "sensor array",
+      "0xa1"
+    ],
+    "notes": "iPhone 15 Pro Max - SMC传感器"
+  },
+  {
+    "test_id": "GT-012",
+    "source_case_id": "CASE-0019",
+    "source_file": "iphone11_15.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"SMC PANIC\" - ASSERT ... SMC BSC failure (0xa1)\nProduct: iPhone16,2\nModel: iPhone 15 Pro Max\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "SMC PANIC / sensor array",
+    "expected_primary_suspect": "十进制代码，需换算；常对应0x100000",
+    "expected_rule_id_pattern": "V2-R0011~R0020",
+    "expected_confidence_min": 70,
+    "expected_confidence_max": 95,
+    "expected_evidence_level": "A",
+    "expected_keywords": [
+      "SMC PANIC",
+      "SMC BSC failure",
+      "sensor array"
+    ],
+    "notes": "iPhone 15 Pro Max - SMC传感器"
+  },
+  {
+    "test_id": "GT-013",
+    "source_case_id": "CASE-0075",
+    "source_file": "iphone11_15.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"SMC PANIC\" - ASSERT ... SMC BSC failure (0x80000)\nProduct: iPhone15,5\nModel: iPhone 15 Plus\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "SMC PANIC / sensor array",
+    "expected_primary_suspect": "电池/电池座排线",
+    "expected_rule_id_pattern": "V2-R0011~R0020",
+    "expected_confidence_min": 70,
+    "expected_confidence_max": 95,
+    "expected_evidence_level": "A",
+    "expected_keywords": [
+      "SMC PANIC",
+      "SMC BSC failure",
+      "sensor array",
+      "0x80000"
+    ],
+    "notes": "iPhone 15 Plus - SMC传感器"
+  },
+  {
+    "test_id": "GT-014",
+    "source_case_id": "CASE-0175",
+    "source_file": "iphone11_15.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"SMC PANIC\" - ASSERT ... SMC BSC failure (0x200000)\nProduct: iPhone14,8\nModel: iPhone 14 Plus\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "SMC PANIC / sensor array",
+    "expected_primary_suspect": "前传感器组件（14/Plus）",
+    "expected_rule_id_pattern": "V2-R0011~R0020",
+    "expected_confidence_min": 70,
+    "expected_confidence_max": 95,
+    "expected_evidence_level": "A",
+    "expected_keywords": [
+      "SMC PANIC",
+      "SMC BSC failure",
+      "sensor array"
+    ],
+    "notes": "iPhone 14 Plus - SMC传感器"
+  },
+  {
+    "test_id": "GT-015",
+    "source_case_id": "CASE-0187",
+    "source_file": "iphone11_15.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"SMC PANIC\" - ASSERT ... SMC BSC failure (0x200000)\nProduct: iPhone15,2\nModel: iPhone 14 Pro\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "SMC PANIC / sensor array",
+    "expected_primary_suspect": "前传感器组件（14/Plus）",
+    "expected_rule_id_pattern": "V2-R0011~R0020",
+    "expected_confidence_min": 70,
+    "expected_confidence_max": 95,
+    "expected_evidence_level": "A",
+    "expected_keywords": [
+      "SMC PANIC",
+      "SMC BSC failure",
+      "sensor array"
+    ],
+    "notes": "iPhone 14 Pro - SMC传感器"
+  },
+  {
+    "test_id": "GT-016",
+    "source_case_id": "IP16-051",
+    "source_file": "iphone16_plus.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"SMC PANIC\" - ASSERT ... SMC BSC failure (0xa1)\nProduct: iPhone17,5\nModel: iPhone 16e/SE 平台参考\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "SMC PANIC / sensor array",
+    "expected_primary_suspect": "电池/电池座排线",
+    "expected_rule_id_pattern": "V2-R0011~R0020",
+    "expected_confidence_min": 55,
+    "expected_confidence_max": 80,
+    "expected_evidence_level": "A",
+    "expected_keywords": [
+      "SMC PANIC",
+      "SMC BSC failure",
+      "sensor array"
+    ],
+    "notes": "iPhone 16e/SE 平台参考 - 组合传感器缺失。公众号规则建议：标记为“硬件优先排查”，但 "
+  },
+  {
+    "test_id": "GT-017",
+    "source_case_id": "CASE-0018",
+    "source_file": "iphone11_15.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"SMC PANIC\" - ASSERT ... SMC BSC failure (0x200000)\nProduct: iPhone16,2\nModel: iPhone 15 Pro Max\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "SMC PANIC / sensor array",
+    "expected_primary_suspect": "无线充电线圈/背玻璃组件",
+    "expected_rule_id_pattern": "V2-R0011~R0020",
+    "expected_confidence_min": 70,
+    "expected_confidence_max": 95,
+    "expected_evidence_level": "A",
+    "expected_keywords": [
+      "SMC PANIC",
+      "SMC BSC failure",
+      "sensor array"
+    ],
+    "notes": "iPhone 15 Pro Max - SMC传感器"
+  },
+  {
+    "test_id": "GT-018",
+    "source_case_id": "CASE-0158",
+    "source_file": "iphone11_15.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"SMC PANIC\" - ASSERT ... SMC BSC failure (0x20000)\nProduct: iPhone14,8\nModel: iPhone 14 Plus\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "SMC PANIC / sensor array",
+    "expected_primary_suspect": "陀螺仪/底板（14 Pro/Max）",
+    "expected_rule_id_pattern": "V2-R0011~R0020",
+    "expected_confidence_min": 70,
+    "expected_confidence_max": 95,
+    "expected_evidence_level": "A",
+    "expected_keywords": [
+      "SMC PANIC",
+      "SMC BSC failure",
+      "sensor array"
+    ],
+    "notes": "iPhone 14 Plus - SMC传感器"
+  },
+  {
+    "test_id": "GT-019",
+    "source_case_id": "8X-061",
+    "source_file": "iphone8_x.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"DCP PANIC\" - AppleDCPSynopsysMIPIDSIController::timeout iomfb_mailbox\nProduct: iPhone10,1 / iPhone10,4\nModel: iPhone 8\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "DCP/显示链路",
+    "expected_primary_suspect": "屏幕总成、屏幕排线、显示座子、背光/显示供电、板端显示通道异常",
+    "expected_rule_id_pattern": "V2-R0021~R0030",
+    "expected_confidence_min": 50,
+    "expected_confidence_max": 64,
+    "expected_evidence_level": "A",
+    "expected_keywords": [
+      "DCP PANIC",
+      "iomfb",
+      "backlight"
+    ],
+    "notes": "iPhone 8 - 显示链路 / 屏幕 / 背光"
+  },
+  {
+    "test_id": "GT-020",
+    "source_case_id": "8X-024",
+    "source_file": "iphone8_x.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"DCP PANIC\" - AppleDCPSynopsysMIPIDSIController::timeout iomfb_mailbox\nProduct: iPhone10,1 / iPhone10,4\nModel: iPhone 8\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "DCP/显示链路",
+    "expected_primary_suspect": "屏幕总成、屏幕排线、显示座子、背光/显示供电、板端显示通道异常",
+    "expected_rule_id_pattern": "V2-R0021~R0030",
+    "expected_confidence_min": 50,
+    "expected_confidence_max": 64,
+    "expected_evidence_level": "A",
+    "expected_keywords": [
+      "DCP PANIC",
+      "iomfb",
+      "backlight"
+    ],
+    "notes": "iPhone 8 - 显示链路 / 屏幕 / 背光"
+  },
+  {
+    "test_id": "GT-021",
+    "source_case_id": "8X-099",
+    "source_file": "iphone8_x.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"DCP PANIC\" - AppleDCPSynopsysMIPIDSIController::timeout iomfb_mailbox\nProduct: iPhone10,3 / iPhone10,6\nModel: iPhone X\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "DCP/显示链路",
+    "expected_primary_suspect": "屏幕总成、屏幕排线、显示座子、背光/显示供电、板端显示通道异常",
+    "expected_rule_id_pattern": "V2-R0021~R0030",
+    "expected_confidence_min": 50,
+    "expected_confidence_max": 64,
+    "expected_evidence_level": "A",
+    "expected_keywords": [
+      "DCP PANIC",
+      "iomfb",
+      "backlight"
+    ],
+    "notes": "iPhone X - 显示链路 / 屏幕 / 背光"
+  },
+  {
+    "test_id": "GT-022",
+    "source_case_id": "IP16-094",
+    "source_file": "iphone16_plus.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"DCP PANIC\" - AppleM2ScalerCSCDriver::setPowerState(...) timed out after 10210 ms @IOServicePM.cpp\nProduct: iPhone17,1\nModel: iPhone 16 Pro\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "DCP/显示链路",
+    "expected_primary_suspect": "屏幕排线/显示模组",
+    "expected_rule_id_pattern": "V2-R0021~R0030",
+    "expected_confidence_min": 55,
+    "expected_confidence_max": 80,
+    "expected_evidence_level": "A",
+    "expected_keywords": [
+      "AppleM2ScalerCSCDriver",
+      "setPowerState",
+      "IOServicePM"
+    ],
+    "notes": "iPhone 16 Pro - 显示/图像管线电源状态超时；复发时结合是否换屏、亮灭屏触发、"
+  },
+  {
+    "test_id": "GT-023",
+    "source_case_id": "IP16-074",
+    "source_file": "iphone16_plus.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"DCP PANIC\" - AppleM2ScalerCSCDriver::setPowerState(...) timed out after 10210 ms @IOServicePM.cpp\nProduct: iPhone17,2\nModel: iPhone 16 Pro Max\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "DCP/显示链路",
+    "expected_primary_suspect": "屏幕排线/显示模组",
+    "expected_rule_id_pattern": "V2-R0021~R0030",
+    "expected_confidence_min": 55,
+    "expected_confidence_max": 80,
+    "expected_evidence_level": "A",
+    "expected_keywords": [
+      "AppleM2ScalerCSCDriver",
+      "setPowerState",
+      "IOServicePM"
+    ],
+    "notes": "iPhone 16 Pro Max - 显示/图像管线电源状态超时；复发时结合是否换屏、亮灭屏触发、"
+  },
+  {
+    "test_id": "GT-024",
+    "source_case_id": "CASE-0272",
+    "source_file": "iphone11_15.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"DCP PANIC\" - AppleDCPSynopsysMIPIDSIController::timeout iomfb_mailbox\nProduct: iPhone14,4\nModel: iPhone 13 mini\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "DCP/显示链路",
+    "expected_primary_suspect": "屏幕总成、屏幕排线、显示座子、MIPI/显示供电链路",
+    "expected_rule_id_pattern": "V2-R0021~R0030",
+    "expected_confidence_min": 55,
+    "expected_confidence_max": 80,
+    "expected_evidence_level": "A",
+    "expected_keywords": [
+      "DCP PANIC",
+      "MIPIDSI",
+      "AppleDCPSynopsysMIPIDSIController",
+      "iomfb"
+    ],
+    "notes": "iPhone 13 mini - 显示链路/屏幕"
+  },
+  {
+    "test_id": "GT-025",
+    "source_case_id": "IP16-079",
+    "source_file": "iphone16_plus.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"DCP PANIC\" - AppleM2ScalerCSCDriver::setPowerState(...) timed out after 10210 ms @IOServicePM.cpp\nProduct: iPhone17,5\nModel: iPhone 16e/SE 平台参考\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "DCP/显示链路",
+    "expected_primary_suspect": "屏幕排线/显示模组",
+    "expected_rule_id_pattern": "V2-R0021~R0030",
+    "expected_confidence_min": 55,
+    "expected_confidence_max": 80,
+    "expected_evidence_level": "A",
+    "expected_keywords": [
+      "AppleM2ScalerCSCDriver",
+      "setPowerState",
+      "IOServicePM"
+    ],
+    "notes": "iPhone 16e/SE 平台参考 - 显示/图像管线电源状态超时；复发时结合是否换屏、亮灭屏触发、"
+  },
+  {
+    "test_id": "GT-026",
+    "source_case_id": "IP16-099",
+    "source_file": "iphone16_plus.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"DCP PANIC\" - AppleM2ScalerCSCDriver::setPowerState(...) timed out after 10210 ms @IOServicePM.cpp\nProduct: iPhone17,2\nModel: iPhone 16 Pro Max\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "DCP/显示链路",
+    "expected_primary_suspect": "屏幕排线/显示模组",
+    "expected_rule_id_pattern": "V2-R0021~R0030",
+    "expected_confidence_min": 55,
+    "expected_confidence_max": 80,
+    "expected_evidence_level": "A",
+    "expected_keywords": [
+      "AppleM2ScalerCSCDriver",
+      "setPowerState",
+      "IOServicePM"
+    ],
+    "notes": "iPhone 16 Pro Max - 显示/图像管线电源状态超时；复发时结合是否换屏、亮灭屏触发、"
+  },
+  {
+    "test_id": "GT-027",
+    "source_case_id": "CASE-0420",
+    "source_file": "iphone11_15.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"ANS2 Recoverable Panic\" - PCI link up failed; Unexpected link down\nProduct: iPhone12,5\nModel: iPhone 11 Pro Max\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "NAND/ANS/存储",
+    "expected_primary_suspect": "NAND/存储链路、主板层PCIe、焊点/板层异常",
+    "expected_rule_id_pattern": "V2-R0031~R0040",
+    "expected_confidence_min": 70,
+    "expected_confidence_max": 95,
+    "expected_evidence_level": "A",
+    "expected_keywords": [
+      "ANS2 Recoverable Panic",
+      "PCI link up failed",
+      "Unexpected link down",
+      "iBoot panic"
+    ],
+    "notes": "iPhone 11 Pro Max - 存储/NAND/PCIe"
+  },
+  {
+    "test_id": "GT-028",
+    "source_case_id": "22",
+    "source_file": "iphone_xs_xr_se.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"ANS2 Recoverable Panic\" - PCI link up failed; Unexpected link down\nProduct: iPhone11,4 / iPhone11,6\nModel: iPhone XS Max\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "NAND/ANS/存储",
+    "expected_primary_suspect": "1. NAND/存储链路；2. 主板层间/焊点；3. 系统文件损坏只是次要可能",
+    "expected_rule_id_pattern": "V2-R0031~R0040",
+    "expected_confidence_min": 55,
+    "expected_confidence_max": 80,
+    "expected_evidence_level": "A",
+    "expected_keywords": [
+      "ANS2 Recoverable Panic"
+    ],
+    "notes": "iPhone XS Max - 存储/NAND/板层"
+  },
+  {
+    "test_id": "GT-029",
+    "source_case_id": "CASE-0167",
+    "source_file": "iphone11_15.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"ANS2 Recoverable Panic\" - PCI link up failed; Unexpected link down\nProduct: iPhone15,3\nModel: iPhone 14 Pro Max\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "NAND/ANS/存储",
+    "expected_primary_suspect": "NAND/存储链路、主板层PCIe、焊点/板层异常",
+    "expected_rule_id_pattern": "V2-R0031~R0040",
+    "expected_confidence_min": 70,
+    "expected_confidence_max": 95,
+    "expected_evidence_level": "A",
+    "expected_keywords": [
+      "ANS2 Recoverable Panic",
+      "PCI link up failed",
+      "Unexpected link down",
+      "iBoot panic"
+    ],
+    "notes": "iPhone 14 Pro Max - 存储/NAND/PCIe"
+  },
+  {
+    "test_id": "GT-030",
+    "source_case_id": "CASE-0496",
+    "source_file": "iphone11_15.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"ANS2 Recoverable Panic\" - PCI link up failed; Unexpected link down\nProduct: iPhone12,1\nModel: iPhone 11\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "NAND/ANS/存储",
+    "expected_primary_suspect": "NAND/存储链路、主板层PCIe、焊点/板层异常",
+    "expected_rule_id_pattern": "V2-R0031~R0040",
+    "expected_confidence_min": 70,
+    "expected_confidence_max": 95,
+    "expected_evidence_level": "A",
+    "expected_keywords": [
+      "ANS2 Recoverable Panic",
+      "PCI link up failed",
+      "Unexpected link down",
+      "iBoot panic"
+    ],
+    "notes": "iPhone 11 - 存储/NAND/PCIe"
+  },
+  {
+    "test_id": "GT-031",
+    "source_case_id": "CASE-0173",
+    "source_file": "iphone11_15.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"ANS2 Recoverable Panic\" - PCI link up failed; Unexpected link down\nProduct: iPhone14,7\nModel: iPhone 14\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "NAND/ANS/存储",
+    "expected_primary_suspect": "NAND/存储链路、主板层PCIe、焊点/板层异常",
+    "expected_rule_id_pattern": "V2-R0031~R0040",
+    "expected_confidence_min": 70,
+    "expected_confidence_max": 95,
+    "expected_evidence_level": "A",
+    "expected_keywords": [
+      "ANS2 Recoverable Panic",
+      "PCI link up failed",
+      "Unexpected link down",
+      "iBoot panic"
+    ],
+    "notes": "iPhone 14 - 存储/NAND/PCIe"
+  },
+  {
+    "test_id": "GT-032",
+    "source_case_id": "CASE-0149",
+    "source_file": "iphone11_15.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"ANS2 Recoverable Panic\" - PCI link up failed; Unexpected link down\nProduct: iPhone14,7\nModel: iPhone 14\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "NAND/ANS/存储",
+    "expected_primary_suspect": "NAND/存储链路、主板层PCIe、焊点/板层异常",
+    "expected_rule_id_pattern": "V2-R0031~R0040",
+    "expected_confidence_min": 70,
+    "expected_confidence_max": 95,
+    "expected_evidence_level": "A",
+    "expected_keywords": [
+      "ANS2 Recoverable Panic",
+      "PCI link up failed",
+      "Unexpected link down",
+      "iBoot panic"
+    ],
+    "notes": "iPhone 14 - 存储/NAND/PCIe"
+  },
+  {
+    "test_id": "GT-033",
+    "source_case_id": "CASE-0079",
+    "source_file": "iphone11_15.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"ANS2 Recoverable Panic\" - PCI link up failed; Unexpected link down\nProduct: iPhone16,1\nModel: iPhone 15 Pro\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "NAND/ANS/存储",
+    "expected_primary_suspect": "NAND/存储链路、主板层PCIe、焊点/板层异常",
+    "expected_rule_id_pattern": "V2-R0031~R0040",
+    "expected_confidence_min": 70,
+    "expected_confidence_max": 95,
+    "expected_evidence_level": "A",
+    "expected_keywords": [
+      "ANS2 Recoverable Panic",
+      "PCI link up failed",
+      "Unexpected link down",
+      "iBoot panic"
+    ],
+    "notes": "iPhone 15 Pro - 存储/NAND/PCIe"
+  },
+  {
+    "test_id": "GT-034",
+    "source_case_id": "CASE-0125",
+    "source_file": "iphone11_15.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"ANS2 Recoverable Panic\" - PCI link up failed; Unexpected link down\nProduct: iPhone15,3\nModel: iPhone 14 Pro Max\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "NAND/ANS/存储",
+    "expected_primary_suspect": "NAND/存储链路、主板层PCIe、焊点/板层异常",
+    "expected_rule_id_pattern": "V2-R0031~R0040",
+    "expected_confidence_min": 70,
+    "expected_confidence_max": 95,
+    "expected_evidence_level": "A",
+    "expected_keywords": [
+      "ANS2 Recoverable Panic",
+      "PCI link up failed",
+      "Unexpected link down",
+      "iBoot panic"
+    ],
+    "notes": "iPhone 14 Pro Max - 存储/NAND/PCIe"
+  },
+  {
+    "test_id": "GT-035",
+    "source_case_id": "8X-012",
+    "source_file": "iphone8_x.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"baseband\" - CommCenter: signal drops; no successful checkins\nProduct: iPhone10,1 / iPhone10,4\nModel: iPhone 8\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "基带/无服务",
+    "expected_primary_suspect": "基带电源、基带CPU/射频、板层虚焊、摔修后通信链路异常；也可能是运营商/系统设",
+    "expected_rule_id_pattern": "V2-R0041~R0050",
+    "expected_confidence_min": 50,
+    "expected_confidence_max": 74,
+    "expected_evidence_level": "B",
+    "expected_keywords": [
+      "baseband",
+      "AppleBaseband",
+      "CommCenter",
+      "No Service"
+    ],
+    "notes": "iPhone 8 - 基带 / 通信链路"
+  },
+  {
+    "test_id": "GT-036",
+    "source_case_id": "CASE-0278",
+    "source_file": "iphone11_15.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"baseband\" - CommCenter: signal drops; no successful checkins\nProduct: iPhone14,3\nModel: iPhone 13 Pro Max\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "基带/无服务",
+    "expected_primary_suspect": "基带、射频供电、SIM/天线链路、主板层问题",
+    "expected_rule_id_pattern": "V2-R0041~R0050",
+    "expected_confidence_min": 55,
+    "expected_confidence_max": 80,
+    "expected_evidence_level": "B",
+    "expected_keywords": [
+      "baseband",
+      "AppleBaseband",
+      "CommCenter",
+      "modem",
+      "signal drops"
+    ],
+    "notes": "iPhone 13 Pro Max - 基带/射频"
+  },
+  {
+    "test_id": "GT-037",
+    "source_case_id": "55",
+    "source_file": "iphone_xs_xr_se.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"baseband\" - CommCenter: signal drops; no successful checkins\nProduct: iPhone11,8\nModel: iPhone XR\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "基带/无服务",
+    "expected_primary_suspect": "1. 基带电源/射频；2. SIM 卡座或天线；3. 主板基带相关焊点/进水",
+    "expected_rule_id_pattern": "V2-R0041~R0050",
+    "expected_confidence_min": 55,
+    "expected_confidence_max": 80,
+    "expected_evidence_level": "B",
+    "expected_keywords": [
+      "baseband",
+      "CommCenter"
+    ],
+    "notes": "iPhone XR - 基带/射频通信"
+  },
+  {
+    "test_id": "GT-038",
+    "source_case_id": "50",
+    "source_file": "iphone_xs_xr_se.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"baseband\" - CommCenter: signal drops; no successful checkins\nProduct: iPhone11,8\nModel: iPhone XR\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "基带/无服务",
+    "expected_primary_suspect": "1. 基带电源/射频；2. SIM 卡座或天线；3. 主板基带相关焊点/进水",
+    "expected_rule_id_pattern": "V2-R0041~R0050",
+    "expected_confidence_min": 55,
+    "expected_confidence_max": 80,
+    "expected_evidence_level": "B",
+    "expected_keywords": [
+      "baseband",
+      "CommCenter"
+    ],
+    "notes": "iPhone XR - 基带/射频通信"
+  },
+  {
+    "test_id": "GT-039",
+    "source_case_id": "CASE-0311",
+    "source_file": "iphone11_15.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"baseband\" - CommCenter: signal drops; no successful checkins\nProduct: iPhone13,3\nModel: iPhone 12 Pro\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "基带/无服务",
+    "expected_primary_suspect": "基带、射频供电、SIM/天线链路、主板层问题",
+    "expected_rule_id_pattern": "V2-R0041~R0050",
+    "expected_confidence_min": 55,
+    "expected_confidence_max": 80,
+    "expected_evidence_level": "B",
+    "expected_keywords": [
+      "baseband",
+      "AppleBaseband",
+      "CommCenter",
+      "modem",
+      "signal drops"
+    ],
+    "notes": "iPhone 12 Pro - 基带/射频"
+  },
+  {
+    "test_id": "GT-040",
+    "source_case_id": "8X-040",
+    "source_file": "iphone8_x.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"baseband\" - CommCenter: signal drops; no successful checkins\nProduct: iPhone10,1 / iPhone10,4\nModel: iPhone 8\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "基带/无服务",
+    "expected_primary_suspect": "基带电源、基带CPU/射频、板层虚焊、摔修后通信链路异常；也可能是运营商/系统设",
+    "expected_rule_id_pattern": "V2-R0041~R0050",
+    "expected_confidence_min": 50,
+    "expected_confidence_max": 66,
+    "expected_evidence_level": "B",
+    "expected_keywords": [
+      "baseband",
+      "AppleBaseband",
+      "CommCenter",
+      "No Service"
+    ],
+    "notes": "iPhone 8 - 基带 / 通信链路"
+  },
+  {
+    "test_id": "GT-041",
+    "source_case_id": "CASE-0299",
+    "source_file": "iphone11_15.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"baseband\" - CommCenter: signal drops; no successful checkins\nProduct: iPhone14,2\nModel: iPhone 13 Pro\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "基带/无服务",
+    "expected_primary_suspect": "基带、射频供电、SIM/天线链路、主板层问题",
+    "expected_rule_id_pattern": "V2-R0041~R0050",
+    "expected_confidence_min": 55,
+    "expected_confidence_max": 80,
+    "expected_evidence_level": "B",
+    "expected_keywords": [
+      "baseband",
+      "AppleBaseband",
+      "CommCenter",
+      "modem",
+      "signal drops"
+    ],
+    "notes": "iPhone 13 Pro - 基带/射频"
+  },
+  {
+    "test_id": "GT-042",
+    "source_case_id": "8X-071",
+    "source_file": "iphone8_x.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"baseband\" - CommCenter: signal drops; no successful checkins\nProduct: iPhone10,1 / iPhone10,4\nModel: iPhone 8\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "基带/无服务",
+    "expected_primary_suspect": "基带电源、基带CPU/射频、板层虚焊、摔修后通信链路异常；也可能是运营商/系统设",
+    "expected_rule_id_pattern": "V2-R0041~R0050",
+    "expected_confidence_min": 50,
+    "expected_confidence_max": 66,
+    "expected_evidence_level": "B",
+    "expected_keywords": [
+      "baseband",
+      "AppleBaseband",
+      "CommCenter",
+      "No Service"
+    ],
+    "notes": "iPhone 8 - 基带 / 通信链路"
+  },
+  {
+    "test_id": "GT-043",
+    "source_case_id": "IP16-056",
+    "source_file": "iphone16_plus.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"AppleBCMWLAN\" - PCIePort: port enable failed; completion timeout\nProduct: iPhone17,3\nModel: iPhone 16\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "Wi-Fi/蓝牙/PCIe",
+    "expected_primary_suspect": "Wi-Fi模组/PCIe链路",
+    "expected_rule_id_pattern": "V2-R0051~R0060",
+    "expected_confidence_min": 55,
+    "expected_confidence_max": 80,
+    "expected_evidence_level": "B",
+    "expected_keywords": [
+      "WLAN",
+      "PCIePort",
+      "completion timeout"
+    ],
+    "notes": "iPhone 16 - 无线/PCIe链路 timeout；先升级/恢复系统排除固件"
+  },
+  {
+    "test_id": "GT-044",
+    "source_case_id": "CASE-0039",
+    "source_file": "iphone11_15.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"AppleBCMWLAN\" - PCIePort: port enable failed; completion timeout\nProduct: iPhone16,1\nModel: iPhone 15 Pro\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "Wi-Fi/蓝牙/PCIe",
+    "expected_primary_suspect": "Wi‑Fi/蓝牙模块、无线供电、PCIe通信链路、主板层虚焊",
+    "expected_rule_id_pattern": "V2-R0051~R0060",
+    "expected_confidence_min": 55,
+    "expected_confidence_max": 80,
+    "expected_evidence_level": "B",
+    "expected_keywords": [
+      "AppleBCMWLAN",
+      "WiFi",
+      "WLAN",
+      "Bluetooth",
+      "PCIePort",
+      "port enable failed"
+    ],
+    "notes": "iPhone 15 Pro - 无线/通信"
+  },
+  {
+    "test_id": "GT-045",
+    "source_case_id": "8X-047",
+    "source_file": "iphone8_x.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"AppleBCMWLAN\" - PCIePort: port enable failed; completion timeout\nProduct: iPhone10,3 / iPhone10,6\nModel: iPhone X\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "Wi-Fi/蓝牙/PCIe",
+    "expected_primary_suspect": "Wi‑Fi/BT 模块、射频电源、PCIe链路、摔伤板层或进水腐蚀",
+    "expected_rule_id_pattern": "V2-R0051~R0060",
+    "expected_confidence_min": 50,
+    "expected_confidence_max": 63,
+    "expected_evidence_level": "B",
+    "expected_keywords": [
+      "AppleBCMWLAN",
+      "WiFi",
+      "WLAN",
+      "Bluetooth",
+      "port enable failed"
+    ],
+    "notes": "iPhone X - Wi‑Fi / 蓝牙 / PCIe链路"
+  },
+  {
+    "test_id": "GT-046",
+    "source_case_id": "CASE-0241",
+    "source_file": "iphone11_15.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"AppleBCMWLAN\" - PCIePort: port enable failed; completion timeout\nProduct: iPhone14,4\nModel: iPhone 13 mini\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "Wi-Fi/蓝牙/PCIe",
+    "expected_primary_suspect": "Wi‑Fi/蓝牙模块、无线供电、PCIe通信链路、主板层虚焊",
+    "expected_rule_id_pattern": "V2-R0051~R0060",
+    "expected_confidence_min": 55,
+    "expected_confidence_max": 80,
+    "expected_evidence_level": "B",
+    "expected_keywords": [
+      "AppleBCMWLAN",
+      "WiFi",
+      "WLAN",
+      "Bluetooth",
+      "PCIePort",
+      "port enable failed"
+    ],
+    "notes": "iPhone 13 mini - 无线/通信"
+  },
+  {
+    "test_id": "GT-047",
+    "source_case_id": "IP16-096",
+    "source_file": "iphone16_plus.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"AppleBCMWLAN\" - PCIePort: port enable failed; completion timeout\nProduct: iPhone17,2\nModel: iPhone 16 Pro Max\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "Wi-Fi/蓝牙/PCIe",
+    "expected_primary_suspect": "Wi-Fi模组/PCIe链路",
+    "expected_rule_id_pattern": "V2-R0051~R0060",
+    "expected_confidence_min": 55,
+    "expected_confidence_max": 80,
+    "expected_evidence_level": "B",
+    "expected_keywords": [
+      "WLAN",
+      "PCIePort",
+      "completion timeout"
+    ],
+    "notes": "iPhone 16 Pro Max - 无线/PCIe链路 timeout；先升级/恢复系统排除固件"
+  },
+  {
+    "test_id": "GT-048",
+    "source_case_id": "CASE-0108",
+    "source_file": "iphone11_15.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"AppleBCMWLAN\" - PCIePort: port enable failed; completion timeout\nProduct: iPhone16,1\nModel: iPhone 15 Pro\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "Wi-Fi/蓝牙/PCIe",
+    "expected_primary_suspect": "Wi‑Fi/蓝牙模块、无线供电、PCIe通信链路、主板层虚焊",
+    "expected_rule_id_pattern": "V2-R0051~R0060",
+    "expected_confidence_min": 55,
+    "expected_confidence_max": 80,
+    "expected_evidence_level": "B",
+    "expected_keywords": [
+      "AppleBCMWLAN",
+      "WiFi",
+      "WLAN",
+      "Bluetooth",
+      "PCIePort",
+      "port enable failed"
+    ],
+    "notes": "iPhone 15 Pro - 无线/通信"
+  },
+  {
+    "test_id": "GT-049",
+    "source_case_id": "IP16-061",
+    "source_file": "iphone16_plus.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"AppleBCMWLAN\" - PCIePort: port enable failed; completion timeout\nProduct: iPhone17,4\nModel: iPhone 16 Plus\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "Wi-Fi/蓝牙/PCIe",
+    "expected_primary_suspect": "Wi-Fi模组/PCIe链路",
+    "expected_rule_id_pattern": "V2-R0051~R0060",
+    "expected_confidence_min": 55,
+    "expected_confidence_max": 80,
+    "expected_evidence_level": "B",
+    "expected_keywords": [
+      "WLAN",
+      "PCIePort",
+      "completion timeout"
+    ],
+    "notes": "iPhone 16 Plus - 无线/PCIe链路 timeout；先升级/恢复系统排除固件"
+  },
+  {
+    "test_id": "GT-050",
+    "source_case_id": "CASE-0283",
+    "source_file": "iphone11_15.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"AppleBCMWLAN\" - PCIePort: port enable failed; completion timeout\nProduct: iPhone14,4\nModel: iPhone 13 mini\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "Wi-Fi/蓝牙/PCIe",
+    "expected_primary_suspect": "Wi‑Fi/蓝牙模块、无线供电、PCIe通信链路、主板层虚焊",
+    "expected_rule_id_pattern": "V2-R0051~R0060",
+    "expected_confidence_min": 55,
+    "expected_confidence_max": 80,
+    "expected_evidence_level": "B",
+    "expected_keywords": [
+      "AppleBCMWLAN",
+      "WiFi",
+      "WLAN",
+      "Bluetooth",
+      "PCIePort",
+      "port enable failed"
+    ],
+    "notes": "iPhone 13 mini - 无线/通信"
+  },
+  {
+    "test_id": "GT-051",
+    "source_case_id": "IP16-082",
+    "source_file": "iphone16_plus.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"AOP PANIC\" - AOP NMI; PREFETCH ABORT; i2c error\nProduct: iPhone17,3\nModel: iPhone 16\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "AOP/I2C/外设总线",
+    "expected_primary_suspect": "传感器总线/外设排线",
+    "expected_rule_id_pattern": "V2-R0061~R0070",
+    "expected_confidence_min": 55,
+    "expected_confidence_max": 80,
+    "expected_evidence_level": "B",
+    "expected_keywords": [
+      "RTKit",
+      "PREFETCH ABORT"
+    ],
+    "notes": "iPhone 16 - AOP/RTKit 协处理器异常；早期系统版本需先更新，若更"
+  },
+  {
+    "test_id": "GT-052",
+    "source_case_id": "IP16-077",
+    "source_file": "iphone16_plus.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"AOP PANIC\" - AOP NMI; PREFETCH ABORT; i2c error\nProduct: iPhone17,5\nModel: iPhone 16e/SE 平台参考\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "AOP/I2C/外设总线",
+    "expected_primary_suspect": "传感器总线/外设排线",
+    "expected_rule_id_pattern": "V2-R0061~R0070",
+    "expected_confidence_min": 55,
+    "expected_confidence_max": 80,
+    "expected_evidence_level": "B",
+    "expected_keywords": [
+      "RTKit",
+      "PREFETCH ABORT"
+    ],
+    "notes": "iPhone 16e/SE 平台参考 - AOP/RTKit 协处理器异常；早期系统版本需先更新，若更"
+  },
+  {
+    "test_id": "GT-053",
+    "source_case_id": "CASE-0273",
+    "source_file": "iphone11_15.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"AOP PANIC\" - AOP NMI; PREFETCH ABORT; i2c error\nProduct: iPhone14,4\nModel: iPhone 13 mini\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "AOP/I2C/外设总线",
+    "expected_primary_suspect": "传感器、AOP通信、指南针/陀螺仪/气压等相关链路",
+    "expected_rule_id_pattern": "V2-R0061~R0070",
+    "expected_confidence_min": 55,
+    "expected_confidence_max": 80,
+    "expected_evidence_level": "B",
+    "expected_keywords": [
+      "AOP PANIC",
+      "AOP NMI",
+      "PREFETCH ABORT",
+      "Bosch"
+    ],
+    "notes": "iPhone 13 mini - AOP/传感器总线"
+  },
+  {
+    "test_id": "GT-054",
+    "source_case_id": "IP16-007",
+    "source_file": "iphone16_plus.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"AOP PANIC\" - AOP NMI; PREFETCH ABORT; i2c error\nProduct: iPhone17,2\nModel: iPhone 16 Pro Max\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "AOP/I2C/外设总线",
+    "expected_primary_suspect": "传感器总线/外设排线",
+    "expected_rule_id_pattern": "V2-R0061~R0070",
+    "expected_confidence_min": 55,
+    "expected_confidence_max": 80,
+    "expected_evidence_level": "B",
+    "expected_keywords": [
+      "PREFETCH ABORT"
+    ],
+    "notes": "iPhone 16 Pro Max - 早期 iOS 18 相关讨论较多；建议保留日志、更新系统，复"
+  },
+  {
+    "test_id": "GT-055",
+    "source_case_id": "CASE-0114",
+    "source_file": "iphone11_15.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"AOP PANIC\" - AOP NMI; PREFETCH ABORT; i2c error\nProduct: iPhone15,2\nModel: iPhone 14 Pro\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "AOP/I2C/外设总线",
+    "expected_primary_suspect": "某条I2C总线上外设短路、排线异常、板层漏电",
+    "expected_rule_id_pattern": "V2-R0061~R0070",
+    "expected_confidence_min": 55,
+    "expected_confidence_max": 80,
+    "expected_evidence_level": "B",
+    "expected_keywords": [
+      "i2c",
+      "I2C"
+    ],
+    "notes": "iPhone 14 Pro - I2C总线/外设"
+  },
+  {
+    "test_id": "GT-056",
+    "source_case_id": "66",
+    "source_file": "iphone_xs_xr_se.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"AppleSocHot\" - thermal shutdown; over-temperature protection\nProduct: iPhone11,8\nModel: iPhone XR\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "电源/过温",
+    "expected_primary_suspect": "1. 短路或异常发热器件；2. 电源管理/充电线路；3. 电池或尾插异常；4. ",
+    "expected_rule_id_pattern": "V2-R0071~R0080",
+    "expected_confidence_min": 55,
+    "expected_confidence_max": 80,
+    "expected_evidence_level": "B",
+    "expected_keywords": [
+      "AppleSocHot"
+    ],
+    "notes": "iPhone XR - 过热/电源短路/温度保护"
+  },
+  {
+    "test_id": "GT-057",
+    "source_case_id": "34",
+    "source_file": "iphone_xs_xr_se.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"AppleSocHot\" - thermal shutdown; over-temperature protection\nProduct: iPhone11,2\nModel: iPhone XS\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "电源/过温",
+    "expected_primary_suspect": "1. 短路或异常发热器件；2. 电源管理/充电线路；3. 电池或尾插异常；4. ",
+    "expected_rule_id_pattern": "V2-R0071~R0080",
+    "expected_confidence_min": 55,
+    "expected_confidence_max": 80,
+    "expected_evidence_level": "B",
+    "expected_keywords": [
+      "AppleSocHot"
+    ],
+    "notes": "iPhone XS - 过热/电源短路/温度保护"
+  },
+  {
+    "test_id": "GT-058",
+    "source_case_id": "CASE-0242",
+    "source_file": "iphone11_15.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"AppleSocHot\" - thermal shutdown; over-temperature protection\nProduct: iPhone14,2\nModel: iPhone 13 Pro\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "电源/过温",
+    "expected_primary_suspect": "异常发热、PMIC/供电、短路、散热异常",
+    "expected_rule_id_pattern": "V2-R0071~R0080",
+    "expected_confidence_min": 55,
+    "expected_confidence_max": 80,
+    "expected_evidence_level": "B",
+    "expected_keywords": [
+      "AppleSocHot",
+      "thermal"
+    ],
+    "notes": "iPhone 13 Pro - 温度/电源"
+  },
+  {
+    "test_id": "GT-059",
+    "source_case_id": "8X-015",
+    "source_file": "iphone8_x.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"panic-full\" - battery data missing; 0% battery; gas gauge; AppleSmartBattery\nProduct: iPhone10,2 / iPhone10,5\nModel: iPhone 8 Plus\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "电源/过温",
+    "expected_primary_suspect": "电池数据线未读取、排线压伤、电池座子损坏、第三方电池兼容性或板端检测线异常",
+    "expected_rule_id_pattern": "V2-R0071~R0080",
+    "expected_confidence_min": 57,
+    "expected_confidence_max": 82,
+    "expected_evidence_level": "B",
+    "expected_keywords": [
+      "battery",
+      "AppleSmartBattery",
+      "gas gauge"
+    ],
+    "notes": "iPhone 8 Plus - 电池数据线 / 电池座子"
+  },
+  {
+    "test_id": "GT-060",
+    "source_case_id": "68",
+    "source_file": "iphone_xs_xr_se.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"AppleSocHot\" - thermal shutdown; over-temperature protection\nProduct: iPhone11,8\nModel: iPhone XR\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "电源/过温",
+    "expected_primary_suspect": "1. 短路或异常发热器件；2. 电源管理/充电线路；3. 电池或尾插异常；4. ",
+    "expected_rule_id_pattern": "V2-R0071~R0080",
+    "expected_confidence_min": 55,
+    "expected_confidence_max": 80,
+    "expected_evidence_level": "B",
+    "expected_keywords": [
+      "AppleSocHot"
+    ],
+    "notes": "iPhone XR - 过热/电源短路/温度保护"
+  },
+  {
+    "test_id": "GT-061",
+    "source_case_id": "CASE-0300",
+    "source_file": "iphone11_15.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"userspace watchdog timeout\" - no successful checkins from service: backboardd\nProduct: iPhone14,5\nModel: iPhone 13\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "软件/Jetsam",
+    "expected_primary_suspect": "系统服务卡死、传感器导致thermalmonitord卡死、软件配置或硬件外设异",
+    "expected_rule_id_pattern": "V2-R0081~R0090",
+    "expected_confidence_min": 55,
+    "expected_confidence_max": 80,
+    "expected_evidence_level": "C",
+    "expected_keywords": [
+      "watchdog timeout",
+      "no successful checkins",
+      "SpringBoard",
+      "backboardd"
+    ],
+    "notes": "iPhone 13 - 系统看门狗/软件或硬件混合"
+  },
+  {
+    "test_id": "GT-062",
+    "source_case_id": "CASE-0023",
+    "source_file": "iphone11_15.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"userspace watchdog timeout\" - no successful checkins from service: backboardd\nProduct: iPhone15,5\nModel: iPhone 15 Plus\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "软件/Jetsam",
+    "expected_primary_suspect": "系统服务卡死、传感器导致thermalmonitord卡死、软件配置或硬件外设异",
+    "expected_rule_id_pattern": "V2-R0081~R0090",
+    "expected_confidence_min": 55,
+    "expected_confidence_max": 80,
+    "expected_evidence_level": "C",
+    "expected_keywords": [
+      "watchdog timeout",
+      "no successful checkins",
+      "SpringBoard",
+      "backboardd"
+    ],
+    "notes": "iPhone 15 Plus - 系统看门狗/软件或硬件混合"
+  },
+  {
+    "test_id": "GT-063",
+    "source_case_id": "CASE-0344",
+    "source_file": "iphone11_15.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"userspace watchdog timeout\" - no successful checkins from service: backboardd\nProduct: iPhone13,3\nModel: iPhone 12 Pro\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "软件/Jetsam",
+    "expected_primary_suspect": "系统服务卡死、传感器导致thermalmonitord卡死、软件配置或硬件外设异",
+    "expected_rule_id_pattern": "V2-R0081~R0090",
+    "expected_confidence_min": 55,
+    "expected_confidence_max": 80,
+    "expected_evidence_level": "C",
+    "expected_keywords": [
+      "watchdog timeout",
+      "no successful checkins",
+      "SpringBoard",
+      "backboardd"
+    ],
+    "notes": "iPhone 12 Pro - 系统看门狗/软件或硬件混合"
+  },
+  {
+    "test_id": "GT-064",
+    "source_case_id": "CASE-0316",
+    "source_file": "iphone11_15.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"userspace watchdog timeout\" - no successful checkins from service: backboardd\nProduct: iPhone13,4\nModel: iPhone 12 Pro Max\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "软件/Jetsam",
+    "expected_primary_suspect": "系统服务卡死、传感器导致thermalmonitord卡死、软件配置或硬件外设异",
+    "expected_rule_id_pattern": "V2-R0081~R0090",
+    "expected_confidence_min": 55,
+    "expected_confidence_max": 80,
+    "expected_evidence_level": "C",
+    "expected_keywords": [
+      "watchdog timeout",
+      "no successful checkins",
+      "SpringBoard",
+      "backboardd"
+    ],
+    "notes": "iPhone 12 Pro Max - 系统看门狗/软件或硬件混合"
+  },
+  {
+    "test_id": "GT-065",
+    "source_case_id": "CASE-0364",
+    "source_file": "iphone11_15.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"userspace watchdog timeout\" - no successful checkins from service: backboardd\nProduct: iPhone13,3\nModel: iPhone 12 Pro\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "软件/Jetsam",
+    "expected_primary_suspect": "系统服务卡死、传感器导致thermalmonitord卡死、软件配置或硬件外设异",
+    "expected_rule_id_pattern": "V2-R0081~R0090",
+    "expected_confidence_min": 55,
+    "expected_confidence_max": 80,
+    "expected_evidence_level": "C",
+    "expected_keywords": [
+      "watchdog timeout",
+      "no successful checkins",
+      "SpringBoard",
+      "backboardd"
+    ],
+    "notes": "iPhone 12 Pro - 系统看门狗/软件或硬件混合"
+  },
+  {
+    "test_id": "GT-066",
+    "source_case_id": "IP16-080",
+    "source_file": "iphone16_plus.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"panic-full\" - [insufficient panicString data]\nProduct: iPhone17,5\nModel: iPhone 16e/SE 平台参考\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "信息不足/误识别",
+    "expected_primary_suspect": "无法确定",
+    "expected_rule_id_pattern": "V2-R0091~R0100",
+    "expected_confidence_min": 55,
+    "expected_confidence_max": 80,
+    "expected_evidence_level": "D",
+    "expected_keywords": [
+      "SOCNI1 SOCNI1 0 RXCU_NOACCESS_ERR_NS0 error @AppleH17PPlatformErrorHandler.cpp"
+    ],
+    "notes": "iPhone 16e/SE 平台参考 - 底层平台错误；单次先观察，多次相同则官方诊断或板层检测。"
+  },
+  {
+    "test_id": "GT-067",
+    "source_case_id": "IP16-065",
+    "source_file": "iphone16_plus.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"panic-full\" - [insufficient panicString data]\nProduct: iPhone17,4\nModel: iPhone 16 Plus\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "信息不足/误识别",
+    "expected_primary_suspect": "无法确定",
+    "expected_rule_id_pattern": "V2-R0091~R0100",
+    "expected_confidence_min": 55,
+    "expected_confidence_max": 80,
+    "expected_evidence_level": "D",
+    "expected_keywords": [
+      "SOCNI1 SOCNI1 0 RXCU_NOACCESS_ERR_NS0 error @AppleH17PPlatformErrorHandler.cpp"
+    ],
+    "notes": "iPhone 16 Plus - 底层平台错误；单次先观察，多次相同则官方诊断或板层检测。"
+  },
+  {
+    "test_id": "GT-068",
+    "source_case_id": "IP16-100",
+    "source_file": "iphone16_plus.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"panic-full\" - [insufficient panicString data]\nProduct: iPhone17,2\nModel: iPhone 16 Pro Max\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "信息不足/误识别",
+    "expected_primary_suspect": "无法确定",
+    "expected_rule_id_pattern": "V2-R0091~R0100",
+    "expected_confidence_min": 55,
+    "expected_confidence_max": 80,
+    "expected_evidence_level": "D",
+    "expected_keywords": [
+      "SOCNI1 SOCNI1 0 RXCU_NOACCESS_ERR_NS0 error @AppleH17PPlatformErrorHandler.cpp"
+    ],
+    "notes": "iPhone 16 Pro Max - 底层平台错误；单次先观察，多次相同则官方诊断或板层检测。"
+  },
+  {
+    "test_id": "GT-069",
+    "source_case_id": "IP16-095",
+    "source_file": "iphone16_plus.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"panic-full\" - [insufficient panicString data]\nProduct: iPhone17,1\nModel: iPhone 16 Pro\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "信息不足/误识别",
+    "expected_primary_suspect": "无法确定",
+    "expected_rule_id_pattern": "V2-R0091~R0100",
+    "expected_confidence_min": 55,
+    "expected_confidence_max": 80,
+    "expected_evidence_level": "D",
+    "expected_keywords": [
+      "SOCNI1 SOCNI1 0 RXCU_NOACCESS_ERR_NS0 error @AppleH17PPlatformErrorHandler.cpp"
+    ],
+    "notes": "iPhone 16 Pro - 底层平台错误；单次先观察，多次相同则官方诊断或板层检测。"
+  },
+  {
+    "test_id": "GT-070",
+    "source_case_id": "IP16-060",
+    "source_file": "iphone16_plus.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"panic-full\" - [insufficient panicString data]\nProduct: iPhone17,3\nModel: iPhone 16\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "信息不足/误识别",
+    "expected_primary_suspect": "无法确定",
+    "expected_rule_id_pattern": "V2-R0091~R0100",
+    "expected_confidence_min": 55,
+    "expected_confidence_max": 80,
+    "expected_evidence_level": "D",
+    "expected_keywords": [
+      "SOCNI1 SOCNI1 0 RXCU_NOACCESS_ERR_NS0 error @AppleH17PPlatformErrorHandler.cpp"
+    ],
+    "notes": "iPhone 16 - 底层平台错误；单次先观察，多次相同则官方诊断或板层检测。"
+  },
+  {
+    "test_id": "GT-071",
+    "source_case_id": "IP16-098",
+    "source_file": "iphone16_plus.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"MTP PANIC\" - ubsan: implicit-conversion - MBOX_TL_HID; touch/sensor subsystem conflict\nProduct: iPhone17,2\nModel: iPhone 16 Pro Max\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "多规则冲突",
+    "expected_primary_suspect": "需进一步分段排查",
+    "expected_rule_id_pattern": "V2-R0101~R0110",
+    "expected_confidence_min": 55,
+    "expected_confidence_max": 80,
+    "expected_evidence_level": "B",
+    "expected_keywords": [
+      "MTP PANIC",
+      "ubsan",
+      "MBOX_TL_HID"
+    ],
+    "notes": "iPhone 16 Pro Max - 先更新系统和所有 App；若反复同一 MTP panic，关"
+  },
+  {
+    "test_id": "GT-072",
+    "source_case_id": "IP16-068",
+    "source_file": "iphone16_plus.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"MTP PANIC\" - ubsan: implicit-conversion - MBOX_TL_HID; touch/sensor subsystem conflict\nProduct: iPhone17,1\nModel: iPhone 16 Pro\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "多规则冲突",
+    "expected_primary_suspect": "需进一步分段排查",
+    "expected_rule_id_pattern": "V2-R0101~R0110",
+    "expected_confidence_min": 55,
+    "expected_confidence_max": 80,
+    "expected_evidence_level": "B",
+    "expected_keywords": [
+      "MTP PANIC",
+      "ubsan",
+      "MBOX_TL_HID"
+    ],
+    "notes": "iPhone 16 Pro - 先更新系统和所有 App；若反复同一 MTP panic，关"
+  },
+  {
+    "test_id": "GT-073",
+    "source_case_id": "IP16-005",
+    "source_file": "iphone16_plus.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"MTP PANIC\" - ubsan: implicit-conversion - MBOX_TL_HID; touch/sensor subsystem conflict\nProduct: iPhone17,2\nModel: iPhone 16 Pro Max\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "多规则冲突",
+    "expected_primary_suspect": "需进一步分段排查",
+    "expected_rule_id_pattern": "V2-R0101~R0110",
+    "expected_confidence_min": 55,
+    "expected_confidence_max": 80,
+    "expected_evidence_level": "B",
+    "expected_keywords": [
+      "MTP PANIC",
+      "ubsan",
+      "MBOX_TL_HID"
+    ],
+    "notes": "iPhone 16 Pro Max - 先更新系统和所有 App；若同一 MTP panic 反复出"
+  },
+  {
+    "test_id": "GT-074",
+    "source_case_id": "IP16-058",
+    "source_file": "iphone16_plus.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"MTP PANIC\" - ubsan: implicit-conversion - MBOX_TL_HID; touch/sensor subsystem conflict\nProduct: iPhone17,3\nModel: iPhone 16\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "多规则冲突",
+    "expected_primary_suspect": "需进一步分段排查",
+    "expected_rule_id_pattern": "V2-R0101~R0110",
+    "expected_confidence_min": 55,
+    "expected_confidence_max": 80,
+    "expected_evidence_level": "B",
+    "expected_keywords": [
+      "MTP PANIC",
+      "ubsan",
+      "MBOX_TL_HID"
+    ],
+    "notes": "iPhone 16 - 先更新系统和所有 App；若反复同一 MTP panic，关"
+  },
+  {
+    "test_id": "GT-075",
+    "source_case_id": "IP16-093",
+    "source_file": "iphone16_plus.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"MTP PANIC\" - ubsan: implicit-conversion - MBOX_TL_HID; touch/sensor subsystem conflict\nProduct: iPhone17,1\nModel: iPhone 16 Pro\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "多规则冲突",
+    "expected_primary_suspect": "需进一步分段排查",
+    "expected_rule_id_pattern": "V2-R0101~R0110",
+    "expected_confidence_min": 55,
+    "expected_confidence_max": 80,
+    "expected_evidence_level": "B",
+    "expected_keywords": [
+      "MTP PANIC",
+      "ubsan",
+      "MBOX_TL_HID"
+    ],
+    "notes": "iPhone 16 Pro - 先更新系统和所有 App；若反复同一 MTP panic，关"
+  },
+  {
+    "test_id": "GT-076",
+    "source_case_id": "P7B-094",
+    "source_file": "iphone7_below.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"panic\" - error 9; error 4013; NAND\nProduct: iPhone5,3/5,4\nModel: iPhone 5c\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "特殊机型（iPhone 7及以下）",
+    "expected_primary_suspect": "NAND 老化、焊点异常或系统区损坏",
+    "expected_rule_id_pattern": "V2-R0111~R0120",
+    "expected_confidence_min": 55,
+    "expected_confidence_max": 80,
+    "expected_evidence_level": "B",
+    "expected_keywords": [
+      "error 9",
+      "error 4013",
+      "NAND"
+    ],
+    "notes": "iPhone 5c - NAND/存储"
+  },
+  {
+    "test_id": "GT-077",
+    "source_case_id": "P7B-032",
+    "source_file": "iphone7_below.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"panic\" - iPhone 7 boot loop; top flex; home button flex\nProduct: iPhone9,2/9,4\nModel: iPhone 7 Plus\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "特殊机型（iPhone 7及以下）",
+    "expected_primary_suspect": "顶部排线、Home 键排线、前摄听筒排线异常",
+    "expected_rule_id_pattern": "V2-R0111~R0120",
+    "expected_confidence_min": 55,
+    "expected_confidence_max": 80,
+    "expected_evidence_level": "B",
+    "expected_keywords": [
+      "iPhone 7 boot loop",
+      "top flex",
+      "home button flex"
+    ],
+    "notes": "iPhone 7 Plus - 外设/排线"
+  },
+  {
+    "test_id": "GT-078",
+    "source_case_id": "P7B-021",
+    "source_file": "iphone7_below.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"Audio IC\" - boot loop; audio codec failure; C12 pad weak trace\nProduct: iPhone9,1/9,3\nModel: iPhone 7\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "特殊机型（iPhone 7及以下）",
+    "expected_primary_suspect": "Audio IC 虚焊或 C12 走线断裂；其次排查基带/NAND",
+    "expected_rule_id_pattern": "V2-R0111~R0120",
+    "expected_confidence_min": 55,
+    "expected_confidence_max": 80,
+    "expected_evidence_level": "B",
+    "expected_keywords": [
+      "boot loop",
+      "Audio IC",
+      "C12 pad"
+    ],
+    "notes": "iPhone 7 - Audio IC/弱走线"
+  },
+  {
+    "test_id": "GT-079",
+    "source_case_id": "P7B-060",
+    "source_file": "iphone7_below.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"Baseband\" - No Service; baseband error -1\nProduct: iPhone8,2\nModel: iPhone 6s Plus\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "特殊机型（iPhone 7及以下）",
+    "expected_primary_suspect": "基带 CPU/PMU/供电异常",
+    "expected_rule_id_pattern": "V2-R0111~R0120",
+    "expected_confidence_min": 55,
+    "expected_confidence_max": 80,
+    "expected_evidence_level": "B",
+    "expected_keywords": [
+      "activation failed",
+      "no IMEI",
+      "baseband"
+    ],
+    "notes": "iPhone 6s Plus - 基带/Baseband"
+  },
+  {
+    "test_id": "GT-080",
+    "source_case_id": "P7B-049",
+    "source_file": "iphone7_below.json",
+    "input_text": "panic(cpu 0 caller 0xffffff801e8a4578):\n\"panic\" - AppleBCMWLAN; Wi-Fi greyed; panic\nProduct: iPhone8,1\nModel: iPhone 6s\nOS Version: iPhone OS 17.4 (21E219)\nKernel Version: Darwin Kernel Version 23.4.0",
+    "expected_log_type": "panic-full",
+    "expected_category": "特殊机型（iPhone 7及以下）",
+    "expected_primary_suspect": "Wi-Fi 模块、供电或主板焊点异常",
+    "expected_rule_id_pattern": "V2-R0111~R0120",
+    "expected_confidence_min": 55,
+    "expected_confidence_max": 80,
+    "expected_evidence_level": "B",
+    "expected_keywords": [
+      "AppleBCMWLAN",
+      "Wi-Fi greyed",
+      "panic"
+    ],
+    "notes": "iPhone 6s - Wi-Fi/射频"
+  }
+]

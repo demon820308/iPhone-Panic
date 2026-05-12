@@ -1,0 +1,65 @@
+[
+  {
+    "device_scope": "iPhone 16 系列及以上",
+    "product_identifier": "iPhone17,x / 新平台",
+    "focus_modules": "SMC sensor array、AOP、PCIe、USB-C/显示链路",
+    "legacy_common_faults": "旧机型Audio IC/Touch disease经验",
+    "v2_notes": "保守输出，记录原始代码，回访校准"
+  },
+  {
+    "device_scope": "iPhone 15 系列",
+    "product_identifier": "iPhone16,x",
+    "focus_modules": "USB-C尾插、SMC、DCP、基带/无线",
+    "legacy_common_faults": "Lightning尾插旧规则",
+    "v2_notes": "USB-C相关问诊加权"
+  },
+  {
+    "device_scope": "iPhone 14 系列",
+    "product_identifier": "iPhone15,x",
+    "focus_modules": "SMC、thermal、DCP、基带/无线",
+    "legacy_common_faults": "旧机型NAND-only判断",
+    "v2_notes": "传感器和维修史优先"
+  },
+  {
+    "device_scope": "iPhone 13 系列",
+    "product_identifier": "iPhone14,x",
+    "focus_modules": "DCP/MIPIDSI、SMC、WLAN、ANS",
+    "legacy_common_faults": "iPhone7 Audio IC",
+    "v2_notes": "换屏后DCP高权重"
+  },
+  {
+    "device_scope": "iPhone 12 系列",
+    "product_identifier": "iPhone13,x",
+    "focus_modules": "基带/5G、WLAN/PCIe、ANS、thermal",
+    "legacy_common_faults": "iPhone6 touch disease",
+    "v2_notes": "通信现象加权"
+  },
+  {
+    "device_scope": "iPhone 11 系列",
+    "product_identifier": "iPhone12,x",
+    "focus_modules": "PRS0/mic1、ANS、基带、DCP",
+    "legacy_common_faults": "新机型SMC数字固定映射",
+    "v2_notes": "三分钟重启优先"
+  },
+  {
+    "device_scope": "XS/XR/SE2/SE3",
+    "product_identifier": "iPhone11,x / iPhone12,8 / iPhone14,6",
+    "focus_modules": "PRS0、mic1、TG0B、ANS、基带",
+    "legacy_common_faults": "iPhone16 sensor array精确映射",
+    "v2_notes": "尾插/电池/前感问诊"
+  },
+  {
+    "device_scope": "iPhone X/8 系列",
+    "product_identifier": "iPhone10,x",
+    "focus_modules": "thermalmonitord、mic1、PRS0、基带、NAND",
+    "legacy_common_faults": "USB-C规则",
+    "v2_notes": "旧新交界，按日志关键词为主"
+  },
+  {
+    "device_scope": "iPhone 7 及以下",
+    "product_identifier": "iPhone9,x及以下",
+    "focus_modules": "Audio IC、基带、NAND、Tristar/Tigris、PMIC",
+    "legacy_common_faults": "SMC sensor array新机型规则",
+    "v2_notes": "更多依赖症状+恢复错误码+维修史"
+  }
+]

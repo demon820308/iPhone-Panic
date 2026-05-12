@@ -1,0 +1,66 @@
+[
+  {
+    "conflict_id": "C001",
+    "conflict_condition": "同一批日志同时命中 ANS/NAND 与普通软件 watchdog",
+    "high_priority_rule": "ANS/NAND高风险优先",
+    "low_priority_rule": "软件watchdog降权",
+    "description": "存储类涉及数据风险",
+    "handling_strategy": "先备份/停止刷机，再判断软件可能性"
+  },
+  {
+    "conflict_id": "C002",
+    "conflict_condition": "DCP PANIC 与换屏维修史同时出现",
+    "high_priority_rule": "显示链路优先",
+    "low_priority_rule": "普通软件显示栈降权",
+    "description": "维修史与显示panic一致",
+    "handling_strategy": "优先良品屏/座子测试"
+  },
+  {
+    "conflict_id": "C003",
+    "conflict_condition": "thermalmonitord Missing sensor 与 DCP PANIC 同时存在",
+    "high_priority_rule": "按出现频率和最新日志排序",
+    "low_priority_rule": "单次低频规则降权",
+    "description": "可能有多个问题或OCR混入",
+    "handling_strategy": "要求上传最近5条日志"
+  },
+  {
+    "conflict_id": "C004",
+    "conflict_condition": "panic-base/baseband 与 Wi-Fi PCIe 同时出现",
+    "high_priority_rule": "蜂窝/基带现象优先分流",
+    "low_priority_rule": "泛PCIe规则降权",
+    "description": "PCIe需要伴随模块判断",
+    "handling_strategy": "询问无服务/IMEI/Wi-Fi状态"
+  },
+  {
+    "conflict_id": "C005",
+    "conflict_condition": "JetsamEvent 与任何硬件强关键词同时出现",
+    "high_priority_rule": "硬件panic优先",
+    "low_priority_rule": "JetsamEvent不作为维修结论",
+    "description": "Jetsam只是App/内存事件",
+    "handling_strategy": "显示“Jetsam不参与硬件判断”"
+  },
+  {
+    "conflict_id": "C006",
+    "conflict_condition": "未知 sensor array 代码",
+    "high_priority_rule": "仅中低置信度输出",
+    "low_priority_rule": "具体部件结论降权",
+    "description": "新机型映射不全",
+    "handling_strategy": "要求回访维修结果校准"
+  },
+  {
+    "conflict_id": "C007",
+    "conflict_condition": "恢复错误 4013/4014 与无备份",
+    "high_priority_rule": "数据风险优先",
+    "low_priority_rule": "刷机建议降权",
+    "description": "反复刷机会增加数据风险",
+    "handling_strategy": "先数据恢复/备份策略"
+  },
+  {
+    "conflict_id": "C008",
+    "conflict_condition": "用户只上传一张低清晰截图",
+    "high_priority_rule": "所有具体结论降权",
+    "low_priority_rule": "高置信度规则降级",
+    "description": "OCR误识别风险",
+    "handling_strategy": "要求原始 .ips 或高清截图"
+  }
+]

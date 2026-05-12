@@ -1,0 +1,72 @@
+[
+  {
+    "question_id": "Q001",
+    "applicable_scope": "全部",
+    "question_text": "数据是否已备份？",
+    "impact_reasoning": "无备份时所有高风险规则先输出备份/数据恢复提示",
+    "is_required": true
+  },
+  {
+    "question_id": "Q002",
+    "applicable_scope": "全部",
+    "question_text": "是否有多条 panic？关键词是否一致？",
+    "impact_reasoning": "一致则置信度+0.10~0.20；不一致则要求排序",
+    "is_required": true
+  },
+  {
+    "question_id": "Q003",
+    "applicable_scope": "传感器/三分钟",
+    "question_text": "是否固定约3分钟重启？",
+    "impact_reasoning": "是则thermal/SMC规则加权；否则降权",
+    "is_required": true
+  },
+  {
+    "question_id": "Q004",
+    "applicable_scope": "传感器/尾插",
+    "question_text": "最近是否换过尾插/后壳/充电口？",
+    "impact_reasoning": "PRS0/mic1/USB规则加权",
+    "is_required": true
+  },
+  {
+    "question_id": "Q005",
+    "applicable_scope": "显示/DCP",
+    "question_text": "最近是否换过屏或摔过？",
+    "impact_reasoning": "DCP/MIPIDSI规则加权",
+    "is_required": true
+  },
+  {
+    "question_id": "Q006",
+    "applicable_scope": "基带",
+    "question_text": "是否无服务、搜索中、IMEI不显示？",
+    "impact_reasoning": "baseband规则加权",
+    "is_required": true
+  },
+  {
+    "question_id": "Q007",
+    "applicable_scope": "无线",
+    "question_text": "Wi-Fi/蓝牙能否打开？关闭后是否还重启？",
+    "impact_reasoning": "AppleBCMWLAN/PCIe规则分流",
+    "is_required": false
+  },
+  {
+    "question_id": "Q008",
+    "applicable_scope": "存储",
+    "question_text": "是否刷机失败？错误码是多少？",
+    "impact_reasoning": "ANS/NAND/USB链路分流",
+    "is_required": true
+  },
+  {
+    "question_id": "Q009",
+    "applicable_scope": "相机/FaceID",
+    "question_text": "是否打开相机或Face ID时触发？",
+    "impact_reasoning": "相机/TrueDepth规则加权",
+    "is_required": false
+  },
+  {
+    "question_id": "Q010",
+    "applicable_scope": "电源/温度",
+    "question_text": "是否明显发热、充电时更容易重启？",
+    "impact_reasoning": "AppleSocHot/PMU/充电规则加权",
+    "is_required": false
+  }
+]
